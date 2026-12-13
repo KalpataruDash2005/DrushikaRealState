@@ -1,75 +1,114 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { ALL_PROJECTS } from "@/data/projects";
+import {
+  LoaderState,
+  runCriticalAssetLoader,
+  TrackedAssetSpec,
+} from "@/lib/critical-asset-loader";
 
 const SESSION_KEY = "drushika_brand_intro_seen";
-const HERO_ASSET_URL = "/images/drushika-entrance-wide-2k.webp";
+const HERO_IMAGE_URL = "/images/drushika-entrance-wide-2k.webp";
+
+const CRITICAL_ASSETS: TrackedAssetSpec[] = [
+  { id: "fonts", url: "fonts", kind: "fonts", critical: true, timeoutMs: 2000 },
+  {
+    id: "hero-entrance",
+    url: HERO_IMAGE_URL,
+    kind: "image",
+    critical: true,
+    timeoutMs: 4200,
+  },
+  {
+    id: "chapter-01-opening",
+    url: "/media/chapters/drushika-imperial/kf_001.webp",
+    kind: "image",
+    critical: false,
+    timeoutMs: 3200,
+  },
+];
 
 export function BrandIntroLoader() {
   const [visible, setVisible] = useState(true);
-  const [progress, setProgress] = useState(8);
-  const heroReadyRef = useRef(false);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [progress, setProgress] = useState(0);
+  const [loaderState, setLoaderState] = useState<LoaderState>("INITIALIZING");
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const dismissedRef = useRef(false);
+  const cleanupRef = useRef<(() => void) | null>(null);
+
+  const projectSubtitle = useMemo(
+    () =>
+      ALL_PROJECTS.slice(0, 3)
+        .map((p) => p.name.replace(/^Drushika\s+/i, "").toUpperCase())
+        .join(" · "),
+    []
+  );
 
   const dismiss = useCallback(() => {
+    if (dismissedRef.current) return;
+    dismissedRef.current = true;
+    cleanupRef.current?.();
+    cleanupRef.current = null;
+
     try {
       sessionStorage.setItem(SESSION_KEY, "1");
     } catch {
       // Ignore storage restrictions
     }
+    setLoaderState("REVEALING_HOMEPAGE");
     setVisible(false);
   }, []);
 
   useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const rafInit = window.requestAnimationFrame(() => {
+      setReducedMotion(mq.matches);
+    });
+
     try {
       if (sessionStorage.getItem(SESSION_KEY) === "1") {
-        const hideId = window.requestAnimationFrame(() => setVisible(false));
-        return () => window.cancelAnimationFrame(hideId);
+        const hideId = window.requestAnimationFrame(() => {
+          dismissedRef.current = true;
+          setVisible(false);
+        });
+        return () => {
+          window.cancelAnimationFrame(rafInit);
+          window.cancelAnimationFrame(hideId);
+        };
       }
     } catch {
       // Ignore storage restrictions
     }
 
-    // Preload only essential hero image before revealing homepage
-    const heroImg = new window.Image();
-    heroImg.onload = () => {
-      heroReadyRef.current = true;
-    };
-    heroImg.onerror = () => {
-      heroReadyRef.current = true;
-    };
-    heroImg.src = HERO_ASSET_URL;
+    let revealTimer = 0;
 
-    const startTime = performance.now();
-    const durationMs = 2800;
-    const raf = { id: 0 };
+    const stopTracker = runCriticalAssetLoader(
+      CRITICAL_ASSETS,
+      (snap) => {
+        if (dismissedRef.current) return;
+        setProgress(snap.progress);
+        setLoaderState(snap.state);
 
-    const showFrame = window.requestAnimationFrame(() => {
-      setVisible(true);
-    });
+        if (snap.state === "READY" || snap.state === "ERROR_RECOVERY") {
+          // Brief cinematic pause at 100% before revealing homepage
+          const holdMs = mq.matches ? 120 : 420;
+          revealTimer = window.setTimeout(() => {
+            dismiss();
+          }, holdMs);
+        }
+      },
+      5500
+    );
 
-    const tick = (now: number) => {
-      const elapsed = now - startTime;
-      const pct = Math.min(100, Math.round((elapsed / durationMs) * 100));
-      setProgress(pct);
-      if (elapsed < durationMs || (!heroReadyRef.current && elapsed < 4000)) {
-        raf.id = window.requestAnimationFrame(tick);
-      } else {
-        dismiss();
-      }
-    };
-
-    raf.id = window.requestAnimationFrame(tick);
-
-    const safetyTimer = window.setTimeout(() => {
-      dismiss();
-    }, 4200);
+    cleanupRef.current = stopTracker;
 
     return () => {
-      window.cancelAnimationFrame(showFrame);
-      window.cancelAnimationFrame(raf.id);
-      window.clearTimeout(safetyTimer);
+      window.cancelAnimationFrame(rafInit);
+      window.clearTimeout(revealTimer);
+      stopTracker();
     };
   }, [dismiss]);
 
@@ -78,67 +117,89 @@ export function BrandIntroLoader() {
       {visible && (
         <motion.div
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, y: "-4%" }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-[#25211B] px-6 py-8 text-[#F8F5EC] sm:px-10 sm:py-10"
+          exit={{ opacity: 0, y: reducedMotion ? 0 : "-3%" }}
+          transition={{ duration: reducedMotion ? 0.2 : 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-50 flex flex-col justify-between overflow-hidden bg-[#1E1B16] px-6 py-8 text-[#F8F5EC] sm:px-12 sm:py-10"
           role="status"
           aria-live="polite"
+          data-loader-state={loaderState}
         >
-          {/* Top Bar */}
-          <div className="flex items-center justify-between">
-            <span className="font-serif text-lg uppercase tracking-[0.28em] text-[#E8C58A]">
-              Drushika
-            </span>
-            <span className="font-sans text-[11px] uppercase tracking-[0.24em] text-[#F8F5EC]/65">
+          {/* Full-Bleed Architectural Entrance Visual (No Empty Box) */}
+          <motion.div
+            initial={{ scale: reducedMotion ? 1 : 1.07, opacity: 0.45 }}
+            animate={{ scale: 1, opacity: 0.68 }}
+            transition={{ duration: reducedMotion ? 0.2 : 2.6, ease: "easeOut" }}
+            className="pointer-events-none absolute inset-0 z-0"
+          >
+            <Image
+              src={HERO_IMAGE_URL}
+              alt="Drushika Real Estate architectural entrance"
+              fill
+              priority
+              quality={90}
+              sizes="100vw"
+              className="object-cover object-[56%_center] sm:object-center"
+            />
+          </motion.div>
+
+          {/* Deep Charcoal + Muted Olive Atmospheric Scrim */}
+          <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#1A1713]/82 via-[#23271C]/52 to-[#1A1713]/92" />
+
+          {/* Top Brand Bar */}
+          <div className="relative z-10 flex items-start justify-between">
+            <div className="flex flex-col">
+              <span className="font-serif text-xl font-medium uppercase tracking-[0.28em] text-[#FFFFFF] sm:text-2xl">
+                DRUSHIKA
+              </span>
+              <span className="mt-1 font-sans text-[10px] font-medium uppercase tracking-[0.38em] text-[#D8C4A5]">
+                REAL ESTATE
+              </span>
+            </div>
+            <span className="font-sans text-[11px] font-medium uppercase tracking-[0.26em] text-[#F4F0E5]/75">
               Super Corridor · Indore
             </span>
           </div>
 
-          {/* Center Peacock Feather Brand Film */}
-          <div className="mx-auto flex w-full max-w-md flex-col items-center">
-            <div className="w-full overflow-hidden rounded-2xl border border-[#D8C4A5]/25 bg-[#1D1914] p-1.5 shadow-2xl">
-              <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#2A251E]">
-                <video
-                  ref={videoRef}
-                  src="/media/loader/brand-intro.mp4"
-                  autoPlay
-                  muted
-                  playsInline
-                  onEnded={() => {
-                    if (heroReadyRef.current) dismiss();
-                  }}
-                  onError={dismiss}
-                  className="h-full w-full object-cover"
-                />
-              </div>
-            </div>
-
-            <p className="mt-6 font-serif text-xl tracking-[0.14em] text-[#F8F5EC]">
+          {/* Center Editorial Introduction */}
+          <div className="relative z-10 mx-auto max-w-3xl text-center">
+            <motion.h2
+              initial={{ opacity: reducedMotion ? 1 : 0.45, y: reducedMotion ? 0 : 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reducedMotion ? 0.15 : 0.7, ease: "easeOut" }}
+              className="font-serif text-[clamp(2.25rem,5.2vw,4.5rem)] font-normal leading-[1.02] tracking-wide text-[#FFFFFF] drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)]"
+            >
               Drushika Real Estate
-            </p>
-            <p className="mt-1 font-sans text-[11px] uppercase tracking-[0.28em] text-[#D8C4A5]/80">
-              Vrindavan · Imperial · Ayodhyapuram
-            </p>
+            </motion.h2>
+            <motion.p
+              initial={{ opacity: reducedMotion ? 1 : 0.35, y: reducedMotion ? 0 : 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reducedMotion ? 0.15 : 0.7, delay: 0.08, ease: "easeOut" }}
+              className="mt-4 font-sans text-[11px] font-medium uppercase tracking-[0.32em] text-[#E8C58A] sm:text-xs"
+            >
+              {projectSubtitle}
+            </motion.p>
           </div>
 
-          {/* Bottom Full-Width Refined Progress Line */}
-          <div className="w-full">
-            <div className="mb-3 flex items-center justify-between font-sans text-[11px] uppercase tracking-[0.22em] text-[#D8C4A5]/80">
-              <span>Entering Township Film</span>
-              <div className="flex items-center gap-5">
-                <span>{String(progress).padStart(2, "0")}%</span>
+          {/* Bottom Real Progress Indicator + Skip */}
+          <div className="relative z-10 w-full">
+            <div className="mb-3 flex items-center justify-between gap-4 font-sans text-[11px] font-medium uppercase tracking-[0.24em] text-[#F4F0E5]/85">
+              <span>ENTERING TOWNSHIP EXPERIENCE</span>
+              <div className="flex items-center gap-6">
+                <span className="tabular-nums text-[#E8C58A]">
+                  {String(progress).padStart(2, "0")}%
+                </span>
                 <button
                   type="button"
                   onClick={dismiss}
-                  className="underline underline-offset-4 transition-colors hover:text-[#FFFBF4]"
+                  className="underline decoration-[#D8C4A5]/60 underline-offset-4 transition-colors hover:text-[#FFFFFF]"
                 >
                   Skip
                 </button>
               </div>
             </div>
-            <div className="h-[1px] w-full overflow-hidden bg-[#D8C4A5]/25">
+            <div className="h-[1.5px] w-full overflow-hidden bg-[#D8C4A5]/25">
               <div
-                className="h-full bg-[#E8C58A] transition-[width] duration-100 ease-linear"
+                className="h-full bg-[#E8C58A] transition-[width] duration-200 ease-out"
                 style={{ width: `${progress}%` }}
               />
             </div>
