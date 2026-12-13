@@ -1,0 +1,37 @@
+@import "tailwindcss" source("../");
+
+:root {
+  --bg-ivory: #F8F5EC;
+  --bg-cream: #F3EBDD;
+  --sandstone: #D8C4A5;
+  --sage: #A6B39A;
+  --natural-olive: #657451;
+  --deep-olive: #394C37;
+  --charcoal: #34352F;
+  --white: #FFFFFF;
+}
+
+@theme inline {
+  --color-ivory: #F8F5EC;
+  --color-cream: #F3EBDD;
+  --color-sandstone: #D8C4A5;
+  --color-sage: #A6B39A;
+  --color-natural-olive: #657451;
+  --color-deep-olive: #394C37;
+  --color-charcoal: #34352F;
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+}
+
+html,
+body {
+  background-color: #F8F5EC;
+  color: #34352F;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
