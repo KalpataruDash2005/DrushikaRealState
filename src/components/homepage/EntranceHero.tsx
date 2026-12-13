@@ -65,16 +65,18 @@ export function EntranceHero() {
       aria-label="Drushika Real Estate grand entrance"
       className="sticky top-0 z-0 h-[100svh] w-full overflow-hidden bg-[#25211B]"
     >
-      {/* Approved full-bleed hero image preserving Krishna-Radha artwork, peacock feather arch & golden hour */}
-      <Image
-        src="/images/drushika-entrance-wide-2k.webp"
-        alt="Drushika Real Estate golden-hour architectural entrance gate with peacock feather sculpture and Radha-Krishna artwork"
-        fill
-        priority
-        quality={100}
-        sizes="100vw"
-        className="object-cover object-[56%_center] sm:object-center"
-      />
+      {/* Approved full-bleed hero image inside an absolute positioning wrapper (valid fill parent) */}
+      <div className="pointer-events-none absolute inset-0 z-0">
+        <Image
+          src="/images/drushika-entrance-wide-2k.webp"
+          alt="Drushika Real Estate golden-hour architectural entrance gate with peacock feather sculpture and Radha-Krishna artwork"
+          fill
+          priority
+          quality={100}
+          sizes="100vw"
+          className="object-cover object-[56%_center] sm:object-center"
+        />
+      </div>
 
       {/* Subtle ~13% dark cinematic overlay — preserves golden-hour lighting & sharpness */}
       <div className="pointer-events-none absolute inset-0 z-[5] bg-black/[0.13]" />

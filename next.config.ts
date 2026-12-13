@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   images: {
     unoptimized: true,
+    qualities: [75, 90, 100],
   },
   turbopack: {
     rules: {
