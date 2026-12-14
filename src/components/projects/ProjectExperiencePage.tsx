@@ -73,18 +73,18 @@ export function ProjectExperiencePage({ project }: ProjectExperiencePageProps) {
 
       <Navbar />
 
-      <main className="flex-1 bg-[#F4F0E5]">
+      <main className="flex-1 bg-[#F6EDE2]">
         {/* Immediate Full-Viewport Scroll-Controlled Video Walkthrough */}
         <ProjectScrollCanvas project={project} />
 
         {/* Project Overview & Staggered Bento Highlights */}
-        <section className="border-t border-[#B68B68]/45 bg-[#ECE6D8] py-20 sm:py-24 lg:py-28">
+        <section className="border-t border-[#D1B89F] bg-[#D1B89F]/25 py-20 sm:py-24 lg:py-28">
           <div className="mx-auto max-w-[1600px] px-5 sm:px-10 lg:px-12">
             <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-5">
-                <div className="inline-flex items-center gap-2 border border-[#B68B68]/60 bg-[#F4F0E5] px-3.5 py-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-[#4D593D]" />
-                  <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#25251F]">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#D1B89F] bg-[#F6EDE2] px-3.5 py-1.5">
+                  <MapPin className="h-3.5 w-3.5 text-[#6B4F3E]" />
+                  <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2F2F2F]">
                     {project.location}
                   </span>
                 </div>
@@ -99,8 +99,8 @@ export function ProjectExperiencePage({ project }: ProjectExperiencePageProps) {
                 <ul className="mt-8 space-y-3.5">
                   {project.amenities.map((amenity) => (
                     <li key={amenity} className="flex items-start gap-3">
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#626D4B]" />
-                      <span className="font-sans text-sm leading-[1.6] text-[#25251F]/85 sm:text-base">
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#6B7058]" />
+                      <span className="font-sans text-sm leading-[1.6] text-[#2F2F2F]/85 sm:text-base">
                         {amenity}
                       </span>
                     </li>
@@ -116,13 +116,21 @@ export function ProjectExperiencePage({ project }: ProjectExperiencePageProps) {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: "some" }}
                     transition={{ duration: 0.45, delay: idx * 0.08 }}
-                    className={`overflow-hidden border border-[#B68B68]/50 bg-[#F4F0E5] p-2 ${
-                      idx === 0 ? "sm:col-span-2" : ""
+                    className={`overflow-hidden border border-[#D1B89F] bg-[#F6EDE2] p-2 ${
+                      idx === 0
+                        ? "rounded-t-[80px] sm:col-span-2"
+                        : idx === 1
+                          ? "rounded-tl-[48px]"
+                          : "rounded-tr-[48px]"
                     }`}
                   >
                     <div
-                      className={`relative w-full overflow-hidden bg-[#ECE6D8] ${
-                        idx === 0 ? "aspect-[16/9]" : "aspect-[16/10]"
+                      className={`relative w-full overflow-hidden bg-[#D1B89F]/25 ${
+                        idx === 0
+                          ? "aspect-[16/9] rounded-t-[72px]"
+                          : idx === 1
+                            ? "aspect-[16/10] rounded-tl-[40px]"
+                            : "aspect-[16/10] rounded-tr-[40px]"
                       }`}
                     >
                       <Image
@@ -141,7 +149,7 @@ export function ProjectExperiencePage({ project }: ProjectExperiencePageProps) {
         </section>
 
         {/* Explore Other Projects */}
-        <section className="border-t border-[#B68B68]/45 bg-[#F4F0E5] py-16 sm:py-24">
+        <section className="border-t border-[#D1B89F] bg-[#F6EDE2] py-16 sm:py-24">
           <div className="mx-auto max-w-[1600px] px-5 sm:px-10 lg:px-12">
             <SectionHeading
               eyebrow="Continue Exploring"
@@ -152,17 +160,17 @@ export function ProjectExperiencePage({ project }: ProjectExperiencePageProps) {
                 <Link
                   key={other.slug}
                   href={`/projects/${other.slug}`}
-                  className="group flex flex-col justify-between border border-[#B68B68]/50 bg-[#FFFFFF]/70 p-6 transition-all hover:-translate-y-1 hover:border-[#4D593D]"
+                  className="group flex flex-col justify-between rounded-tr-[28px] border border-[#D1B89F] bg-[#FFFFFF]/70 p-6 transition-all hover:-translate-y-1 hover:border-[#6B4F3E]"
                 >
                   <div>
-                    <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#4D593D]">
+                    <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6B7058]">
                       {other.location}
                     </p>
-                    <h3 className="mt-2 font-serif text-2xl font-medium text-[#25251F]">
+                    <h3 className="mt-2 font-serif text-2xl font-medium text-[#2F2F2F]">
                       {other.name}
                     </h3>
                   </div>
-                  <div className="mt-6 flex items-center justify-between font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#4D593D]">
+                  <div className="mt-6 flex items-center justify-between font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#6B4F3E]">
                     <span>View Walkthrough</span>
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>

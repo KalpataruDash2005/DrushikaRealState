@@ -11,6 +11,7 @@ import { ContactSection } from "@/components/sections/ContactSection";
 import { EntranceHero } from "./EntranceHero";
 import { AboutCurtain } from "./AboutCurtain";
 import { ProjectChapters } from "./ProjectChapters";
+import { FiveLandmarksSection } from "./FiveLandmarksSection";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -48,16 +49,18 @@ export function HomePageClient() {
       <BrandIntroLoader />
       <Navbar />
 
-      <main className="relative flex-1 bg-[#F4F0E5]">
+      <main className="relative flex-1 bg-[#F6EDE2]">
         {/* Sticky Full-Screen Entrance Hero (z-0) */}
         <EntranceHero />
 
         {/* Editorial Curtain Rising Over Sticky Hero (z-20) */}
         <AboutCurtain />
 
-        {/* Continuous Stacked Scroll Sequence: 5 Project Chapters -> Enquiry Form -> Footer */}
+        {/* Continuous Stacked Scroll Sequence: 5 Project Chapters -> Five Landmarks -> Enquiry Form -> Footer */}
         <div className="relative z-20">
           <ProjectChapters />
+
+          <FiveLandmarksSection />
 
           <ContactSection isStacked />
 

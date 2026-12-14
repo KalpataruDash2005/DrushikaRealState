@@ -1,33 +1,29 @@
 @import "tailwindcss" source("../");
 
 :root {
-  --bg-ivory: #F4F0E5;
-  --bg-ivory-tinted: #ECE6D8;
-  --sandstone: #B68B68;
-  --sage: #A6AD91;
-  --deep-olive: #626D4B;
-  --dark-olive: #4D593D;
-  --charcoal: #25251F;
+  --bg-cream: #F6EDE2;
+  --sand: #D1B89F;
+  --cacao: #6B4F3E;
+  --olive: #6B7058;
+  --graphite: #2F2F2F;
   --white: #FFFFFF;
 }
 
 @theme inline {
-  --color-ivory: #F4F0E5;
-  --color-ivory-tinted: #ECE6D8;
-  --color-sandstone: #B68B68;
-  --color-sage: #A6AD91;
-  --color-deep-olive: #626D4B;
-  --color-dark-olive: #4D593D;
-  --color-charcoal: #25251F;
+  --color-cream: #F6EDE2;
+  --color-sand: #D1B89F;
+  --color-cacao: #6B4F3E;
+  --color-olive: #6B7058;
+  --color-graphite: #2F2F2F;
 
-  --font-serif: var(--font-eb-garamond), Georgia, serif;
-  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
 }
 
 html,
 body {
-  background-color: #F4F0E5;
-  color: #25251F;
+  background-color: #F6EDE2;
+  color: #2F2F2F;
   font-feature-settings: "kern" 1, "liga" 1;
 }
 

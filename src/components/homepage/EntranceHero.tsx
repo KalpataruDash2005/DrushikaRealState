@@ -4,7 +4,9 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowRight, Flower2, Landmark, Route, Trees } from "lucide-react";
+import { PROJECT_VIDEO_MAP } from "@/data/project-videos";
+import { NativeVideoStage } from "./NativeVideoStage";
 import { clamp } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -15,8 +17,8 @@ export function EntranceHero() {
   const scrollHintRef = useRef<HTMLDivElement | null>(null);
   const bgScrimRef = useRef<HTMLDivElement | null>(null);
   const skyBackdropRef = useRef<HTMLDivElement | null>(null);
-  const outlineSvgRef = useRef<SVGSVGElement | null>(null);
-  const maskedSvgRef = useRef<SVGSVGElement | null>(null);
+  const outlineSvgRef = useRef<HTMLDivElement | null>(null);
+  const maskedSvgRef = useRef<HTMLDivElement | null>(null);
   const cloudLeftRef = useRef<HTMLDivElement | null>(null);
   const cloudRightRef = useRef<HTMLDivElement | null>(null);
   const cloudVeilRef = useRef<HTMLDivElement | null>(null);
@@ -93,7 +95,7 @@ export function EntranceHero() {
             outlineSvgRef.current.style.transform = `scale(${scale.toFixed(4)})`;
           }
           if (bgScrimRef.current) {
-            bgScrimRef.current.style.opacity = (0.12 + outlineIn * 0.26).toFixed(3);
+            bgScrimRef.current.style.opacity = clamp(outlineIn * 1.15, 0, 1).toFixed(3);
           }
 
           // 3. Stage B: Deep Charcoal-Olive backdrop + Image-Filled SVG Mask DRUSHIKA (0.42 -> 1.00)
@@ -135,73 +137,135 @@ export function EntranceHero() {
       <section
         id="hero"
         aria-label="Drushika Real Estate grand entrance"
-        className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#DDE6EE]"
+        className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#242718]"
       >
-        {/* Base Architectural Entrance Image */}
-        <div className="pointer-events-none absolute inset-0 z-0">
-          <Image
-            src="/images/drushika-hero-entrance.webp"
-            alt="Drushika Real Estate golden-hour architectural entrance gate with natural landscaping and carved Om feature"
-            fill
-            priority
-            quality={100}
-            sizes="100vw"
-            className="object-cover object-[58%_bottom] lg:object-center"
-          />
+        {/* DESKTOP (md+): Exact 16:9 Template Composition with Video Behind Foreground Pillar */}
+        <div className="pointer-events-none absolute inset-0 hidden md:block">
+          <div className="relative left-1/2 top-1/2 h-[max(100vh,56.14vw)] w-[max(100vw,178.11vh)] -translate-x-1/2 -translate-y-1/2">
+            {/* Layer 1 (z-[5]): Authentic Dahira Residency video masked by foreground sandstone arch */}
+            <div className="absolute left-[37.6%] right-[9.6%] top-[12.6%] bottom-[18.0%] z-[5] transform-gpu overflow-hidden bg-[#232614]">
+              <NativeVideoStage
+                video={PROJECT_VIDEO_MAP["dahira-residency"]}
+                startOffsetSec={21}
+                objectPosition="35% center"
+                ariaLabel="Dahira Residency architectural walkthrough inside sandstone arch"
+                isPriority={true}
+              />
+            </div>
+
+            {/* Layer 2 (z-10): 3840x2156 UHD Foreground Cutout (pillar, arch border, leaves & floor IN FRONT OF video) */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/hero-arch-foreground.webp"
+              alt="Drushika Real Estate architectural sandstone arch, carved pillar and olive wall"
+              fetchPriority="high"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 z-10 h-full w-full transform-gpu object-fill"
+            />
+          </div>
         </div>
 
-        {/* Dynamic scrim for outline stage legibility */}
-        <div
-          ref={bgScrimRef}
-          style={{ opacity: 0.12 }}
-          className="pointer-events-none absolute inset-0 z-[5] bg-[#131920]"
-        />
+        {/* MOBILE (< md): Clean Stacked Responsive Layout */}
+        <div className="relative z-20 flex h-full flex-col justify-between px-5 pt-24 pb-6 md:hidden">
+          <div className="space-y-3">
+            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.26em] text-[#D1B89F]">
+              PLOTTED COMMUNITIES BY DRUSHIKA
+            </p>
+            <h1 className="font-serif text-[2.6rem] font-normal leading-[1.02] tracking-[-0.015em] text-[#F6EDE2]">
+              Five Landmarks.
+              <br />
+              One Vision.
+            </h1>
+            <p className="max-w-sm font-sans text-xs leading-[1.65] text-[#F6EDE2]/85">
+              Thoughtfully planned plotted communities across Indore&apos;s most
+              promising locations.
+            </p>
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <a
+                href="#chapter-01"
+                className="inline-flex items-center gap-2 rounded-full bg-[#D1B89F] px-5 py-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2F2F2F]"
+              >
+                <span>Explore Our Projects</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href="#about"
+                className="border-b border-[#D1B89F]/60 pb-0.5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F6EDE2]"
+              >
+                Discover Drushika
+              </a>
+            </div>
+          </div>
 
-        {/* Seamless radial upper-left sky scrim behind hero typography only */}
-        <div className="pointer-events-none absolute inset-0 z-[6] bg-[radial-gradient(ellipse_at_top_left,rgba(15,24,36,0.48)_0%,rgba(15,24,36,0.16)_36%,transparent_64%)]" />
+          <div className="relative my-3 aspect-video w-full overflow-hidden rounded-t-[999px] rounded-b-[10px] border border-[#E8D5B5]/65">
+            <NativeVideoStage
+              video={PROJECT_VIDEO_MAP["dahira-residency"]}
+              startOffsetSec={21}
+              ariaLabel="Dahira Residency architectural walkthrough"
+              isPriority={true}
+            />
+          </div>
 
-        {/* Stage B Architectural Deep Charcoal-Olive Backdrop for High-Contrast Wordmark */}
-        <div
-          ref={skyBackdropRef}
-          style={{ opacity: 0 }}
-          className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-[#25251F] via-[#2B2F23] to-[#25251F]"
-        />
+          <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-[#D1B89F]/25 pt-3 font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-[#F6EDE2]/90">
+            <div className="flex items-center gap-2">
+              <Landmark className="h-3.5 w-3.5 shrink-0 text-[#D1B89F]" />
+              <span>Gated Communities</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Trees className="h-3.5 w-3.5 shrink-0 text-[#D1B89F]" />
+              <span>Lush Landscapes</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Flower2 className="h-3.5 w-3.5 shrink-0 text-[#D1B89F]" />
+              <span>Lifestyle Amenities</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Route className="h-3.5 w-3.5 shrink-0 text-[#D1B89F]" />
+              <span>Prime Connectivity</span>
+            </div>
+          </div>
+        </div>
 
-        {/* Hero Typography Positioned in Clean Upper-Left Sky Region */}
+        {/* DESKTOP (md+) LEFT EDITORIAL CONTENT + BOTTOM 4-FEATURE STRIP */}
         <div
           ref={heroCopyRef}
-          className="relative z-20 mx-auto flex h-full max-w-[1600px] flex-col justify-between px-5 pt-24 pb-8 sm:px-10 sm:pt-28 lg:px-12 lg:pt-32 lg:pb-12"
+          className="relative z-20 hidden h-full w-full md:block"
         >
-          <div className="max-w-xl">
+          {/* Left Content Area: ~7% from left, max-w ~29%, eyebrow at ~23%, headline ~30-48% */}
+          <div className="absolute left-[7%] top-[23%] max-w-[29vw]">
             <p
               ref={eyebrowRef}
-              className="font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-[#F4F0E5] drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)] sm:text-xs"
+              className="font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-[#D1B89F]"
             >
-              Plotted Communities by Drushika
+              PLOTTED COMMUNITIES BY DRUSHIKA
             </p>
 
             <h1
               ref={headingRef}
-              className="mt-3.5 font-serif text-[clamp(2.75rem,5.4vw,4.85rem)] font-medium leading-[0.98] tracking-[-0.015em] text-[#FFFFFF] drop-shadow-[0_2px_16px_rgba(0,0,0,0.38)]"
+              className="mt-4 font-serif text-[clamp(2.5rem,4.3vw,4.35rem)] font-normal leading-[0.98] tracking-[-0.015em] text-[#F6EDE2]"
             >
-              Find Your Ground.
+              Five
+              <br />
+              Landmarks.
+              <br />
+              One Vision.
             </h1>
 
             <p
               ref={descRef}
-              className="mt-4 max-w-md font-sans text-sm font-normal leading-[1.65] text-[#F4F0E5]/95 drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)] sm:text-base"
+              className="mt-5 max-w-sm font-sans text-xs leading-[1.68] text-[#F6EDE2]/85 lg:text-sm"
             >
-              Thoughtfully planned plotted communities. A more considered way to
-              build your future.
+              Thoughtfully planned plotted communities across Indore&apos;s most
+              promising locations.
             </p>
 
             <div
               ref={actionsRef}
-              className="mt-7 flex flex-wrap items-center gap-5 sm:gap-7"
+              className="mt-7 flex flex-wrap items-center gap-4 lg:gap-5"
             >
               <a
                 href="#chapter-01"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-[#F4F0E5] px-6 py-3 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#25251F] shadow-md transition-all duration-300 hover:bg-[#FFFFFF]"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-[#F6EDE2] px-6 py-3 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2F2F2F] transition-all duration-300 hover:bg-[#D1B89F]"
               >
                 <span>Explore Our Projects</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -209,151 +273,143 @@ export function EntranceHero() {
 
               <a
                 href="#about"
-                className="border-b border-[#F4F0E5]/85 pb-1 font-sans text-xs font-semibold uppercase tracking-[0.22em] text-[#FFFFFF] drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)] transition-colors hover:border-[#B68B68] hover:text-[#F4F0E5]"
+                className="border-b border-[#D1B89F]/65 pb-1 font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F6EDE2] transition-colors hover:border-[#F6EDE2] hover:text-[#D1B89F]"
               >
                 Discover Drushika
               </a>
             </div>
           </div>
 
+          {/* Bottom Feature Strip aligned over the floor's 3 existing vertical separators */}
           <div
             ref={scrollHintRef}
-            className="hidden items-center gap-2 self-end rounded-full border border-[#F4F0E5]/35 bg-[#25251F]/45 px-4 py-2 font-sans text-[10px] font-semibold uppercase tracking-[0.26em] text-[#F4F0E5] backdrop-blur-sm sm:inline-flex"
+            className="absolute inset-x-[10%] bottom-[4.2%] grid grid-cols-4 items-center gap-4"
           >
-            <span>Scroll</span>
-            <ArrowDown className="h-3 w-3 animate-bounce" />
+            <div className="flex items-center justify-center gap-2.5 text-[#F6EDE2] [text-shadow:0_1px_2px_rgba(20,22,12,0.75)]">
+              <Landmark className="h-4 w-4 shrink-0 text-[#E8D5B5]" strokeWidth={1.5} />
+              <span className="font-sans text-[10.5px] font-medium uppercase tracking-[0.18em] lg:text-[11px]">
+                Gated Communities
+              </span>
+            </div>
+            <div className="flex items-center justify-center gap-2.5 text-[#F6EDE2] [text-shadow:0_1px_2px_rgba(20,22,12,0.75)]">
+              <Trees className="h-4 w-4 shrink-0 text-[#E8D5B5]" strokeWidth={1.5} />
+              <span className="font-sans text-[10.5px] font-medium uppercase tracking-[0.18em] lg:text-[11px]">
+                Lush Landscapes
+              </span>
+            </div>
+            <div className="flex items-center justify-center gap-2.5 text-[#F6EDE2] [text-shadow:0_1px_2px_rgba(20,22,12,0.75)]">
+              <Flower2 className="h-4 w-4 shrink-0 text-[#E8D5B5]" strokeWidth={1.5} />
+              <span className="font-sans text-[10.5px] font-medium uppercase tracking-[0.18em] lg:text-[11px]">
+                Lifestyle Amenities
+              </span>
+            </div>
+            <div className="flex items-center justify-center gap-2.5 text-[#F6EDE2] [text-shadow:0_1px_2px_rgba(20,22,12,0.75)]">
+              <Route className="h-4 w-4 shrink-0 text-[#E8D5B5]" strokeWidth={1.5} />
+              <span className="font-sans text-[10.5px] font-medium uppercase tracking-[0.18em] lg:text-[11px]">
+                Prime Connectivity
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* STAGE A: Thin Outlined DRUSHIKA / REAL ESTATE SVG */}
+        {/* Base Architectural Entrance Image for Stage A / Stage B Scroll Reveal */}
+        <div
+          ref={bgScrimRef}
+          style={{ opacity: 0 }}
+          className="pointer-events-none absolute inset-0 z-[5]"
+        >
+          <Image
+            src="/images/drushika-hero-entrance.webp"
+            alt="Drushika Real Estate golden-hour architectural entrance gate with natural landscaping and carved Om feature"
+            fill
+            priority
+            quality={90}
+            sizes="100vw"
+            className="object-cover object-[58%_bottom] lg:object-center"
+          />
+          <div className="absolute inset-0 bg-[#2F2F2F]/45" />
+        </div>
+
+        {/* Stage B Warm Cacao Architectural Backdrop with Layered Organic Cut-Outs & Depth */}
+        <div
+          ref={skyBackdropRef}
+          style={{ opacity: 0 }}
+          className="pointer-events-none absolute inset-0 z-10 overflow-hidden bg-gradient-to-b from-[#6B4F3E] via-[#594133] to-[#4A3529]"
+        >
+          {/* Subtle architectural entrance image bleeding through softly */}
+          <Image
+            src="/images/drushika-hero-entrance.webp"
+            alt=""
+            fill
+            quality={80}
+            sizes="100vw"
+            className="object-cover opacity-18 mix-blend-soft-light"
+          />
+
+          {/* Large curved architectural arch silhouette on the left */}
+          <div className="absolute -left-24 top-1/2 h-[78vh] w-[46vw] -translate-y-1/2 rounded-t-[999px] border border-[#D1B89F]/25 bg-[#D1B89F]/[0.06]" />
+
+          {/* Soft domed architectural outline framing the center wordmark */}
+          <div className="absolute left-1/2 top-1/2 h-[66vh] w-[62vw] max-w-[920px] -translate-x-1/2 -translate-y-1/2 rounded-t-[999px] rounded-b-[48px] border border-[#F6EDE2]/18" />
+
+          {/* Asymmetrical curved cut-out on the right revealing warm sand depth */}
+          <div className="absolute -right-20 -bottom-24 h-[72vh] w-[44vw] rounded-tl-[320px] border-t border-l border-[#D1B89F]/25 bg-[#F6EDE2]/[0.05]" />
+        </div>
+
+        {/* STAGE A: Thin Outlined DRUSHIKA / REAL ESTATE */}
         <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-4 sm:px-8">
-          <svg
+          <div
             ref={outlineSvgRef}
-            viewBox="0 0 1200 320"
             aria-hidden="true"
             style={{ opacity: 0 }}
-            className="w-[94vw] max-w-[1200px] will-change-transform"
+            className="flex flex-col items-center justify-center text-center will-change-transform"
           >
-            <text
-              x="600"
-              y="176"
-              textAnchor="middle"
-              fill="transparent"
-              stroke="#F4F0E5"
-              strokeWidth="1.5"
-              letterSpacing="22"
-              style={{
-                fontFamily: "var(--font-serif), Georgia, serif",
-                fontSize: "164px",
-                fontWeight: 500,
-              }}
-            >
+            <span className="font-serif text-[clamp(3.1rem,12vw,9.75rem)] font-medium uppercase leading-none tracking-[0.16em] text-transparent [-webkit-text-stroke:1.35px_#F6EDE2] pl-[0.16em]">
               DRUSHIKA
-            </text>
-            <text
-              x="600"
-              y="236"
-              textAnchor="middle"
-              fill="transparent"
-              stroke="#F4F0E5"
-              strokeWidth="0.9"
-              letterSpacing="18"
-              style={{
-                fontFamily: "var(--font-sans), system-ui, sans-serif",
-                fontSize: "26px",
-                fontWeight: 500,
-              }}
-            >
+            </span>
+            <span className="mt-4 font-sans text-[clamp(0.7rem,1.45vw,1.15rem)] font-medium uppercase leading-none tracking-[0.55em] text-transparent [-webkit-text-stroke:0.75px_#F6EDE2] pl-[0.55em]">
               REAL ESTATE
-            </text>
-          </svg>
+            </span>
+          </div>
         </div>
 
         {/* STAGE B: High-Contrast Image-Filled DRUSHIKA + Crisp REAL ESTATE */}
         <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-4 sm:px-8">
-          <svg
+          <div
             ref={maskedSvgRef}
-            viewBox="0 0 1200 320"
             aria-hidden="true"
             style={{ opacity: 0 }}
-            className="w-[94vw] max-w-[1200px] will-change-transform"
+            className="flex flex-col items-center justify-center text-center will-change-transform"
           >
-            <defs>
-              <mask id="drushika-hero-text-mask">
-                <rect width="1200" height="320" fill="black" />
-                <text
-                  x="600"
-                  y="176"
-                  textAnchor="middle"
-                  fill="white"
-                  letterSpacing="22"
-                  style={{
-                    fontFamily: "var(--font-serif), Georgia, serif",
-                    fontSize: "164px",
-                    fontWeight: 600,
-                  }}
-                >
-                  DRUSHIKA
-                </text>
-              </mask>
-            </defs>
-            <image
-              href="/images/drushika-hero-entrance.webp"
-              x="0"
-              y="-240"
-              width="1200"
-              height="675"
-              preserveAspectRatio="xMidYMid slice"
-              mask="url(#drushika-hero-text-mask)"
-            />
-            <text
-              x="600"
-              y="176"
-              textAnchor="middle"
-              fill="rgba(244, 240, 229, 0.14)"
-              stroke="#B68B68"
-              strokeWidth="1.25"
-              letterSpacing="22"
+            <span
+              className="bg-cover bg-center bg-clip-text font-serif text-[clamp(3.1rem,12vw,9.75rem)] font-semibold uppercase leading-none tracking-[0.16em] text-transparent [-webkit-text-stroke:1.25px_#D1B89F] pl-[0.16em]"
               style={{
-                fontFamily: "var(--font-serif), Georgia, serif",
-                fontSize: "164px",
-                fontWeight: 600,
+                backgroundImage: "url('/images/drushika-hero-entrance.webp')",
               }}
             >
               DRUSHIKA
-            </text>
-            <text
-              x="600"
-              y="236"
-              textAnchor="middle"
-              fill="#F4F0E5"
-              letterSpacing="18"
-              style={{
-                fontFamily: "var(--font-sans), system-ui, sans-serif",
-                fontSize: "26px",
-                fontWeight: 500,
-              }}
-            >
+            </span>
+            <span className="mt-4 font-sans text-[clamp(0.7rem,1.45vw,1.15rem)] font-medium uppercase leading-none tracking-[0.55em] text-[#F6EDE2] pl-[0.55em]">
               REAL ESTATE
-            </text>
-          </svg>
+            </span>
+          </div>
         </div>
 
-        {/* STAGE C: Subtle Warm Ivory Mist & Veil */}
+        {/* STAGE C: Subtle Cream Mist & Veil */}
         <div
           ref={cloudLeftRef}
           style={{ opacity: 0 }}
-          className="pointer-events-none absolute -bottom-24 -left-24 z-30 h-[55vh] w-[70vw] rounded-full bg-[radial-gradient(closest-side,rgba(244,240,229,0.75),rgba(244,240,229,0.28),transparent)] blur-2xl will-change-transform"
+          className="pointer-events-none absolute -bottom-24 -left-24 z-30 h-[55vh] w-[70vw] rounded-full bg-[radial-gradient(closest-side,rgba(246,237,226,0.78),rgba(246,237,226,0.28),transparent)] blur-2xl will-change-transform"
         />
         <div
           ref={cloudRightRef}
           style={{ opacity: 0 }}
-          className="pointer-events-none absolute -bottom-20 -right-24 z-30 h-[58vh] w-[72vw] rounded-full bg-[radial-gradient(closest-side,rgba(244,240,229,0.75),rgba(244,240,229,0.28),transparent)] blur-2xl will-change-transform"
+          className="pointer-events-none absolute -bottom-20 -right-24 z-30 h-[58vh] w-[72vw] rounded-full bg-[radial-gradient(closest-side,rgba(246,237,226,0.78),rgba(246,237,226,0.28),transparent)] blur-2xl will-change-transform"
         />
         <div
           ref={cloudVeilRef}
           style={{ opacity: 0 }}
-          className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-b from-transparent via-[#F4F0E5]/25 to-[#ECE6D8]/80"
+          className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-b from-transparent via-[#F6EDE2]/25 to-[#F6EDE2]/85"
         />
       </section>
     </div>

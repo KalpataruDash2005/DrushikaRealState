@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { COMPANY_INFO } from "@/lib/project-config";
+import { PROJECT_VIDEO_MAP } from "@/data/project-videos";
+import { NativeVideoStage } from "./NativeVideoStage";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -152,20 +154,20 @@ export function AboutCurtain() {
       id="about"
       ref={sectionRef}
       aria-label="About Drushika Real Estate"
-      className="relative z-20 overflow-hidden border-t border-[#B68B68]/45 bg-[#ECE6D8] text-[#25251F] shadow-[0_-24px_60px_rgba(37,37,31,0.18)]"
+      className="relative z-20 overflow-hidden border-t border-[#D1B89F] bg-[#F6EDE2] text-[#2F2F2F] shadow-[0_-24px_60px_rgba(47,47,47,0.12)]"
     >
       <div className="mx-auto max-w-[1600px] px-5 pt-16 pb-20 sm:px-10 sm:pt-20 sm:pb-24 lg:px-12 lg:pt-24 lg:pb-28">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="lg:col-span-8">
             <p
               ref={eyebrowRef}
-              className="font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-[#4D593D] will-change-transform sm:text-xs"
+              className="font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-[#6B7058] will-change-transform sm:text-xs"
             >
               Indore · Super Corridor &amp; Sanwer Road
             </p>
             <h2
               ref={headingRef}
-              className="mt-4 font-serif text-[clamp(2.2rem,4.6vw,4.35rem)] font-normal leading-[1.06] tracking-[-0.015em] text-[#25251F] will-change-transform"
+              className="mt-4 font-serif text-[clamp(2.2rem,4.6vw,4.35rem)] font-normal leading-[1.06] tracking-[-0.015em] text-[#2F2F2F] will-change-transform"
             >
               Thoughtfully planned plotted townships, experienced as one
               continuous journey.
@@ -173,10 +175,10 @@ export function AboutCurtain() {
           </div>
 
           <div ref={supportRef} className="lg:col-span-4 will-change-transform">
-            <p className="font-sans text-sm leading-[1.68] text-[#25251F]/80 sm:text-[15px]">
+            <p className="font-sans text-sm leading-[1.68] text-[#2F2F2F]/80 sm:text-[15px]">
               {COMPANY_INFO.summary}
             </p>
-            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2 border-t border-[#B68B68]/50 pt-5 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#4D593D]">
+            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2 border-t border-[#D1B89F] pt-5 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6B4F3E]">
               <span>800–2000 Sq Ft Plots</span>
               <span>RERA Registered</span>
             </div>
@@ -197,15 +199,15 @@ export function AboutCurtain() {
                 ref={(node) => {
                   dividerRefs.current[idx] = node;
                 }}
-                className="h-[1px] w-full bg-[#B68B68]/55"
+                className="h-[1px] w-full bg-[#D1B89F]"
               />
-              <span className="block pt-2 font-sans text-[11px] font-semibold tracking-[0.22em] text-[#626D4B]">
+              <span className="block pt-2 font-sans text-[11px] font-semibold tracking-[0.22em] text-[#6B7058]">
                 0{idx + 1}
               </span>
-              <h3 className="font-serif text-[1.65rem] font-medium leading-[1.18] text-[#25251F]">
+              <h3 className="font-serif text-[1.65rem] font-medium leading-[1.18] text-[#6B4F3E]">
                 {item.title}
               </h3>
-              <p className="font-sans text-sm leading-[1.65] text-[#25251F]/75">
+              <p className="font-sans text-sm leading-[1.65] text-[#2F2F2F]/80">
                 {item.description}
               </p>
             </div>
@@ -213,27 +215,49 @@ export function AboutCurtain() {
         </div>
       </div>
 
-      {/* Horizontal Editorial Marquee leading into Chapter 01 */}
-      <div className="overflow-hidden border-y border-[#B68B68]/40 bg-[#F4F0E5] py-5">
-        <div
-          ref={marqueeTrackRef}
-          className="flex w-max items-center gap-10 whitespace-nowrap font-serif text-xl uppercase tracking-[0.18em] text-[#25251F]/90 sm:text-2xl lg:text-[1.75rem]"
-        >
-          <span>Chapter 01 · Drushika Ayodhyapuram</span>
-          <span className="text-[#626D4B]">·</span>
-          <span>Chapter 02 · Drushika Vrindavan</span>
-          <span className="text-[#626D4B]">·</span>
-          <span>Chapter 03 · Dahira Residency</span>
-          <span className="text-[#626D4B]">·</span>
-          <span>Chapter 04 · Drushika Premium</span>
-          <span className="text-[#626D4B]">·</span>
-          <span>Chapter 05 · Drushika Imperial</span>
-          <span className="text-[#626D4B]">·</span>
-          <span>Chapter 01 · Drushika Ayodhyapuram</span>
-          <span className="text-[#626D4B]">·</span>
-          <span>Chapter 02 · Drushika Vrindavan</span>
-          <span className="text-[#626D4B]">·</span>
-          <span>Chapter 03 · Dahira Residency</span>
+      {/* Editorial Statement & Marquee Band with Ambient Drushika Imperial Aerial Layer */}
+      <div className="relative overflow-hidden border-y border-[#D1B89F] bg-[#6B7058] text-[#F6EDE2]">
+        <div className="pointer-events-none absolute inset-0 opacity-25 mix-blend-luminosity">
+          <NativeVideoStage
+            video={PROJECT_VIDEO_MAP["drushika-imperial"]}
+            startOffsetSec={8}
+            ariaLabel="Drushika Imperial aerial plotted avenues ambient background"
+          />
+        </div>
+
+        <div className="relative z-10 mx-auto flex max-w-[1600px] flex-col gap-3 border-b border-[#F6EDE2]/20 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-12">
+          <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#D1B89F]">
+            Our Approach
+          </span>
+          <p className="font-serif text-2xl italic tracking-tight text-[#FFFFFF] sm:text-3xl">
+            Plotted Living, Elevated.
+          </p>
+          <span className="max-w-xs font-sans text-xs leading-relaxed text-[#F6EDE2]/85 sm:text-right">
+            Spaces that blend thoughtful planning, open landscapes, and a lasting sense of belonging.
+          </span>
+        </div>
+
+        <div className="relative z-10 overflow-hidden py-4">
+          <div
+            ref={marqueeTrackRef}
+            className="flex w-max items-center gap-10 whitespace-nowrap font-serif text-xl uppercase tracking-[0.18em] text-[#F6EDE2] sm:text-2xl lg:text-[1.75rem]"
+          >
+            <span>Chapter 01 · Drushika Ayodhyapuram</span>
+            <span className="text-[#D1B89F]">·</span>
+            <span>Chapter 02 · Drushika Vrindavan</span>
+            <span className="text-[#D1B89F]">·</span>
+            <span>Chapter 03 · Dahira Residency</span>
+            <span className="text-[#D1B89F]">·</span>
+            <span>Chapter 04 · Drushika Premium</span>
+            <span className="text-[#D1B89F]">·</span>
+            <span>Chapter 05 · Drushika Imperial</span>
+            <span className="text-[#D1B89F]">·</span>
+            <span>Chapter 01 · Drushika Ayodhyapuram</span>
+            <span className="text-[#D1B89F]">·</span>
+            <span>Chapter 02 · Drushika Vrindavan</span>
+            <span className="text-[#D1B89F]">·</span>
+            <span>Chapter 03 · Dahira Residency</span>
+          </div>
         </div>
       </div>
     </section>

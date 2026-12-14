@@ -112,7 +112,7 @@ export function NativeVideoStage({
           }
         }
       },
-      { rootMargin: "15% 0px 15% 0px" }
+      { rootMargin: "35% 0px 35% 0px" }
     );
 
     io.observe(container);
@@ -142,6 +142,7 @@ export function NativeVideoStage({
         alt={ariaLabel}
         decoding="async"
         loading={isPriority ? "eager" : "lazy"}
+        style={{ objectPosition }}
         className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
           hasFrame ? "opacity-0" : "opacity-100"
         }`}
@@ -156,7 +157,7 @@ export function NativeVideoStage({
         muted
         playsInline
         loop
-        preload="metadata"
+        preload={isPriority ? "metadata" : "none"}
         onLoadedData={(e) => {
           if (initialOffset === 0 || e.currentTarget.currentTime >= initialOffset - 0.15) {
             setHasFrame(true);

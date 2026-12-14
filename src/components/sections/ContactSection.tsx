@@ -95,9 +95,9 @@ export function ContactSection({
       id="contact"
       ref={sectionRef}
       className={cn(
-        "border-t border-[#B68B68]/45 bg-[#ECE6D8]",
+        "border-t border-[#D1B89F] bg-[#F6EDE2]",
         isStacked
-          ? "py-14 sm:py-16 lg:sticky lg:top-0 lg:z-20 lg:flex lg:min-h-[100svh] lg:items-center lg:py-14 lg:shadow-[0_-18px_45px_rgba(37,37,31,0.18)]"
+          ? "py-14 sm:py-16 lg:sticky lg:top-0 lg:z-20 lg:flex lg:min-h-[100svh] lg:items-center lg:py-14 lg:shadow-[0_-18px_45px_rgba(47,47,47,0.12)]"
           : "py-20 sm:py-24 lg:py-28"
       )}
     >
@@ -112,32 +112,32 @@ export function ContactSection({
             subtitle="Interested in residential plots across our Super Corridor and Sanwer Road townships? Reach out to our Indore office."
           />
 
-          <div className="mt-8 space-y-4 border border-[#B68B68]/50 bg-[#F4F0E5] p-6">
+          <div className="mt-8 space-y-4 rounded-tr-[32px] border border-[#D1B89F] bg-[#D1B89F]/22 p-6">
             <div className="flex items-start gap-3">
-              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#626D4B]" />
-              <p className="font-sans text-sm leading-[1.6] text-[#25251F]/85">
+              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#6B4F3E]" />
+              <p className="font-sans text-sm leading-[1.6] text-[#2F2F2F]/85">
                 {COMPANY_INFO.address}
               </p>
             </div>
             <div className="flex items-center gap-3">
-              <Phone className="h-5 w-5 shrink-0 text-[#626D4B]" />
-              <p className="font-sans text-sm text-[#25251F]/85">
+              <Phone className="h-5 w-5 shrink-0 text-[#6B4F3E]" />
+              <p className="font-sans text-sm text-[#2F2F2F]/85">
                 {COMPANY_INFO.phones.join(" · ")}
               </p>
             </div>
             <div className="flex items-center gap-3">
-              <Mail className="h-5 w-5 shrink-0 text-[#626D4B]" />
-              <p className="font-sans text-sm text-[#25251F]/85">
+              <Mail className="h-5 w-5 shrink-0 text-[#6B4F3E]" />
+              <p className="font-sans text-sm text-[#2F2F2F]/85">
                 {COMPANY_INFO.email}
               </p>
             </div>
           </div>
 
-          <div className="mt-4 border border-[#B68B68]/40 bg-[#F4F0E5]/70 p-4">
+          <div className="mt-4 border border-[#D1B89F]/80 bg-[#FFFFFF]/55 p-4">
             <div className="flex items-start gap-3">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#626D4B]" />
-              <p className="font-sans text-xs leading-relaxed text-[#25251F]/75">
-                <strong className="font-semibold text-[#25251F]">
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#6B7058]" />
+              <p className="font-sans text-xs leading-relaxed text-[#2F2F2F]/75">
+                <strong className="font-semibold text-[#2F2F2F]">
                   Frontend Demo Notice:
                 </strong>{" "}
                 Submitting this form validates your enquiry locally without
@@ -148,14 +148,14 @@ export function ContactSection({
         </div>
 
         <div className="lg:col-span-7">
-          <div className="border border-[#B68B68]/50 bg-[#F4F0E5] p-6 sm:p-8">
+          <div className="rounded-tl-[40px] border border-[#D1B89F] bg-[#FFFFFF]/75 p-6 sm:p-8">
             {submitted ? (
               <div className="py-6 text-center sm:py-10">
-                <CheckCircle2 className="mx-auto h-12 w-12 text-[#626D4B]" />
-                <h3 className="mt-4 font-serif text-3xl font-medium text-[#25251F]">
+                <CheckCircle2 className="mx-auto h-12 w-12 text-[#6B7058]" />
+                <h3 className="mt-4 font-serif text-3xl font-medium text-[#2F2F2F]">
                   Enquiry Validated (Demo Preview)
                 </h3>
-                <p className="mx-auto mt-3 max-w-md font-sans text-sm leading-relaxed text-[#25251F]/80">
+                <p className="mx-auto mt-3 max-w-md font-sans text-sm leading-relaxed text-[#2F2F2F]/80">
                   Thank you, <span className="font-medium">{form.name}</span>.
                   Your enquiry{form.project ? ` for ${form.project}` : ""} was
                   validated locally in this demo interface.
@@ -184,7 +184,7 @@ export function ContactSection({
                   <div>
                     <label
                       htmlFor="enquiry-name"
-                      className="block font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#25251F]/80"
+                      className="block font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#2F2F2F]/80"
                     >
                       Full Name
                     </label>
@@ -196,10 +196,10 @@ export function ContactSection({
                         setForm((prev) => ({ ...prev, name: e.target.value }))
                       }
                       placeholder="Enter your name"
-                      className="mt-2 w-full border border-[#B68B68]/55 bg-[#FFFFFF]/80 px-4 py-3 font-sans text-sm text-[#25251F] placeholder:text-[#25251F]/45 focus:border-[#4D593D] focus:bg-[#FFFFFF] focus:outline-none"
+                      className="mt-2 w-full border border-[#D1B89F] bg-[#F6EDE2]/65 px-4 py-3 font-sans text-sm text-[#2F2F2F] placeholder:text-[#2F2F2F]/45 focus:border-[#6B4F3E] focus:bg-[#FFFFFF] focus:outline-none"
                     />
                     {errors.name && (
-                      <p className="mt-1.5 font-sans text-xs text-[#4D593D]">
+                      <p className="mt-1.5 font-sans text-xs text-[#6B4F3E]">
                         {errors.name}
                       </p>
                     )}
@@ -208,7 +208,7 @@ export function ContactSection({
                   <div>
                     <label
                       htmlFor="enquiry-phone"
-                      className="block font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#25251F]/80"
+                      className="block font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#2F2F2F]/80"
                     >
                       Phone Number
                     </label>
@@ -220,10 +220,10 @@ export function ContactSection({
                         setForm((prev) => ({ ...prev, phone: e.target.value }))
                       }
                       placeholder="+91 91119 28668"
-                      className="mt-2 w-full border border-[#B68B68]/55 bg-[#FFFFFF]/80 px-4 py-3 font-sans text-sm text-[#25251F] placeholder:text-[#25251F]/45 focus:border-[#4D593D] focus:bg-[#FFFFFF] focus:outline-none"
+                      className="mt-2 w-full border border-[#D1B89F] bg-[#F6EDE2]/65 px-4 py-3 font-sans text-sm text-[#2F2F2F] placeholder:text-[#2F2F2F]/45 focus:border-[#6B4F3E] focus:bg-[#FFFFFF] focus:outline-none"
                     />
                     {errors.phone && (
-                      <p className="mt-1.5 font-sans text-xs text-[#4D593D]">
+                      <p className="mt-1.5 font-sans text-xs text-[#6B4F3E]">
                         {errors.phone}
                       </p>
                     )}
@@ -233,7 +233,7 @@ export function ContactSection({
                 <div>
                   <label
                     htmlFor="enquiry-project"
-                    className="block font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#25251F]/80"
+                    className="block font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#2F2F2F]/80"
                   >
                     Project Interest
                   </label>
@@ -243,7 +243,7 @@ export function ContactSection({
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, project: e.target.value }))
                     }
-                    className="mt-2 w-full border border-[#B68B68]/55 bg-[#FFFFFF]/80 px-4 py-3 font-sans text-sm text-[#25251F] focus:border-[#4D593D] focus:bg-[#FFFFFF] focus:outline-none"
+                    className="mt-2 w-full border border-[#D1B89F] bg-[#F6EDE2]/65 px-4 py-3 font-sans text-sm text-[#2F2F2F] focus:border-[#6B4F3E] focus:bg-[#FFFFFF] focus:outline-none"
                   >
                     <option value="">General Plotted Enquiry</option>
                     {ALL_PROJECTS.map((p) => (
@@ -257,7 +257,7 @@ export function ContactSection({
                 <div>
                   <label
                     htmlFor="enquiry-message"
-                    className="block font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#25251F]/80"
+                    className="block font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#2F2F2F]/80"
                   >
                     Message
                   </label>
@@ -269,10 +269,10 @@ export function ContactSection({
                       setForm((prev) => ({ ...prev, message: e.target.value }))
                     }
                     placeholder="Share your plot size preference (800–2000 sq ft) or site visit request..."
-                    className="mt-2 w-full border border-[#B68B68]/55 bg-[#FFFFFF]/80 px-4 py-3 font-sans text-sm text-[#25251F] placeholder:text-[#25251F]/45 focus:border-[#4D593D] focus:bg-[#FFFFFF] focus:outline-none"
+                    className="mt-2 w-full border border-[#D1B89F] bg-[#F6EDE2]/65 px-4 py-3 font-sans text-sm text-[#2F2F2F] placeholder:text-[#2F2F2F]/45 focus:border-[#6B4F3E] focus:bg-[#FFFFFF] focus:outline-none"
                   />
                   {errors.message && (
-                    <p className="mt-1.5 font-sans text-xs text-[#4D593D]">
+                    <p className="mt-1.5 font-sans text-xs text-[#6B4F3E]">
                       {errors.message}
                     </p>
                   )}

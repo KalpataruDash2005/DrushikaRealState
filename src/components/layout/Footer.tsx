@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
@@ -171,17 +172,17 @@ export function Footer() {
     <footer
       ref={footerRef}
       aria-label="Drushika Real Estate footer"
-      className="relative z-30 flex min-h-[108vh] flex-col justify-between overflow-hidden bg-[#626D4B] text-[#F4F0E5] shadow-[0_-18px_45px_rgba(37,37,31,0.22)]"
+      className="relative z-30 flex min-h-[108vh] flex-col justify-between overflow-hidden bg-[#6B7058] text-[#F6EDE2] shadow-[0_-18px_45px_rgba(47,47,47,0.16)]"
     >
-      {/* Subtle top dark-olive architectural divider */}
+      {/* Subtle top sand architectural divider */}
       <div
         ref={topDividerRef}
-        className="h-[1px] w-full bg-[#4D593D]"
+        className="h-[1px] w-full bg-[#D1B89F]/50"
       />
 
       <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-between px-5 pt-24 pb-12 sm:px-10 sm:pt-28 sm:pb-14 lg:px-12">
         {/* Supporting Verified Information Columns (Visually Secondary to DRUSHIKA) */}
-        <div className="grid gap-12 border-b border-[#4D593D] pb-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:pb-20">
+        <div className="grid gap-12 border-b border-[#D1B89F]/40 pb-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:pb-20">
           {/* Column 1: Company Identity */}
           <div
             ref={(el) => {
@@ -189,13 +190,22 @@ export function Footer() {
             }}
             className="lg:col-span-4 will-change-transform"
           >
-            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-[#F4F0E5]/75">
-              Identity
-            </p>
-            <p className="mt-4 max-w-sm font-sans text-sm font-normal leading-[1.65] text-[#F4F0E5]">
+            <div className="flex items-center gap-3.5">
+              <Image
+                src="/images/drushika-logo.webp"
+                alt="Drushika Real Estate emblem"
+                width={56}
+                height={56}
+                className="h-12 w-12 shrink-0 object-contain sm:h-14 sm:w-14"
+              />
+              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-[#F6EDE2]/80">
+                Identity
+              </p>
+            </div>
+            <p className="mt-4 max-w-sm font-sans text-sm font-normal leading-[1.65] text-[#F6EDE2]">
               {COMPANY_INFO.summary}
             </p>
-            <p className="mt-5 font-sans text-xs font-medium tracking-[0.12em] text-[#F4F0E5]/80">
+            <p className="mt-5 font-sans text-xs font-medium tracking-[0.12em] text-[#F6EDE2]/85">
               GSTIN: {COMPANY_INFO.gstin}
             </p>
           </div>
@@ -207,10 +217,10 @@ export function Footer() {
             }}
             className="lg:col-span-2 will-change-transform"
           >
-            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-[#F4F0E5]/75">
+            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-[#F6EDE2]/80">
               Navigation
             </p>
-            <ul className="mt-4 space-y-2.5 font-sans text-sm font-medium text-[#F4F0E5]">
+            <ul className="mt-4 space-y-2.5 font-sans text-sm font-medium text-[#F6EDE2]">
               {[
                 { label: "Entrance", href: "/#hero" },
                 { label: "About Drushika", href: "/#about" },
@@ -243,10 +253,10 @@ export function Footer() {
             }}
             className="lg:col-span-3 will-change-transform"
           >
-            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-[#F4F0E5]/75">
+            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-[#F6EDE2]/80">
               Plotted Townships
             </p>
-            <ul className="mt-4 space-y-2.5 font-sans text-sm font-medium text-[#F4F0E5]">
+            <ul className="mt-4 space-y-2.5 font-sans text-sm font-medium text-[#F6EDE2]">
               {ALL_PROJECTS.map((proj) => {
                 const idx = linkCounter++;
                 return (
@@ -261,7 +271,7 @@ export function Footer() {
                       className="group block transition-colors hover:text-[#FFFFFF]"
                     >
                       <span className="block">{proj.name}</span>
-                      <span className="block text-[11px] font-normal text-[#F4F0E5]/75 transition-colors group-hover:text-[#F4F0E5]">
+                      <span className="block text-[11px] font-normal text-[#F6EDE2]/80 transition-colors group-hover:text-[#F6EDE2]">
                         {proj.location}
                       </span>
                     </Link>
@@ -278,10 +288,10 @@ export function Footer() {
             }}
             className="lg:col-span-3 will-change-transform"
           >
-            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-[#F4F0E5]/75">
+            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-[#F6EDE2]/80">
               Contact Office
             </p>
-            <ul className="mt-4 space-y-3 font-sans text-sm font-normal leading-[1.65] text-[#F4F0E5]">
+            <ul className="mt-4 space-y-3 font-sans text-sm font-normal leading-[1.65] text-[#F6EDE2]">
               <li>{COMPANY_INFO.address}</li>
               <li className="font-semibold text-[#FFFFFF]">
                 {COMPANY_INFO.phones.join(" · ")}
@@ -289,7 +299,7 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${COMPANY_INFO.email}`}
-                  className="underline decoration-[#F4F0E5]/60 underline-offset-4 transition-colors hover:text-[#FFFFFF] hover:decoration-[#FFFFFF]"
+                  className="underline decoration-[#F6EDE2]/60 underline-offset-4 transition-colors hover:text-[#FFFFFF] hover:decoration-[#FFFFFF]"
                 >
                   {COMPANY_INFO.email}
                 </a>
@@ -310,7 +320,7 @@ export function Footer() {
           </div>
           <span
             ref={brandSubRef}
-            className="mt-3 block font-sans text-[clamp(0.75rem,1.35vw,1.05rem)] font-medium uppercase tracking-[0.44em] text-[#F4F0E5] sm:mt-4 sm:pl-1.5 will-change-transform"
+            className="mt-3 block font-sans text-[clamp(0.75rem,1.35vw,1.05rem)] font-medium uppercase tracking-[0.44em] text-[#F6EDE2] sm:mt-4 sm:pl-1.5 will-change-transform"
           >
             REAL ESTATE
           </span>
@@ -319,7 +329,7 @@ export function Footer() {
         {/* Bottom Copyright Row */}
         <div
           ref={bottomBarRef}
-          className="flex flex-col items-start justify-between gap-3 border-t border-[#4D593D] pt-6 font-sans text-xs font-medium tracking-wide text-[#F4F0E5]/80 sm:flex-row sm:items-center"
+          className="flex flex-col items-start justify-between gap-3 border-t border-[#D1B89F]/40 pt-6 font-sans text-xs font-medium tracking-wide text-[#F6EDE2]/85 sm:flex-row sm:items-center"
         >
           <p>&copy; 2026 Drushika Real Estate. All rights reserved.</p>
           <p>Super Corridor, Indore · Residential Plotted Developments</p>

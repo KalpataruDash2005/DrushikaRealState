@@ -33,17 +33,17 @@ function getOverlayPosition(safeArea: SceneSafeArea): string {
 
 function getPanelStyle(variant: SceneLayoutVariant, isFirst: boolean): string {
   if (isFirst) {
-    return "max-w-xl border border-[#B68B68]/50 bg-[#F4F0E5]/92 px-6 py-5 backdrop-blur-sm sm:px-8 sm:py-7";
+    return "max-w-xl rounded-tr-[32px] border border-[#D1B89F] bg-[#F6EDE2]/94 px-6 py-5 backdrop-blur-sm sm:px-8 sm:py-7";
   }
   switch (variant) {
     case "editorial-top":
-      return "max-w-lg border-l-2 border-[#626D4B] bg-[#F4F0E5]/92 px-6 py-4 backdrop-blur-sm sm:px-7 sm:py-5";
+      return "max-w-lg border-l-2 border-[#6B7058] bg-[#F6EDE2]/94 px-6 py-4 backdrop-blur-sm sm:px-7 sm:py-5";
     case "bento-float":
-      return "max-w-sm border border-[#B68B68]/55 bg-[#F4F0E5]/95 px-5 py-4 backdrop-blur-sm sm:px-6 sm:py-5";
+      return "max-w-sm rounded-tl-[28px] border border-[#D1B89F] bg-[#F6EDE2]/95 px-5 py-4 backdrop-blur-sm sm:px-6 sm:py-5";
     case "split-right":
     case "split-left":
     default:
-      return "max-w-md border border-[#B68B68]/55 bg-[#F4F0E5]/94 px-5 py-4 backdrop-blur-sm sm:px-7 sm:py-6";
+      return "max-w-md rounded-tr-[28px] border border-[#D1B89F] bg-[#F6EDE2]/94 px-5 py-4 backdrop-blur-sm sm:px-7 sm:py-6";
   }
 }
 

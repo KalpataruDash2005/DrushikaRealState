@@ -147,13 +147,23 @@ export function BrandIntroLoader() {
 
           {/* Top Brand Bar */}
           <div className="relative z-10 flex items-start justify-between">
-            <div className="flex flex-col">
-              <span className="font-serif text-xl font-medium uppercase tracking-[0.28em] text-[#FFFFFF] sm:text-2xl">
-                DRUSHIKA
-              </span>
-              <span className="mt-1 font-sans text-[10px] font-medium uppercase tracking-[0.38em] text-[#B68B68]">
-                REAL ESTATE
-              </span>
+            <div className="flex items-center gap-3">
+              <Image
+                src="/images/drushika-logo.webp"
+                alt="Drushika Real Estate emblem"
+                width={40}
+                height={40}
+                priority
+                className="h-9 w-9 shrink-0 object-contain sm:h-10 sm:w-10"
+              />
+              <div className="flex flex-col">
+                <span className="font-serif text-xl font-medium uppercase tracking-[0.28em] text-[#FFFFFF] sm:text-2xl">
+                  DRUSHIKA
+                </span>
+                <span className="mt-1 font-sans text-[10px] font-medium uppercase tracking-[0.38em] text-[#B68B68]">
+                  REAL ESTATE
+                </span>
+              </div>
             </div>
             <span className="font-sans text-[11px] font-medium uppercase tracking-[0.26em] text-[#F4F0E5]/80">
               Super Corridor · Indore
