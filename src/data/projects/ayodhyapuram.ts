@@ -7,7 +7,7 @@ export const ayodhyapuramConfig: ProjectConfig = {
   location: "Sanwer Road / Mundla Husain, Indore",
   tagline: "Heritage-Inspired Plotted Living",
   overview:
-    "A thoughtfully planned residential plotted community on Sanwer Road, Indore, blending sandstone heritage architecture, open-air cultural spaces, and organized plot layouts.",
+    "A gated residential plotted community on Sanwer Road, Indore, defined by sandstone entrance architecture, lamp-lined avenues, and open-air cultural spaces.",
   introVideo: "/media/projects/ayodhyapuram/intro/intro.mp4",
   posterImage: "/media/projects/ayodhyapuram/frames/frame_0000.webp",
   galleryImages: [

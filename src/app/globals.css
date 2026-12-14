@@ -1,33 +1,34 @@
 @import "tailwindcss" source("../");
 
 :root {
-  --bg-ivory: #F8F5EC;
-  --bg-cream: #F3EBDD;
-  --sandstone: #D8C4A5;
-  --sage: #A6B39A;
-  --natural-olive: #657451;
-  --deep-olive: #394C37;
-  --charcoal: #34352F;
+  --bg-ivory: #F4F0E5;
+  --bg-ivory-tinted: #ECE6D8;
+  --sandstone: #B68B68;
+  --sage: #A6AD91;
+  --deep-olive: #626D4B;
+  --dark-olive: #4D593D;
+  --charcoal: #25251F;
   --white: #FFFFFF;
 }
 
 @theme inline {
-  --color-ivory: #F8F5EC;
-  --color-cream: #F3EBDD;
-  --color-sandstone: #D8C4A5;
-  --color-sage: #A6B39A;
-  --color-natural-olive: #657451;
-  --color-deep-olive: #394C37;
-  --color-charcoal: #34352F;
+  --color-ivory: #F4F0E5;
+  --color-ivory-tinted: #ECE6D8;
+  --color-sandstone: #B68B68;
+  --color-sage: #A6AD91;
+  --color-deep-olive: #626D4B;
+  --color-dark-olive: #4D593D;
+  --color-charcoal: #25251F;
 
-  --font-serif: var(--font-cormorant), Georgia, serif;
-  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-eb-garamond), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
 }
 
 html,
 body {
-  background-color: #F8F5EC;
-  color: #34352F;
+  background-color: #F4F0E5;
+  color: #25251F;
+  font-feature-settings: "kern" 1, "liga" 1;
 }
 
 @media (prefers-reduced-motion: reduce) {

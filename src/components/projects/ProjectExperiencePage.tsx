@@ -10,12 +10,10 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, MapPin } from "lucide-react";
 import { ProjectConfig } from "@/types";
 import { ALL_PROJECTS } from "@/data/projects";
-import { ProjectFrameLoader } from "@/lib/frame-loader";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ContactSection } from "@/components/sections/ContactSection";
-import { ProjectLoaderStage } from "./ProjectLoaderStage";
 import { ProjectIntroStage } from "./ProjectIntroStage";
 import { ProjectScrollCanvas } from "./ProjectScrollCanvas";
 
@@ -23,12 +21,10 @@ interface ProjectExperiencePageProps {
   project: ProjectConfig;
 }
 
-type StagePhase = "loading" | "intro" | "ready";
+type StagePhase = "intro" | "ready";
 
 export function ProjectExperiencePage({ project }: ProjectExperiencePageProps) {
-  const [phase, setPhase] = useState<StagePhase>("loading");
-  const [loadProgress, setLoadProgress] = useState(0);
-  const [loader, setLoader] = useState<ProjectFrameLoader | null>(null);
+  const [phase, setPhase] = useState<StagePhase>("intro");
 
   useEffect(() => {
     const reducedMotion = window.matchMedia(
@@ -57,41 +53,7 @@ export function ProjectExperiencePage({ project }: ProjectExperiencePageProps) {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    const instance = new ProjectFrameLoader(project.slug, project.totalFrames, 64);
-    let cancelled = false;
-
-    const rafSet = window.requestAnimationFrame(() => {
-      setLoader(instance);
-      setPhase("loading");
-      setLoadProgress(0);
-    });
-
-    instance
-      .preloadInitial((loaded, total) => {
-        if (cancelled) return;
-        const pct = Math.round((loaded / Math.max(total, 1)) * 100);
-        setLoadProgress(pct);
-      })
-      .then(() => {
-        if (cancelled) return;
-        setLoadProgress(100);
-        setPhase("intro");
-      });
-
-    // Safety fallback if network stalls
-    const safety = window.setTimeout(() => {
-      if (!cancelled) {
-        setPhase((prev) => (prev === "loading" ? "intro" : prev));
-      }
-    }, 5500);
-
-    return () => {
-      cancelled = true;
-      window.cancelAnimationFrame(rafSet);
-      window.clearTimeout(safety);
-      instance.dispose();
-    };
-  }, [project.slug, project.totalFrames]);
+  }, [project.slug]);
 
   const handleIntroComplete = useCallback(() => {
     setPhase("ready");
@@ -101,12 +63,6 @@ export function ProjectExperiencePage({ project }: ProjectExperiencePageProps) {
 
   return (
     <>
-      <ProjectLoaderStage
-        visible={phase === "loading"}
-        projectName={project.officialTitle}
-        location={project.location}
-        progress={loadProgress}
-      />
       <ProjectIntroStage
         visible={phase === "intro"}
         projectName={project.officialTitle}
@@ -117,18 +73,18 @@ export function ProjectExperiencePage({ project }: ProjectExperiencePageProps) {
 
       <Navbar />
 
-      <main className="flex-1 bg-[#F8F5EC]">
-        {/* Immediate Full-Viewport Scroll-Controlled CAD Walkthrough */}
-        <ProjectScrollCanvas project={project} loader={loader} />
+      <main className="flex-1 bg-[#F4F0E5]">
+        {/* Immediate Full-Viewport Scroll-Controlled Video Walkthrough */}
+        <ProjectScrollCanvas project={project} />
 
         {/* Project Overview & Staggered Bento Highlights */}
-        <section className="border-t border-[#D8C4A5]/60 bg-[#F3EBDD] py-20 sm:py-28">
-          <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <div className="grid gap-12 lg:grid-cols-12">
+        <section className="border-t border-[#B68B68]/45 bg-[#ECE6D8] py-20 sm:py-24 lg:py-28">
+          <div className="mx-auto max-w-[1600px] px-5 sm:px-10 lg:px-12">
+            <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-5">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#D8C4A5] bg-[#F8F5EC] px-3.5 py-1">
-                  <MapPin className="h-3.5 w-3.5 text-[#657451]" />
-                  <span className="font-sans text-xs font-medium text-[#34352F]">
+                <div className="inline-flex items-center gap-2 border border-[#B68B68]/60 bg-[#F4F0E5] px-3.5 py-1.5">
+                  <MapPin className="h-3.5 w-3.5 text-[#4D593D]" />
+                  <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#25251F]">
                     {project.location}
                   </span>
                 </div>
@@ -137,14 +93,14 @@ export function ProjectExperiencePage({ project }: ProjectExperiencePageProps) {
                   eyebrow="Project Features"
                   title={project.officialTitle}
                   subtitle={project.overview}
-                  className="mt-4"
+                  className="mt-5"
                 />
 
                 <ul className="mt-8 space-y-3.5">
                   {project.amenities.map((amenity) => (
                     <li key={amenity} className="flex items-start gap-3">
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#657451]" />
-                      <span className="font-sans text-sm leading-relaxed text-[#34352F]/85 sm:text-base">
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#626D4B]" />
+                      <span className="font-sans text-sm leading-[1.6] text-[#25251F]/85 sm:text-base">
                         {amenity}
                       </span>
                     </li>
@@ -160,12 +116,12 @@ export function ProjectExperiencePage({ project }: ProjectExperiencePageProps) {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: "some" }}
                     transition={{ duration: 0.45, delay: idx * 0.08 }}
-                    className={`overflow-hidden rounded-2xl border border-[#D8C4A5]/80 bg-[#FFFFFF] p-2.5 shadow-sm ${
+                    className={`overflow-hidden border border-[#B68B68]/50 bg-[#F4F0E5] p-2 ${
                       idx === 0 ? "sm:col-span-2" : ""
                     }`}
                   >
                     <div
-                      className={`relative w-full overflow-hidden rounded-xl bg-[#F8F5EC] ${
+                      className={`relative w-full overflow-hidden bg-[#ECE6D8] ${
                         idx === 0 ? "aspect-[16/9]" : "aspect-[16/10]"
                       }`}
                     >
@@ -185,8 +141,8 @@ export function ProjectExperiencePage({ project }: ProjectExperiencePageProps) {
         </section>
 
         {/* Explore Other Projects */}
-        <section className="border-t border-[#D8C4A5]/60 bg-[#F8F5EC] py-16 sm:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        <section className="border-t border-[#B68B68]/45 bg-[#F4F0E5] py-16 sm:py-24">
+          <div className="mx-auto max-w-[1600px] px-5 sm:px-10 lg:px-12">
             <SectionHeading
               eyebrow="Continue Exploring"
               title="Other Drushika Townships"
@@ -196,17 +152,17 @@ export function ProjectExperiencePage({ project }: ProjectExperiencePageProps) {
                 <Link
                   key={other.slug}
                   href={`/projects/${other.slug}`}
-                  className="group flex flex-col justify-between rounded-2xl border border-[#D8C4A5]/80 bg-[#FFFFFF] p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-[#657451]/60"
+                  className="group flex flex-col justify-between border border-[#B68B68]/50 bg-[#FFFFFF]/70 p-6 transition-all hover:-translate-y-1 hover:border-[#4D593D]"
                 >
                   <div>
-                    <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#657451]">
+                    <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#4D593D]">
                       {other.location}
                     </p>
-                    <h3 className="mt-2 font-serif text-2xl font-medium text-[#34352F]">
+                    <h3 className="mt-2 font-serif text-2xl font-medium text-[#25251F]">
                       {other.name}
                     </h3>
                   </div>
-                  <div className="mt-5 flex items-center justify-between font-sans text-xs font-medium text-[#394C37]">
+                  <div className="mt-6 flex items-center justify-between font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#4D593D]">
                     <span>View Walkthrough</span>
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>

@@ -43,3 +43,6 @@ next-env.d.ts
 # raw source media archive (live optimized web assets live in /public/media)
 /DRUSHIKA_MEDIA_ASSETS/
 
+
+.vercel
+.env*

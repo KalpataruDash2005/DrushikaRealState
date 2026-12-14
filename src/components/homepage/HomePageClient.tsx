@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -11,18 +11,10 @@ import { ContactSection } from "@/components/sections/ContactSection";
 import { EntranceHero } from "./EntranceHero";
 import { AboutCurtain } from "./AboutCurtain";
 import { ProjectChapters } from "./ProjectChapters";
-import { ChapterProgressHud } from "./ChapterProgressHud";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function HomePageClient() {
-  const [activeChapterIdx, setActiveChapterIdx] = useState(-1);
-  const chapterProgressRef = useRef(0);
-
-  const handleActiveChapterChange = useCallback((chIdx: number) => {
-    setActiveChapterIdx(chIdx);
-  }, []);
-
   useEffect(() => {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -30,7 +22,7 @@ export function HomePageClient() {
     if (reducedMotion) return;
 
     const lenis = new Lenis({
-      duration: 1.0,
+      duration: 0.65,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       touchMultiplier: 1.4,
@@ -56,33 +48,22 @@ export function HomePageClient() {
       <BrandIntroLoader />
       <Navbar />
 
-      <main className="relative flex-1 bg-[#F8F5EC]">
+      <main className="relative flex-1 bg-[#F4F0E5]">
         {/* Sticky Full-Screen Entrance Hero (z-0) */}
         <EntranceHero />
 
         {/* Editorial Curtain Rising Over Sticky Hero (z-20) */}
         <AboutCurtain />
 
-        {/* Five Consecutive Cinematic Project Chapters */}
-        <ProjectChapters
-          onActiveChapterChange={handleActiveChapterChange}
-          activeChapterProgressRef={chapterProgressRef}
-        />
-
-        {/* Contact & Footer */}
+        {/* Continuous Stacked Scroll Sequence: 5 Project Chapters -> Enquiry Form -> Footer */}
         <div className="relative z-20">
-          <ContactSection />
+          <ProjectChapters />
+
+          <ContactSection isStacked />
+
+          <Footer />
         </div>
       </main>
-
-      <div className="relative z-20">
-        <Footer />
-      </div>
-
-      <ChapterProgressHud
-        activeChapterIdx={activeChapterIdx}
-        chapterProgressRef={chapterProgressRef}
-      />
     </>
   );
 }

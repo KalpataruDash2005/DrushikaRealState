@@ -7,7 +7,7 @@ export const dahiraResidencyConfig: ProjectConfig = {
   location: "Puwarda Junarda, Super Corridor, Indore",
   tagline: "Refined Gated Plotted Living",
   overview:
-    "Positioned in Puwarda Junarda along Indore's Super Corridor, Dahira Residency (The Heera Residency) offers well-planned gated residential plots with a domed gazebo, central park, and wide avenues.",
+    "In Puwarda Junarda along Indore's Super Corridor, Dahira Residency (The Heera Residency) pairs gated residential plots with a domed gazebo, central park, and wide avenues.",
   introVideo: "/media/projects/dahira-residency/intro/intro.mp4",
   posterImage: "/media/projects/dahira-residency/frames/frame_0000.webp",
   galleryImages: [

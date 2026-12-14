@@ -5,9 +5,9 @@ export const drushikaPremiumConfig: ProjectConfig = {
   name: "Drushika Premium",
   officialTitle: "Drushika Premium",
   location: "Puwarda Junarda, Super Corridor, Indore",
-  tagline: "Smartly Planned Contemporary Plots",
+  tagline: "Contemporary Plotted Living",
   overview:
-    "A contemporary gated plotted development in Puwarda Junarda, Super Corridor, Indore, featuring 12m palm-lined concrete roads, tensile-canopy lawns, Amber Park, and jogging tracks.",
+    "A contemporary gated plotted development in Puwarda Junarda, Super Corridor, featuring 12m palm-lined concrete roads, tensile-canopy lawns, Amber Park, and jogging tracks.",
   introVideo: "/media/projects/drushika-premium/intro/intro.mp4",
   posterImage: "/media/projects/drushika-premium/frames/frame_0000.webp",
   galleryImages: [

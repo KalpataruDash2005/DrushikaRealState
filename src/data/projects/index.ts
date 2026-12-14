@@ -5,12 +5,13 @@ import { dahiraResidencyConfig } from "./dahira-residency";
 import { drushikaPremiumConfig } from "./drushika-premium";
 import { drushikaImperialConfig } from "./drushika-imperial";
 
+// Canonical 5-chapter cinematic narrative order
 export const ALL_PROJECTS: ProjectConfig[] = [
-  drushikaImperialConfig,
   ayodhyapuramConfig,
   vrindavanConfig,
-  drushikaPremiumConfig,
   dahiraResidencyConfig,
+  drushikaPremiumConfig,
+  drushikaImperialConfig,
 ];
 
 export const PROJECT_MAP: Record<ProjectSlug, ProjectConfig> = {

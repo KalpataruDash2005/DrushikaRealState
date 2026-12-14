@@ -43,16 +43,16 @@ export function AboutCurtain() {
           const topTl = gsap.timeline({
             scrollTrigger: {
               trigger: el,
-              start: "top 85%",
-              end: "top 18%",
-              scrub: 0.45,
+              start: "top 95%",
+              end: "top 30%",
+              scrub: true,
             },
           });
 
           if (eyebrowRef.current) {
             topTl.fromTo(
               eyebrowRef.current,
-              { x: isDesktop ? -40 : -16, opacity: 0.15 },
+              { x: isDesktop ? -40 : -16, opacity: 0.4 },
               { x: 0, opacity: 1, duration: 0.35, ease: "none" },
               0
             );
@@ -64,7 +64,7 @@ export function AboutCurtain() {
               {
                 x: isDesktop ? -64 : -22,
                 clipPath: "inset(0 18% 0 0)",
-                opacity: 0.25,
+                opacity: 0.4,
               },
               {
                 x: 0,
@@ -80,7 +80,7 @@ export function AboutCurtain() {
           if (supportRef.current) {
             topTl.fromTo(
               supportRef.current,
-              { x: isDesktop ? 64 : 22, opacity: 0.15 },
+              { x: isDesktop ? 64 : 22, opacity: 0.35 },
               { x: 0, opacity: 1, duration: 0.75, ease: "none" },
               0.12
             );
@@ -90,9 +90,9 @@ export function AboutCurtain() {
           const pillarsTl = gsap.timeline({
             scrollTrigger: {
               trigger: el,
-              start: "top 48%",
-              end: "bottom 72%",
-              scrub: 0.45,
+              start: "top 65%",
+              end: "top 20%",
+              scrub: true,
             },
           });
 
@@ -138,7 +138,7 @@ export function AboutCurtain() {
             trigger: el,
             start: "top bottom",
             end: "bottom top",
-            scrub: 0.6,
+            scrub: true,
           },
         });
       }
@@ -152,20 +152,20 @@ export function AboutCurtain() {
       id="about"
       ref={sectionRef}
       aria-label="About Drushika Real Estate"
-      className="relative z-20 overflow-hidden border-t border-[#D8C4A5]/70 bg-[#EDE6D6] text-[#34352F] shadow-[0_-24px_60px_rgba(20,16,12,0.22)]"
+      className="relative z-20 overflow-hidden border-t border-[#B68B68]/45 bg-[#ECE6D8] text-[#25251F] shadow-[0_-24px_60px_rgba(37,37,31,0.18)]"
     >
-      <div className="mx-auto max-w-[1600px] px-5 py-24 sm:px-10 sm:py-32 lg:py-40">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
+      <div className="mx-auto max-w-[1600px] px-5 pt-16 pb-20 sm:px-10 sm:pt-20 sm:pb-24 lg:px-12 lg:pt-24 lg:pb-28">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="lg:col-span-8">
             <p
               ref={eyebrowRef}
-              className="font-sans text-xs font-semibold uppercase tracking-[0.26em] text-[#657451] will-change-transform"
+              className="font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-[#4D593D] will-change-transform sm:text-xs"
             >
               Indore · Super Corridor &amp; Sanwer Road
             </p>
             <h2
               ref={headingRef}
-              className="mt-5 font-serif text-[clamp(2.25rem,4.8vw,4.5rem)] font-normal leading-[1.06] tracking-tight text-[#34352F] will-change-transform"
+              className="mt-4 font-serif text-[clamp(2.2rem,4.6vw,4.35rem)] font-normal leading-[1.06] tracking-[-0.015em] text-[#25251F] will-change-transform"
             >
               Thoughtfully planned plotted townships, experienced as one
               continuous journey.
@@ -173,10 +173,10 @@ export function AboutCurtain() {
           </div>
 
           <div ref={supportRef} className="lg:col-span-4 will-change-transform">
-            <p className="font-sans text-base leading-relaxed text-[#34352F]/80">
+            <p className="font-sans text-sm leading-[1.68] text-[#25251F]/80 sm:text-[15px]">
               {COMPANY_INFO.summary}
             </p>
-            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2 border-t border-[#D8C4A5] pt-5 font-sans text-xs uppercase tracking-[0.2em] text-[#657451]">
+            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2 border-t border-[#B68B68]/50 pt-5 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#4D593D]">
               <span>800–2000 Sq Ft Plots</span>
               <span>RERA Registered</span>
             </div>
@@ -184,7 +184,7 @@ export function AboutCurtain() {
         </div>
 
         {/* Four Staggered Scroll-Driven Architectural Pillars */}
-        <div className="mt-16 grid gap-10 pt-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 grid gap-10 pt-2 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-8">
           {COMPANY_INFO.verifiedHighlights.map((item, idx) => (
             <div
               key={item.title}
@@ -197,15 +197,15 @@ export function AboutCurtain() {
                 ref={(node) => {
                   dividerRefs.current[idx] = node;
                 }}
-                className="h-[1px] w-full bg-[#D8C4A5]"
+                className="h-[1px] w-full bg-[#B68B68]/55"
               />
-              <span className="block pt-2 font-sans text-xs font-semibold tracking-[0.22em] text-[#657451]">
+              <span className="block pt-2 font-sans text-[11px] font-semibold tracking-[0.22em] text-[#626D4B]">
                 0{idx + 1}
               </span>
-              <h3 className="font-serif text-2xl font-medium text-[#34352F]">
+              <h3 className="font-serif text-[1.65rem] font-medium leading-[1.18] text-[#25251F]">
                 {item.title}
               </h3>
-              <p className="font-sans text-sm leading-relaxed text-[#34352F]/75">
+              <p className="font-sans text-sm leading-[1.65] text-[#25251F]/75">
                 {item.description}
               </p>
             </div>
@@ -214,26 +214,26 @@ export function AboutCurtain() {
       </div>
 
       {/* Horizontal Editorial Marquee leading into Chapter 01 */}
-      <div className="overflow-hidden border-y border-[#D8C4A5]/70 bg-[#F8F5EC] py-5">
+      <div className="overflow-hidden border-y border-[#B68B68]/40 bg-[#F4F0E5] py-5">
         <div
           ref={marqueeTrackRef}
-          className="flex w-max items-center gap-10 whitespace-nowrap font-serif text-2xl uppercase tracking-[0.18em] text-[#34352F]/85 sm:text-3xl"
+          className="flex w-max items-center gap-10 whitespace-nowrap font-serif text-xl uppercase tracking-[0.18em] text-[#25251F]/90 sm:text-2xl lg:text-[1.75rem]"
         >
-          <span>Chapter 01 · Drushika Imperial</span>
-          <span className="text-[#657451]">·</span>
-          <span>Chapter 02 · Drushika Ayodhyapuram</span>
-          <span className="text-[#657451]">·</span>
-          <span>Chapter 03 · Drushika Vrindavan</span>
-          <span className="text-[#657451]">·</span>
+          <span>Chapter 01 · Drushika Ayodhyapuram</span>
+          <span className="text-[#626D4B]">·</span>
+          <span>Chapter 02 · Drushika Vrindavan</span>
+          <span className="text-[#626D4B]">·</span>
+          <span>Chapter 03 · Dahira Residency</span>
+          <span className="text-[#626D4B]">·</span>
           <span>Chapter 04 · Drushika Premium</span>
-          <span className="text-[#657451]">·</span>
-          <span>Chapter 05 · Dahira Residency</span>
-          <span className="text-[#657451]">·</span>
-          <span>Chapter 01 · Drushika Imperial</span>
-          <span className="text-[#657451]">·</span>
-          <span>Chapter 02 · Drushika Ayodhyapuram</span>
-          <span className="text-[#657451]">·</span>
-          <span>Chapter 03 · Drushika Vrindavan</span>
+          <span className="text-[#626D4B]">·</span>
+          <span>Chapter 05 · Drushika Imperial</span>
+          <span className="text-[#626D4B]">·</span>
+          <span>Chapter 01 · Drushika Ayodhyapuram</span>
+          <span className="text-[#626D4B]">·</span>
+          <span>Chapter 02 · Drushika Vrindavan</span>
+          <span className="text-[#626D4B]">·</span>
+          <span>Chapter 03 · Dahira Residency</span>
         </div>
       </div>
     </section>

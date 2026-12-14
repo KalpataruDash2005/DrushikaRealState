@@ -44,97 +44,118 @@ export function Footer() {
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: el,
-              start: "top 88%",
-              end: "bottom bottom",
-              scrub: 0.45,
+              start: "top 90%",
+              end: "top 35%",
+              scrub: true,
             },
           });
 
-          // 1. Olive footer container settles smoothly
-          tl.fromTo(
-            el,
-            { y: isDesktop ? 32 : 16 },
-            { y: 0, duration: 0.4, ease: "none" },
-            0
-          );
-
-          // 2. Top dark-olive divider draws across
+          // 1. Top dark-olive divider draws across
           if (topDividerRef.current) {
             tl.fromTo(
               topDividerRef.current,
               { scaleX: 0, transformOrigin: "left center" },
               { scaleX: 1, duration: 0.45, ease: "none" },
-              0.04
+              0
             );
           }
 
-          // 3. Supporting columns enter from distinct directions
+          // 2. Supporting columns settle cleanly as footer enters
           colRefs.current.forEach((col, idx) => {
             if (!col) return;
-            const xOffset = idx === 0 ? -36 : idx === 3 ? 36 : 0;
-            const yOffset = idx === 1 || idx === 2 ? 28 : 16;
+            const yOffset = isDesktop ? 22 : 14;
             tl.fromTo(
               col,
               {
-                x: isDesktop ? xOffset : 0,
                 y: yOffset,
-                opacity: 0.15,
+                opacity: 0.35,
               },
               {
-                x: 0,
                 y: 0,
                 opacity: 1,
-                duration: 0.45,
+                duration: 0.5,
                 ease: "none",
               },
-              0.08 + idx * 0.06
+              0.05 + idx * 0.06
             );
           });
 
-          // 4. Staggered navigation & project links
+          // 3. Staggered navigation & project links
           const validLinks = navLinkRefs.current.filter(Boolean);
           if (validLinks.length > 0) {
             tl.fromTo(
               validLinks,
-              { x: -16, opacity: 0.2 },
+              { x: -12, opacity: 0.4 },
               {
                 x: 0,
                 opacity: 1,
-                duration: 0.35,
+                duration: 0.4,
                 stagger: 0.03,
                 ease: "none",
               },
-              0.16
+              0.12
             );
           }
 
-          // 5. Enormous DRUSHIKA brand mark progressive masked reveal
+          // 4. Dynamic scroll-linked DRUSHIKA wordmark stretch (clamped at 1:1 natural proportion)
           if (brandMainRef.current) {
-            tl.fromTo(
+            gsap.fromTo(
               brandMainRef.current,
-              { yPercent: 95, opacity: 0.15 },
-              { yPercent: 0, opacity: 1, duration: 0.55, ease: "none" },
-              0.32
+              {
+                scaleX: isDesktop ? 0.68 : 0.78,
+                scaleY: 0.88,
+                opacity: 0.85,
+                transformOrigin: "left bottom",
+              },
+              {
+                scaleX: 1,
+                scaleY: 1,
+                opacity: 1,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: el,
+                  start: "top 85%",
+                  end: "bottom bottom",
+                  scrub: true,
+                },
+              }
             );
           }
 
-          // 6. REAL ESTATE subtitle appears immediately beneath DRUSHIKA
+          // 5. REAL ESTATE subtitle & bottom copyright track with footer entry
           if (brandSubRef.current) {
-            tl.fromTo(
+            gsap.fromTo(
               brandSubRef.current,
-              { y: 18, opacity: 0 },
-              { y: 0, opacity: 1, duration: 0.4, ease: "none" },
-              0.55
+              { y: 12, opacity: 0.5 },
+              {
+                y: 0,
+                opacity: 1,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: el,
+                  start: "top 65%",
+                  end: "bottom bottom",
+                  scrub: true,
+                },
+              }
             );
           }
 
-          // 7. Bottom copyright settles cleanly
           if (bottomBarRef.current) {
-            tl.fromTo(
+            gsap.fromTo(
               bottomBarRef.current,
-              { y: 14, opacity: 0.2 },
-              { y: 0, opacity: 1, duration: 0.35, ease: "none" },
-              0.62
+              { y: 10, opacity: 0.6 },
+              {
+                y: 0,
+                opacity: 1,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: el,
+                  start: "top 60%",
+                  end: "bottom bottom",
+                  scrub: true,
+                },
+              }
             );
           }
         }
@@ -150,7 +171,7 @@ export function Footer() {
     <footer
       ref={footerRef}
       aria-label="Drushika Real Estate footer"
-      className="relative overflow-hidden bg-[#626D4B] text-[#F4F0E5]"
+      className="relative z-30 flex min-h-[108vh] flex-col justify-between overflow-hidden bg-[#626D4B] text-[#F4F0E5] shadow-[0_-18px_45px_rgba(37,37,31,0.22)]"
     >
       {/* Subtle top dark-olive architectural divider */}
       <div
@@ -158,7 +179,7 @@ export function Footer() {
         className="h-[1px] w-full bg-[#4D593D]"
       />
 
-      <div className="mx-auto max-w-[1600px] px-6 pt-20 pb-10 sm:px-14 sm:pt-28 sm:pb-12">
+      <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-between px-5 pt-24 pb-12 sm:px-10 sm:pt-28 sm:pb-14 lg:px-12">
         {/* Supporting Verified Information Columns (Visually Secondary to DRUSHIKA) */}
         <div className="grid gap-12 border-b border-[#4D593D] pb-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:pb-20">
           {/* Column 1: Company Identity */}
@@ -168,13 +189,13 @@ export function Footer() {
             }}
             className="lg:col-span-4 will-change-transform"
           >
-            <p className="font-sans text-[11px] font-bold uppercase tracking-[0.26em] text-[#1E2215]">
+            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-[#F4F0E5]/75">
               Identity
             </p>
-            <p className="mt-4 max-w-sm font-sans text-sm font-medium leading-relaxed text-[#F4F0E5]">
+            <p className="mt-4 max-w-sm font-sans text-sm font-normal leading-[1.65] text-[#F4F0E5]">
               {COMPANY_INFO.summary}
             </p>
-            <p className="mt-5 font-sans text-xs font-semibold tracking-[0.12em] text-[#1E2215]">
+            <p className="mt-5 font-sans text-xs font-medium tracking-[0.12em] text-[#F4F0E5]/80">
               GSTIN: {COMPANY_INFO.gstin}
             </p>
           </div>
@@ -186,7 +207,7 @@ export function Footer() {
             }}
             className="lg:col-span-2 will-change-transform"
           >
-            <p className="font-sans text-[11px] font-bold uppercase tracking-[0.26em] text-[#1E2215]">
+            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-[#F4F0E5]/75">
               Navigation
             </p>
             <ul className="mt-4 space-y-2.5 font-sans text-sm font-medium text-[#F4F0E5]">
@@ -222,7 +243,7 @@ export function Footer() {
             }}
             className="lg:col-span-3 will-change-transform"
           >
-            <p className="font-sans text-[11px] font-bold uppercase tracking-[0.26em] text-[#1E2215]">
+            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-[#F4F0E5]/75">
               Plotted Townships
             </p>
             <ul className="mt-4 space-y-2.5 font-sans text-sm font-medium text-[#F4F0E5]">
@@ -240,7 +261,7 @@ export function Footer() {
                       className="group block transition-colors hover:text-[#FFFFFF]"
                     >
                       <span className="block">{proj.name}</span>
-                      <span className="block text-[11px] font-medium text-[#1E2215] transition-colors group-hover:text-[#F4F0E5]">
+                      <span className="block text-[11px] font-normal text-[#F4F0E5]/75 transition-colors group-hover:text-[#F4F0E5]">
                         {proj.location}
                       </span>
                     </Link>
@@ -257,10 +278,10 @@ export function Footer() {
             }}
             className="lg:col-span-3 will-change-transform"
           >
-            <p className="font-sans text-[11px] font-bold uppercase tracking-[0.26em] text-[#1E2215]">
+            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-[#F4F0E5]/75">
               Contact Office
             </p>
-            <ul className="mt-4 space-y-3 font-sans text-sm font-medium leading-relaxed text-[#F4F0E5]">
+            <ul className="mt-4 space-y-3 font-sans text-sm font-normal leading-[1.65] text-[#F4F0E5]">
               <li>{COMPANY_INFO.address}</li>
               <li className="font-semibold text-[#FFFFFF]">
                 {COMPANY_INFO.phones.join(" · ")}
@@ -268,7 +289,7 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${COMPANY_INFO.email}`}
-                  className="underline decoration-[#1E2215]/70 underline-offset-4 transition-colors hover:text-[#FFFFFF] hover:decoration-[#FFFFFF]"
+                  className="underline decoration-[#F4F0E5]/60 underline-offset-4 transition-colors hover:text-[#FFFFFF] hover:decoration-[#FFFFFF]"
                 >
                   {COMPANY_INFO.email}
                 </a>
@@ -282,7 +303,7 @@ export function Footer() {
           <div className="overflow-hidden">
             <span
               ref={brandMainRef}
-              className="block font-serif text-[clamp(3.25rem,15.2vw,14.5rem)] font-normal uppercase leading-[0.86] tracking-[-0.02em] text-[#FFFFFF] will-change-transform"
+              className="block origin-bottom-left font-serif text-[clamp(2.85rem,13.6vw,13.2rem)] font-normal uppercase leading-[0.88] tracking-[-0.02em] text-[#FFFFFF] will-change-transform"
             >
               DRUSHIKA
             </span>
@@ -298,7 +319,7 @@ export function Footer() {
         {/* Bottom Copyright Row */}
         <div
           ref={bottomBarRef}
-          className="flex flex-col items-start justify-between gap-3 border-t border-[#4D593D] pt-6 font-sans text-xs font-medium tracking-wide text-[#1E2215] sm:flex-row sm:items-center"
+          className="flex flex-col items-start justify-between gap-3 border-t border-[#4D593D] pt-6 font-sans text-xs font-medium tracking-wide text-[#F4F0E5]/80 sm:flex-row sm:items-center"
         >
           <p>&copy; 2026 Drushika Real Estate. All rights reserved.</p>
           <p>Super Corridor, Indore · Residential Plotted Developments</p>

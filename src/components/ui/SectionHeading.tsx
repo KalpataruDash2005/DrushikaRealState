@@ -31,14 +31,14 @@ export function SectionHeading({
         className
       )}
     >
-      <span className="inline-block font-sans text-xs font-semibold uppercase tracking-[0.24em] text-[#526B4F]">
+      <span className="inline-block font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-[#4D593D]">
         {eyebrow}
       </span>
-      <h2 className="mt-3 font-serif text-4xl font-medium leading-[1.12] tracking-tight text-[#34352F] sm:text-5xl">
+      <h2 className="mt-3 font-serif text-4xl font-medium leading-[1.08] tracking-[-0.015em] text-[#25251F] sm:text-5xl">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-4 font-sans text-base leading-relaxed text-[#34352F]/80 sm:text-lg">
+        <p className="mt-4 font-sans text-sm leading-[1.65] text-[#25251F]/80 sm:text-base">
           {subtitle}
         </p>
       )}

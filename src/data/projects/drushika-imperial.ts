@@ -7,7 +7,7 @@ export const drushikaImperialConfig: ProjectConfig = {
   location: "Puwarda Junarda, Super Corridor, Indore",
   tagline: "Flagship Plotted Township on Super Corridor",
   overview:
-    "Drushika Real Estate's flagship plotted development in Puwarda Junarda, Super Corridor, Indore, featuring an expansive Entrance Plaza, Triangular Garden, sports courts, meditation alcove, and Lily Pond.",
+    "Drushika's flagship plotted township in Puwarda Junarda, Super Corridor, anchored by a Grand Entrance Plaza, Triangular Garden, sports courts, meditation alcove, and Lily Pond.",
   introVideo: "/media/projects/drushika-imperial/intro/intro.mp4",
   posterImage: "/media/projects/drushika-imperial/frames/frame_0000.webp",
   galleryImages: [

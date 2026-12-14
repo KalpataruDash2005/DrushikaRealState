@@ -21,12 +21,12 @@ export function AnimatedButton({
   className,
 }: AnimatedButtonProps) {
   const baseStyles =
-    "inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 font-sans text-sm font-medium tracking-wide transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#526B4F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F5EC]";
+    "inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 font-sans text-xs font-semibold uppercase tracking-[0.18em] transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#626D4B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4F0E5]";
 
   const variantStyles =
     variant === "primary"
-      ? "bg-[#526B4F] text-[#FFFFFF] shadow-sm hover:-translate-y-0.5 hover:bg-[#394C37] hover:shadow-md active:translate-y-0"
-      : "border border-[#D8C4A5] bg-[#FFFFFF]/80 text-[#34352F] hover:-translate-y-0.5 hover:border-[#526B4F] hover:bg-[#F3EBDD]";
+      ? "bg-[#626D4B] text-[#F4F0E5] hover:-translate-y-0.5 hover:bg-[#4D593D] active:translate-y-0"
+      : "border border-[#B68B68]/70 bg-[#F4F0E5] text-[#25251F] hover:-translate-y-0.5 hover:border-[#4D593D] hover:bg-[#ECE6D8]";
 
   if (href) {
     return (

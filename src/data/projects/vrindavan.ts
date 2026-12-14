@@ -7,7 +7,7 @@ export const vrindavanConfig: ProjectConfig = {
   location: "Near TCS Square, Super Corridor, Indore",
   tagline: "Where Devotion Meets Plotted Living",
   overview:
-    "Located near TCS Square on Indore's Super Corridor, Drushika Vrindavan pairs gated residential plots with sandstone colonnades, landscaped vatikas, and devotional water features.",
+    "Near TCS Square on Indore's Super Corridor, Drushika Vrindavan pairs gated residential plots with sandstone colonnades, landscaped vatikas, and devotional water features.",
   introVideo: "/media/projects/vrindavan/intro/intro.mp4",
   posterImage: "/media/projects/vrindavan/frames/frame_0000.webp",
   galleryImages: [

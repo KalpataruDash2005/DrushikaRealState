@@ -11,7 +11,7 @@ import {
 } from "@/lib/critical-asset-loader";
 
 const SESSION_KEY = "drushika_brand_intro_seen";
-const HERO_IMAGE_URL = "/images/drushika-entrance-wide-2k.webp";
+const HERO_IMAGE_URL = "/images/drushika-hero-entrance.webp";
 
 const CRITICAL_ASSETS: TrackedAssetSpec[] = [
   { id: "fonts", url: "fonts", kind: "fonts", critical: true, timeoutMs: 2000 },
@@ -119,7 +119,7 @@ export function BrandIntroLoader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, y: reducedMotion ? 0 : "-3%" }}
           transition={{ duration: reducedMotion ? 0.2 : 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-50 flex flex-col justify-between overflow-hidden bg-[#1E1B16] px-6 py-8 text-[#F8F5EC] sm:px-12 sm:py-10"
+          className="fixed inset-0 z-50 flex flex-col justify-between overflow-hidden bg-[#25251F] px-6 py-8 text-[#F4F0E5] sm:px-12 sm:py-10"
           role="status"
           aria-live="polite"
           data-loader-state={loaderState}
@@ -143,7 +143,7 @@ export function BrandIntroLoader() {
           </motion.div>
 
           {/* Deep Charcoal + Muted Olive Atmospheric Scrim */}
-          <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#1A1713]/82 via-[#23271C]/52 to-[#1A1713]/92" />
+          <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#25251F]/85 via-[#4D593D]/40 to-[#25251F]/92" />
 
           {/* Top Brand Bar */}
           <div className="relative z-10 flex items-start justify-between">
@@ -151,11 +151,11 @@ export function BrandIntroLoader() {
               <span className="font-serif text-xl font-medium uppercase tracking-[0.28em] text-[#FFFFFF] sm:text-2xl">
                 DRUSHIKA
               </span>
-              <span className="mt-1 font-sans text-[10px] font-medium uppercase tracking-[0.38em] text-[#D8C4A5]">
+              <span className="mt-1 font-sans text-[10px] font-medium uppercase tracking-[0.38em] text-[#B68B68]">
                 REAL ESTATE
               </span>
             </div>
-            <span className="font-sans text-[11px] font-medium uppercase tracking-[0.26em] text-[#F4F0E5]/75">
+            <span className="font-sans text-[11px] font-medium uppercase tracking-[0.26em] text-[#F4F0E5]/80">
               Super Corridor · Indore
             </span>
           </div>
@@ -174,7 +174,7 @@ export function BrandIntroLoader() {
               initial={{ opacity: reducedMotion ? 1 : 0.35, y: reducedMotion ? 0 : 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: reducedMotion ? 0.15 : 0.7, delay: 0.08, ease: "easeOut" }}
-              className="mt-4 font-sans text-[11px] font-medium uppercase tracking-[0.32em] text-[#E8C58A] sm:text-xs"
+              className="mt-4 font-sans text-[11px] font-medium uppercase tracking-[0.32em] text-[#B68B68] sm:text-xs"
             >
               {projectSubtitle}
             </motion.p>
@@ -185,21 +185,21 @@ export function BrandIntroLoader() {
             <div className="mb-3 flex items-center justify-between gap-4 font-sans text-[11px] font-medium uppercase tracking-[0.24em] text-[#F4F0E5]/85">
               <span>ENTERING TOWNSHIP EXPERIENCE</span>
               <div className="flex items-center gap-6">
-                <span className="tabular-nums text-[#E8C58A]">
+                <span className="tabular-nums text-[#B68B68]">
                   {String(progress).padStart(2, "0")}%
                 </span>
                 <button
                   type="button"
                   onClick={dismiss}
-                  className="underline decoration-[#D8C4A5]/60 underline-offset-4 transition-colors hover:text-[#FFFFFF]"
+                  className="underline decoration-[#B68B68]/70 underline-offset-4 transition-colors hover:text-[#FFFFFF]"
                 >
                   Skip
                 </button>
               </div>
             </div>
-            <div className="h-[1.5px] w-full overflow-hidden bg-[#D8C4A5]/25">
+            <div className="h-[1.5px] w-full overflow-hidden bg-[#B68B68]/25">
               <div
-                className="h-full bg-[#E8C58A] transition-[width] duration-200 ease-out"
+                className="h-full bg-[#B68B68] transition-[width] duration-200 ease-out"
                 style={{ width: `${progress}%` }}
               />
             </div>
