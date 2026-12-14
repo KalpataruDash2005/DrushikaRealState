@@ -66,6 +66,7 @@ export function EntranceHero() {
         );
 
       // Coordinated First-Scroll Cinematic Brand Reveal (Hero -> Outline -> Image-Filled -> Clouds)
+      let isHeroCovered = false;
       ScrollTrigger.create({
         trigger: wrapper,
         start: "top top",
@@ -73,6 +74,12 @@ export function EntranceHero() {
         scrub: true,
         onUpdate: (self) => {
           const p = self.progress;
+          const covered = p >= 0.96;
+          if (covered !== isHeroCovered) {
+            isHeroCovered = covered;
+            wrapper.dataset.stackCovered = covered ? "true" : "false";
+            window.dispatchEvent(new Event("drushika:stack-change"));
+          }
 
           // 1. Hero copy exits cleanly (0.05 -> 0.23)
           const heroOut = clamp((p - 0.05) / 0.18, 0, 1);

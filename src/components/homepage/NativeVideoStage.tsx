@@ -33,13 +33,18 @@ export function NativeVideoStage({
     const vid = videoRef.current;
     if (!container || !vid) return;
 
-    let isVisible = false;
+    let isIntersecting = false;
     vid.muted = true;
     vid.playsInline = true;
     vid.loop = true;
 
+    const shouldBeActive = () =>
+      isIntersecting &&
+      container.offsetParent !== null &&
+      !container.closest('[data-stack-covered="true"]');
+
     const tryPlay = () => {
-      if (!isVisible) return;
+      if (!shouldBeActive()) return;
       vid.preload = "auto";
       if (vid.paused) {
         const promise = vid.play();
@@ -48,6 +53,14 @@ export function NativeVideoStage({
             // Autoplay blocked fallback: poster remains visible gracefully
           });
         }
+      }
+    };
+
+    const syncPlayback = () => {
+      if (shouldBeActive()) {
+        tryPlay();
+      } else if (!vid.paused) {
+        vid.pause();
       }
     };
 
@@ -63,18 +76,18 @@ export function NativeVideoStage({
           Math.max(0, (vid.duration || initialOffset) - 1)
         );
       }
-      if (isVisible) tryPlay();
+      if (shouldBeActive()) tryPlay();
     };
 
     const handleCanPlay = () => {
       if (initialOffset === 0 || vid.currentTime >= initialOffset - 0.15) {
         setHasFrame(true);
       }
-      if (isVisible) tryPlay();
+      if (shouldBeActive()) tryPlay();
     };
 
     const handleStalled = () => {
-      if (isVisible && stallRetriesRef.current < 2) {
+      if (shouldBeActive() && stallRetriesRef.current < 2) {
         stallRetriesRef.current += 1;
         tryPlay();
       }
@@ -83,7 +96,7 @@ export function NativeVideoStage({
     const handleEnded = () => {
       if (initialOffset > 0) {
         vid.currentTime = 0;
-        if (isVisible) tryPlay();
+        if (shouldBeActive()) tryPlay();
       }
     };
 
@@ -104,20 +117,18 @@ export function NativeVideoStage({
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          isVisible = entry.isIntersecting;
-          if (isVisible) {
-            tryPlay();
-          } else if (!vid.paused) {
-            vid.pause();
-          }
+          isIntersecting = entry.isIntersecting;
+          syncPlayback();
         }
       },
-      { rootMargin: "35% 0px 35% 0px" }
+      { rootMargin: "25% 0px 25% 0px" }
     );
 
     io.observe(container);
+    window.addEventListener("drushika:stack-change", syncPlayback);
 
     return () => {
+      window.removeEventListener("drushika:stack-change", syncPlayback);
       vid.removeEventListener("loadedmetadata", handleLoadedMetadata);
       vid.removeEventListener("canplay", handleCanPlay);
       vid.removeEventListener("stalled", handleStalled);
@@ -157,7 +168,7 @@ export function NativeVideoStage({
         muted
         playsInline
         loop
-        preload={isPriority ? "metadata" : "none"}
+        preload={isPriority ? "auto" : "none"}
         onLoadedData={(e) => {
           if (initialOffset === 0 || e.currentTarget.currentTime >= initialOffset - 0.15) {
             setHasFrame(true);

@@ -124,22 +124,44 @@ export function ProjectChapters({
             const setTerY = terEl ? gsap.quickSetter(terEl, "y", "px") : null;
 
             // Stacked-card depth recess as the incoming card (next project or Contact) overlaps this card
-            if (!reducedMotion && incomingEl && innerEl) {
-              gsap.fromTo(
-                innerEl,
-                { scale: 1, opacity: 1 },
-                {
-                  scale: 0.965,
-                  opacity: 0.62,
-                  ease: "none",
-                  scrollTrigger: {
-                    trigger: incomingEl,
-                    start: "top bottom",
-                    end: "top top",
-                    scrub: true,
-                  },
+            if (incomingEl && innerEl) {
+              let isCardCovered = false;
+              const setCovered = (covered: boolean) => {
+                if (covered !== isCardCovered) {
+                  isCardCovered = covered;
+                  sectionEl.dataset.stackCovered = covered ? "true" : "false";
+                  window.dispatchEvent(new Event("drushika:stack-change"));
                 }
-              );
+              };
+
+              if (!reducedMotion) {
+                gsap.fromTo(
+                  innerEl,
+                  { scale: 1, opacity: 1 },
+                  {
+                    scale: 0.965,
+                    opacity: 0.62,
+                    ease: "none",
+                    scrollTrigger: {
+                      trigger: incomingEl,
+                      start: "top bottom",
+                      end: "top top",
+                      scrub: true,
+                      onUpdate: (st) => setCovered(st.progress >= 0.96),
+                      onLeave: () => setCovered(true),
+                      onEnterBack: () => setCovered(false),
+                      onLeaveBack: () => setCovered(false),
+                    },
+                  }
+                );
+              } else {
+                ScrollTrigger.create({
+                  trigger: incomingEl,
+                  start: "top top",
+                  onEnter: () => setCovered(true),
+                  onLeaveBack: () => setCovered(false),
+                });
+              }
             }
 
             ScrollTrigger.create({

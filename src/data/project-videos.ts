@@ -71,9 +71,7 @@ export const PROJECT_VIDEO_MAP: Record<ProjectSlug, ProjectVideoSource> = {
   "dahira-residency": {
     slug: "dahira-residency",
     filename: "The Heera Residency Walkthrough Premium Plotted Living at Super Corridor Indore Drushika Group.mp4",
-    src: encodeURI(
-      "/videos/The Heera Residency Walkthrough Premium Plotted Living at Super Corridor Indore Drushika Group.mp4"
-    ),
+    src: "/videos/web/dahira-residency.mp4",
     masterSrc: encodeURI(
       "/videos/The Heera Residency Walkthrough Premium Plotted Living at Super Corridor Indore Drushika Group.mp4"
     ),
