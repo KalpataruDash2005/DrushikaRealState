@@ -178,10 +178,8 @@ export function EntranceHero() {
             <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.26em] text-[#D1B89F]">
               PLOTTED COMMUNITIES BY DRUSHIKA
             </p>
-            <h1 className="font-serif text-[2.75rem] font-normal leading-[1.02] tracking-[-0.015em] text-[#F6EDE2]">
-              Five Communities.
-              <br />
-              One Distinct Vision.
+            <h1 className="font-serif text-[3rem] font-normal leading-[1.02] tracking-[-0.015em] text-[#F6EDE2]">
+              Land, Elevated by Vision.
             </h1>
             <p className="max-w-sm font-sans text-xs leading-[1.65] text-[#F6EDE2]/85">
               Thoughtfully planned plotted communities across Indore&apos;s most
@@ -249,13 +247,13 @@ export function EntranceHero() {
 
             <h1
               ref={headingRef}
-              className="mt-4 font-serif text-[clamp(2.45rem,3.6vw,4.5rem)] font-normal leading-[0.98] tracking-[-0.015em] text-[#F6EDE2]"
+              className="mt-4 font-serif text-[clamp(2.68rem,3.95vw,4.9rem)] font-normal leading-[0.98] tracking-[-0.015em] text-[#F6EDE2]"
             >
-              Five
+              Land,
               <br />
-              Communities.
+              Elevated
               <br />
-              One Distinct Vision.
+              by Vision.
             </h1>
 
             <p
