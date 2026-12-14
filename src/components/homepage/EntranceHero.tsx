@@ -178,10 +178,10 @@ export function EntranceHero() {
             <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.26em] text-[#D1B89F]">
               PLOTTED COMMUNITIES BY DRUSHIKA
             </p>
-            <h1 className="font-serif text-[2.6rem] font-normal leading-[1.02] tracking-[-0.015em] text-[#F6EDE2]">
-              Five Landmarks.
+            <h1 className="font-serif text-[2.35rem] font-normal leading-[1.02] tracking-[-0.015em] text-[#F6EDE2]">
+              Five Communities.
               <br />
-              One Vision.
+              One Distinct Vision.
             </h1>
             <p className="max-w-sm font-sans text-xs leading-[1.65] text-[#F6EDE2]/85">
               Thoughtfully planned plotted communities across Indore&apos;s most
@@ -238,8 +238,8 @@ export function EntranceHero() {
           ref={heroCopyRef}
           className="relative z-20 hidden h-full w-full md:block"
         >
-          {/* Left Content Area: ~7% from left, max-w ~29%, eyebrow at ~23%, headline ~30-48% */}
-          <div className="absolute left-[7%] top-[23%] max-w-[29vw]">
+          {/* Left Content Area: ~7% from left, max-w ~28%, eyebrow at ~23%, headline ~30-48% */}
+          <div className="absolute left-[7%] top-[23%] max-w-[28vw]">
             <p
               ref={eyebrowRef}
               className="font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-[#D1B89F]"
@@ -249,13 +249,13 @@ export function EntranceHero() {
 
             <h1
               ref={headingRef}
-              className="mt-4 font-serif text-[clamp(2.5rem,4.3vw,4.35rem)] font-normal leading-[0.98] tracking-[-0.015em] text-[#F6EDE2]"
+              className="mt-4 font-serif text-[clamp(2.1rem,3.05vw,3.85rem)] font-normal leading-[0.98] tracking-[-0.015em] text-[#F6EDE2]"
             >
               Five
               <br />
-              Landmarks.
+              Communities.
               <br />
-              One Vision.
+              <span className="whitespace-nowrap">One Distinct Vision.</span>
             </h1>
 
             <p
