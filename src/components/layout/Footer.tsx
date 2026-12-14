@@ -222,9 +222,11 @@ export function Footer() {
             </p>
             <ul className="mt-4 space-y-2.5 font-sans text-sm font-medium text-[#F6EDE2]">
               {[
-                { label: "Entrance", href: "/#hero" },
-                { label: "About Drushika", href: "/#about" },
-                { label: "Enquire", href: "/#contact" },
+                { label: "Home", href: "/" },
+                { label: "Projects", href: "/projects" },
+                { label: "About Drushika", href: "/about" },
+                { label: "Gallery", href: "/gallery" },
+                { label: "Contact", href: "/contact" },
               ].map((item) => {
                 const idx = linkCounter++;
                 return (

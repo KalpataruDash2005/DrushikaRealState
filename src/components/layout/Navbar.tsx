@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
@@ -13,8 +12,6 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const lastScrollYRef = useRef(0);
-  const pathname = usePathname();
-  const isHome = pathname === "/";
 
   useEffect(() => {
     lastScrollYRef.current = window.scrollY;
@@ -37,15 +34,6 @@ export function Navbar() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const handleAnchorClick = (hash: string) => {
-    setMenuOpen(false);
-    if (!isHome) return;
-    const target = document.getElementById(hash.replace("#", ""));
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
 
   return (
     <>
@@ -89,21 +77,16 @@ export function Navbar() {
           {/* Center / Right Navigation Links (Desktop) */}
           <ul className="hidden items-center gap-7 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[#F6EDE2]/90 lg:flex">
             {[
-              { label: "Home", href: "/", hash: "#hero" },
-              { label: "Projects", href: "/#chapter-01", hash: "#chapter-01" },
-              { label: "About", href: "/#about", hash: "#about" },
-              { label: "Gallery", href: "/projects/dahira-residency", hash: "" },
-              { label: "Contact", href: "/#contact", hash: "#contact" },
+              { label: "Home", href: "/" },
+              { label: "Projects", href: "/projects" },
+              { label: "About", href: "/about" },
+              { label: "Gallery", href: "/gallery" },
+              { label: "Contact", href: "/contact" },
             ].map((item) => (
               <li key={item.label}>
                 <Link
                   href={item.href}
-                  onClick={(e) => {
-                    if (isHome && item.hash) {
-                      e.preventDefault();
-                      handleAnchorClick(item.hash);
-                    }
-                  }}
+                  onClick={() => setMenuOpen(false)}
                   className="transition-colors hover:text-[#D1B89F]"
                 >
                   {item.label}
@@ -115,13 +98,8 @@ export function Navbar() {
           {/* Far Right: Enquire Now CTA + Mobile Menu Trigger */}
           <div className="flex items-center gap-4">
             <Link
-              href="/#contact"
-              onClick={(e) => {
-                if (isHome) {
-                  e.preventDefault();
-                  handleAnchorClick("#contact");
-                }
-              }}
+              href="/contact"
+              onClick={() => setMenuOpen(false)}
               className="hidden items-center gap-2 rounded-full border border-[#D1B89F]/60 px-5 py-2 font-sans text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#F6EDE2] transition-colors hover:bg-[#D1B89F] hover:text-[#2F2F2F] sm:inline-flex"
             >
               Enquire Now
@@ -206,31 +184,26 @@ export function Navbar() {
                     <ul className="mt-3 space-y-1.5">
                       <li>
                         <Link
-                          href="/#hero"
-                          onClick={(e) => {
-                            if (isHome) {
-                              e.preventDefault();
-                              handleAnchorClick("#hero");
-                            } else {
-                              setMenuOpen(false);
-                            }
-                          }}
+                          href="/"
+                          onClick={() => setMenuOpen(false)}
                           className="block py-1 font-serif text-2xl transition-colors hover:text-[#6B4F3E]"
                         >
-                          Entrance
+                          Home
                         </Link>
                       </li>
                       <li>
                         <Link
-                          href="/#about"
-                          onClick={(e) => {
-                            if (isHome) {
-                              e.preventDefault();
-                              handleAnchorClick("#about");
-                            } else {
-                              setMenuOpen(false);
-                            }
-                          }}
+                          href="/projects"
+                          onClick={() => setMenuOpen(false)}
+                          className="block py-1 font-serif text-2xl transition-colors hover:text-[#6B4F3E]"
+                        >
+                          Projects
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/about"
+                          onClick={() => setMenuOpen(false)}
                           className="block py-1 font-serif text-2xl transition-colors hover:text-[#6B4F3E]"
                         >
                           About Drushika
@@ -238,18 +211,20 @@ export function Navbar() {
                       </li>
                       <li>
                         <Link
-                          href="/#contact"
-                          onClick={(e) => {
-                            if (isHome) {
-                              e.preventDefault();
-                              handleAnchorClick("#contact");
-                            } else {
-                              setMenuOpen(false);
-                            }
-                          }}
+                          href="/gallery"
+                          onClick={() => setMenuOpen(false)}
                           className="block py-1 font-serif text-2xl transition-colors hover:text-[#6B4F3E]"
                         >
-                          Enquire
+                          Gallery
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/contact"
+                          onClick={() => setMenuOpen(false)}
+                          className="block py-1 font-serif text-2xl transition-colors hover:text-[#6B4F3E]"
+                        >
+                          Contact
                         </Link>
                       </li>
                     </ul>
@@ -260,35 +235,25 @@ export function Navbar() {
                       Five Project Chapters
                     </p>
                     <ul className="mt-3 space-y-2">
-                      {ALL_PROJECTS.map((proj, idx) => {
-                        const chapterHash = `#chapter-${String(idx + 1).padStart(2, "0")}`;
-                        return (
-                          <li key={proj.slug}>
-                            <Link
-                              href={`/${chapterHash}`}
-                              onClick={(e) => {
-                                if (isHome) {
-                                  e.preventDefault();
-                                  handleAnchorClick(chapterHash);
-                                } else {
-                                  setMenuOpen(false);
-                                }
-                              }}
-                              className="group flex items-center justify-between px-2.5 py-2 transition-colors hover:bg-[#D1B89F]/25"
-                            >
-                              <div>
-                                <span className="block font-serif text-xl text-[#2F2F2F] group-hover:text-[#6B4F3E]">
-                                  {String(idx + 1).padStart(2, "0")} · {proj.name}
-                                </span>
-                                <span className="block font-sans text-xs text-[#2F2F2F]/65">
-                                  {proj.location}
-                                </span>
-                              </div>
-                              <ArrowUpRight className="h-4 w-4 text-[#6B4F3E] opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                            </Link>
-                          </li>
-                        );
-                      })}
+                      {ALL_PROJECTS.map((proj, idx) => (
+                        <li key={proj.slug}>
+                          <Link
+                            href={`/projects/${proj.slug}`}
+                            onClick={() => setMenuOpen(false)}
+                            className="group flex items-center justify-between px-2.5 py-2 transition-colors hover:bg-[#D1B89F]/25"
+                          >
+                            <div>
+                              <span className="block font-serif text-xl text-[#2F2F2F] group-hover:text-[#6B4F3E]">
+                                {String(idx + 1).padStart(2, "0")} · {proj.name}
+                              </span>
+                              <span className="block font-sans text-xs text-[#2F2F2F]/65">
+                                {proj.location}
+                              </span>
+                            </div>
+                            <ArrowUpRight className="h-4 w-4 text-[#6B4F3E] opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          </Link>
+                        </li>
+                      ))}
                     </ul>
                   </div>
                 </div>

@@ -120,7 +120,7 @@ export function ProjectScrollCanvas({ project }: ProjectScrollCanvasProps) {
         {activeSceneIdx === 0 && (
           <div className="pointer-events-auto absolute left-4 top-24 z-20 flex flex-col items-start gap-2 sm:left-10 sm:top-28">
             <Link
-              href="/"
+              href="/projects"
               className="inline-flex items-center gap-1.5 rounded-full border border-[#B68B68]/60 bg-[#F4F0E5]/95 px-3.5 py-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#4D593D] transition-colors hover:bg-[#FFFFFF]"
             >
               <ArrowLeft className="h-3 w-3" />

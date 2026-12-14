@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -186,19 +187,19 @@ export function EntranceHero() {
               promising locations.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a
-                href="#chapter-01"
+              <Link
+                href="/projects"
                 className="inline-flex items-center gap-2 rounded-full bg-[#D1B89F] px-5 py-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2F2F2F]"
               >
                 <span>Explore Our Projects</span>
                 <ArrowRight className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href="#about"
+              </Link>
+              <Link
+                href="/about"
                 className="border-b border-[#D1B89F]/60 pb-0.5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F6EDE2]"
               >
                 Discover Drushika
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -268,20 +269,20 @@ export function EntranceHero() {
               ref={actionsRef}
               className="mt-7 flex flex-wrap items-center gap-4 lg:gap-5"
             >
-              <a
-                href="#chapter-01"
+              <Link
+                href="/projects"
                 className="group inline-flex items-center gap-2.5 rounded-full bg-[#F6EDE2] px-6 py-3 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2F2F2F] transition-all duration-300 hover:bg-[#D1B89F]"
               >
                 <span>Explore Our Projects</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-              </a>
+              </Link>
 
-              <a
-                href="#about"
+              <Link
+                href="/about"
                 className="border-b border-[#D1B89F]/65 pb-1 font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F6EDE2] transition-colors hover:border-[#F6EDE2] hover:text-[#D1B89F]"
               >
                 Discover Drushika
-              </a>
+              </Link>
             </div>
           </div>
 
