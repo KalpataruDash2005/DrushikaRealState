@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -14,17 +14,13 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ContactSection } from "@/components/sections/ContactSection";
-import { ProjectIntroStage } from "./ProjectIntroStage";
 import { ProjectScrollCanvas } from "./ProjectScrollCanvas";
 
 interface ProjectExperiencePageProps {
   project: ProjectConfig;
 }
 
-type StagePhase = "intro" | "ready";
-
 export function ProjectExperiencePage({ project }: ProjectExperiencePageProps) {
-  const [phase, setPhase] = useState<StagePhase>("intro");
 
   useEffect(() => {
     const reducedMotion = window.matchMedia(
@@ -55,22 +51,10 @@ export function ProjectExperiencePage({ project }: ProjectExperiencePageProps) {
     window.scrollTo(0, 0);
   }, [project.slug]);
 
-  const handleIntroComplete = useCallback(() => {
-    setPhase("ready");
-  }, []);
-
   const otherProjects = ALL_PROJECTS.filter((p) => p.slug !== project.slug);
 
   return (
     <>
-      <ProjectIntroStage
-        visible={phase === "intro"}
-        projectName={project.officialTitle}
-        location={project.location}
-        introVideo={project.introVideo}
-        onComplete={handleIntroComplete}
-      />
-
       <Navbar />
 
       <main className="flex-1 bg-[#F6EDE2]">
