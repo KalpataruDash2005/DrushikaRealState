@@ -83,7 +83,7 @@ export function FiveLandmarksSection() {
       if (validCards.length > 0) {
         gsap.fromTo(
           validCards,
-          { y: 32, opacity: 0.3 },
+          { y: 24, opacity: 1 },
           {
             y: 0,
             opacity: 1,
@@ -105,8 +105,8 @@ export function FiveLandmarksSection() {
           inner,
           { scale: 1, opacity: 1 },
           {
-            scale: 0.965,
-            opacity: 0.62,
+            scale: 0.98,
+            opacity: 1,
             ease: "none",
             scrollTrigger: {
               trigger: contactEl,
@@ -136,17 +136,17 @@ export function FiveLandmarksSection() {
         {/* Top Editorial Header Row */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.28em] text-[#6B7058]">
+            <p className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.28em] text-[#4D593D]">
               Our Projects
             </p>
-            <h2 className="mt-3 font-serif text-[clamp(2.35rem,4.5vw,4rem)] font-normal leading-[1.0] tracking-[-0.015em] text-[#2F2F2F]">
+            <h2 className="mt-3 font-serif text-[clamp(2.35rem,4.5vw,4rem)] font-normal leading-[1.0] tracking-[-0.015em] text-[#1C1C17]">
               Five Landmarks.
               <br />
               One Vision.
             </h2>
           </div>
 
-          <p className="max-w-[260px] font-sans text-xs leading-[1.65] text-[#2F2F2F]/75 sm:text-[13px]">
+          <p className="max-w-[260px] font-sans text-xs leading-[1.65] text-[#25251F] sm:text-[13px]">
             A portfolio of thoughtfully planned plotted communities, each with
             its own character and purpose.
           </p>
