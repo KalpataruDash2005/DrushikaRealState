@@ -23,9 +23,11 @@ export const REQUIRED_VIEWPORTS: QaViewport[] = [
   { label: "768x1024", width: 768, height: 1024, category: "tablet", hasTouch: true, isMobile: false, orientation: "portrait" },
   { label: "820x1180", width: 820, height: 1180, category: "tablet", hasTouch: true, isMobile: false, orientation: "portrait" },
   { label: "1024x1366", width: 1024, height: 1366, category: "tablet", hasTouch: true, isMobile: false, orientation: "portrait" },
+  { label: "1194x834", width: 1194, height: 834, category: "tablet", hasTouch: true, isMobile: false, orientation: "landscape" },
   { label: "1280x800", width: 1280, height: 800, category: "desktop", hasTouch: false, isMobile: false, orientation: "landscape" },
   { label: "1366x768", width: 1366, height: 768, category: "desktop", hasTouch: false, isMobile: false, orientation: "landscape" },
   { label: "1440x900", width: 1440, height: 900, category: "desktop", hasTouch: false, isMobile: false, orientation: "landscape" },
+  { label: "1600x900", width: 1600, height: 900, category: "desktop", hasTouch: false, isMobile: false, orientation: "landscape" },
   { label: "1920x1080", width: 1920, height: 1080, category: "desktop", hasTouch: false, isMobile: false, orientation: "landscape" },
   { label: "2560x1440", width: 2560, height: 1440, category: "desktop", hasTouch: false, isMobile: false, orientation: "landscape" },
 ];
@@ -37,10 +39,10 @@ export const LANDSCAPE_HANDHELD_VIEWPORTS: QaViewport[] = [
 ];
 
 export const KEY_VISUAL_VIEWPORTS: QaViewport[] = [
-  REQUIRED_VIEWPORTS[0],  // 320x568
-  REQUIRED_VIEWPORTS[4],  // 390x844
-  REQUIRED_VIEWPORTS[7],  // 673x841 (foldable)
-  REQUIRED_VIEWPORTS[8],  // 768x1024 (tablet)
-  REQUIRED_VIEWPORTS[11], // 1280x800
-  REQUIRED_VIEWPORTS[14], // 1920x1080
+  REQUIRED_VIEWPORTS.find((v) => v.label === "390x844")!,
+  REQUIRED_VIEWPORTS.find((v) => v.label === "430x932")!,
+  REQUIRED_VIEWPORTS.find((v) => v.label === "768x1024")!,
+  REQUIRED_VIEWPORTS.find((v) => v.label === "1024x1366")!,
+  REQUIRED_VIEWPORTS.find((v) => v.label === "1280x800")!,
+  REQUIRED_VIEWPORTS.find((v) => v.label === "1440x900")!,
 ];

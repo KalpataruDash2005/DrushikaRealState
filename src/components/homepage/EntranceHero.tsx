@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, Flower2, Landmark, Route, Trees } from "lucide-react";
 import { PROJECT_VIDEO_MAP } from "@/data/project-videos";
 import { NativeVideoStage } from "./NativeVideoStage";
+import { ConceptCHero } from "./ConceptCHero";
 import { clamp } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -42,7 +43,7 @@ export function EntranceHero() {
       const mm = gsap.matchMedia();
 
       mm.add(
-        "(min-width: 1024px) and (min-height: 600px) and (min-aspect-ratio: 11/10)",
+        "(min-width: 1200px) and (min-height: 640px) and (min-aspect-ratio: 11/10)",
         () => {
           // Initial entrance animation for Desktop Hero Copy
           const introTl = gsap.timeline({ delay: 0.2 });
@@ -156,15 +157,15 @@ export function EntranceHero() {
   return (
     <div
       ref={wrapperRef}
-      className="relative z-10 h-auto w-full [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:h-[235vh] motion-reduce:h-auto"
+      className="relative z-10 h-auto w-full [@media(min-width:1200px)_and_(min-height:640px)_and_(min-aspect-ratio:11/10)]:h-[235vh] motion-reduce:h-auto"
     >
       <section
         id="hero"
         aria-label="Drushika Real Estate grand entrance"
-        className="relative min-h-[100svh] w-full overflow-hidden bg-[#242718] [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:sticky [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:top-0 [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:h-[100svh]"
+        className="relative min-h-[100svh] w-full overflow-hidden bg-[#222719] [@media(min-width:1200px)_and_(min-height:640px)_and_(min-aspect-ratio:11/10)]:sticky [@media(min-width:1200px)_and_(min-height:640px)_and_(min-aspect-ratio:11/10)]:top-0 [@media(min-width:1200px)_and_(min-height:640px)_and_(min-aspect-ratio:11/10)]:h-[100svh] [@media(min-width:1200px)_and_(min-height:640px)_and_(min-aspect-ratio:11/10)]:bg-[#242718]"
       >
-        {/* DESKTOP (1024px+ wide landscape): Exact 16:9 Template Composition with Video Behind Foreground Pillar */}
-        <div className="pointer-events-none absolute inset-0 hidden [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:block">
+        {/* DESKTOP (1200px+ wide landscape fit): Exact 16:9 Template Composition with Video Behind Foreground Pillar */}
+        <div className="pointer-events-none absolute inset-0 hidden [@media(min-width:1200px)_and_(min-height:640px)_and_(min-aspect-ratio:11/10)]:block">
           <div className="relative left-1/2 top-1/2 h-[max(100vh,56.14vw)] w-[max(100vw,178.11vh)] -translate-x-1/2 -translate-y-1/2">
             {/* Layer 1 (z-[5]): Authentic Dahira Residency video masked by foreground sandstone arch */}
             <div className="absolute left-[37.6%] right-[9.6%] top-[12.6%] bottom-[18.0%] z-[5] transform-gpu overflow-hidden bg-[#232614]">
@@ -189,82 +190,13 @@ export function EntranceHero() {
           </div>
         </div>
 
-        {/* RESPONSIVE (< 1024px, portrait tablets, foldables, and short landscape): Preserves Arch, Olive & Sandstone Theme */}
-        <div className="fold-safe-container relative z-20 mx-auto flex min-h-[100svh] w-full max-w-[1200px] flex-col justify-between px-4 pt-[max(4.5rem,calc(env(safe-area-inset-top)+4.25rem))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-8 sm:pt-24 sm:pb-6 [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:hidden">
-          {/* Subtle architectural entrance backdrop texture for mobile/tablet */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/hero-arch-foreground.webp"
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover opacity-20 mix-blend-luminosity"
-          />
+        {/* COMPACT DESIGN — CONCEPT C (< 1200px, tablets, foldables, or non-fitting 1200-1439px) */}
+        <ConceptCHero />
 
-          <div className="my-auto grid w-full items-center gap-4 py-2 [@media(min-width:680px)]:grid-cols-12 [@media(min-width:680px)]:gap-8">
-            <div className="space-y-2.5 sm:space-y-3.5 [@media(min-width:680px)]:col-span-6">
-              <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D1B89F] sm:text-[11px]">
-                PLOTTED COMMUNITIES BY DRUSHIKA
-              </p>
-              <h1 className="font-serif text-[clamp(1.9rem,7.8vw,3.35rem)] font-normal leading-[1.02] tracking-[-0.015em] text-[#F6EDE2] [@media(max-height:480px)]:text-[clamp(1.6rem,4vw,2.25rem)]">
-                Land, Elevated by Vision.
-              </h1>
-              <p className="max-w-sm font-sans text-xs leading-[1.6] text-[#F6EDE2]/85 sm:text-sm">
-                Thoughtfully planned plotted communities across Indore&apos;s most
-                promising locations.
-              </p>
-              <div className="flex flex-wrap items-center gap-3 pt-1 sm:gap-4 sm:pt-2">
-                <Link
-                  href="/projects"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#D1B89F] px-5 py-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2F2F2F] transition-colors hover:bg-[#F6EDE2]"
-                >
-                  <span>Explore Our Projects</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-                <Link
-                  href="/about"
-                  className="inline-flex min-h-[44px] items-center border-b border-[#D1B89F]/60 pb-0.5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F6EDE2] transition-colors hover:text-[#D1B89F]"
-                >
-                  Discover Drushika
-                </Link>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-center [@media(min-width:680px)]:col-span-6">
-              <div className="relative aspect-[16/10] w-full max-w-[440px] overflow-hidden rounded-t-[999px] rounded-b-[12px] border-2 border-[#E8D5B5]/70 bg-[#232614] shadow-[0_14px_40px_rgba(0,0,0,0.35)] [@media(max-height:480px)]:max-h-[58svh] [@media(max-height:480px)]:max-w-[300px] [@media(min-width:680px)_and_(min-height:600px)]:aspect-[4/4.4] [@media(min-width:680px)_and_(min-height:600px)]:max-h-[56svh]">
-                <NativeVideoStage
-                  video={PROJECT_VIDEO_MAP["dahira-residency"]}
-                  startOffsetSec={21}
-                  ariaLabel="Dahira Residency architectural walkthrough"
-                  isPriority={true}
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-x-4 gap-y-2 border-t border-[#D1B89F]/25 pt-3 font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-[#F6EDE2]/90 sm:grid-cols-4 sm:gap-4 [@media(max-height:480px)]:hidden">
-            <div className="flex items-center gap-2">
-              <Landmark className="h-3.5 w-3.5 shrink-0 text-[#D1B89F]" />
-              <span>Gated Communities</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Trees className="h-3.5 w-3.5 shrink-0 text-[#D1B89F]" />
-              <span>Lush Landscapes</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Flower2 className="h-3.5 w-3.5 shrink-0 text-[#D1B89F]" />
-              <span>Lifestyle Amenities</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Route className="h-3.5 w-3.5 shrink-0 text-[#D1B89F]" />
-              <span>Prime Connectivity</span>
-            </div>
-          </div>
-        </div>
-
-        {/* DESKTOP (1024px+ wide landscape) LEFT EDITORIAL CONTENT + BOTTOM 4-FEATURE STRIP */}
+        {/* DESKTOP (1200px+ wide landscape) LEFT EDITORIAL CONTENT + BOTTOM 4-FEATURE STRIP */}
         <div
           ref={heroCopyRef}
-          className="relative z-20 hidden h-full w-full [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:block"
+          className="relative z-20 hidden h-full w-full [@media(min-width:1200px)_and_(min-height:640px)_and_(min-aspect-ratio:11/10)]:block"
         >
           {/* Left Content Area: ~7% from left, max-w ~26-29% (safe from Mate XT left hinge at 33.3%) */}
           <div className="absolute left-[7%] top-[20%] max-w-[min(27vw,420px)]">
@@ -351,7 +283,7 @@ export function EntranceHero() {
         <div
           ref={bgScrimRef}
           style={{ opacity: 0 }}
-          className="pointer-events-none absolute inset-0 z-[5] hidden [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:block"
+          className="pointer-events-none absolute inset-0 z-[5] hidden [@media(min-width:1200px)_and_(min-height:640px)_and_(min-aspect-ratio:11/10)]:block"
         >
           <Image
             src="/images/drushika-hero-entrance.webp"
@@ -369,7 +301,7 @@ export function EntranceHero() {
         <div
           ref={skyBackdropRef}
           style={{ opacity: 0 }}
-          className="pointer-events-none absolute inset-0 z-10 hidden overflow-hidden bg-gradient-to-b from-[#6B4F3E] via-[#594133] to-[#4A3529] [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:block"
+          className="pointer-events-none absolute inset-0 z-10 hidden overflow-hidden bg-gradient-to-b from-[#6B4F3E] via-[#594133] to-[#4A3529] [@media(min-width:1200px)_and_(min-height:640px)_and_(min-aspect-ratio:11/10)]:block"
         >
           {/* Subtle architectural entrance image bleeding through softly */}
           <Image
@@ -392,7 +324,7 @@ export function EntranceHero() {
         </div>
 
         {/* STAGE A: Thin Outlined DRUSHIKA / REAL ESTATE (Desktop only) */}
-        <div className="pointer-events-none absolute inset-0 z-20 hidden items-center justify-center px-4 sm:px-8 [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:flex">
+        <div className="pointer-events-none absolute inset-0 z-20 hidden items-center justify-center px-4 sm:px-8 [@media(min-width:1200px)_and_(min-height:640px)_and_(min-aspect-ratio:11/10)]:flex">
           <div
             ref={outlineSvgRef}
             aria-hidden="true"
@@ -409,7 +341,7 @@ export function EntranceHero() {
         </div>
 
         {/* STAGE B: High-Contrast Image-Filled DRUSHIKA + Crisp REAL ESTATE (Desktop only) */}
-        <div className="pointer-events-none absolute inset-0 z-20 hidden items-center justify-center px-4 sm:px-8 [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:flex">
+        <div className="pointer-events-none absolute inset-0 z-20 hidden items-center justify-center px-4 sm:px-8 [@media(min-width:1200px)_and_(min-height:640px)_and_(min-aspect-ratio:11/10)]:flex">
           <div
             ref={maskedSvgRef}
             aria-hidden="true"
@@ -434,17 +366,17 @@ export function EntranceHero() {
         <div
           ref={cloudLeftRef}
           style={{ opacity: 0 }}
-          className="pointer-events-none absolute -bottom-24 -left-24 z-30 hidden h-[55vh] w-[70vw] rounded-full bg-[radial-gradient(closest-side,rgba(246,237,226,0.78),rgba(246,237,226,0.28),transparent)] blur-2xl will-change-transform [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:block"
+          className="pointer-events-none absolute -bottom-24 -left-24 z-30 hidden h-[55vh] w-[70vw] rounded-full bg-[radial-gradient(closest-side,rgba(246,237,226,0.78),rgba(246,237,226,0.28),transparent)] blur-2xl will-change-transform [@media(min-width:1200px)_and_(min-height:640px)_and_(min-aspect-ratio:11/10)]:block"
         />
         <div
           ref={cloudRightRef}
           style={{ opacity: 0 }}
-          className="pointer-events-none absolute -bottom-20 -right-24 z-30 hidden h-[58vh] w-[72vw] rounded-full bg-[radial-gradient(closest-side,rgba(246,237,226,0.78),rgba(246,237,226,0.28),transparent)] blur-2xl will-change-transform [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:block"
+          className="pointer-events-none absolute -bottom-20 -right-24 z-30 hidden h-[58vh] w-[72vw] rounded-full bg-[radial-gradient(closest-side,rgba(246,237,226,0.78),rgba(246,237,226,0.28),transparent)] blur-2xl will-change-transform [@media(min-width:1200px)_and_(min-height:640px)_and_(min-aspect-ratio:11/10)]:block"
         />
         <div
           ref={cloudVeilRef}
           style={{ opacity: 0 }}
-          className="pointer-events-none absolute inset-0 z-30 hidden bg-gradient-to-b from-transparent via-[#F6EDE2]/25 to-[#F6EDE2]/85 [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:block"
+          className="pointer-events-none absolute inset-0 z-30 hidden bg-gradient-to-b from-transparent via-[#F6EDE2]/25 to-[#F6EDE2]/85 [@media(min-width:1200px)_and_(min-height:640px)_and_(min-aspect-ratio:11/10)]:block"
         />
       </section>
     </div>

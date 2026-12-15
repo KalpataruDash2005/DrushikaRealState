@@ -62,7 +62,7 @@ export function Navbar() {
       >
         <nav
           aria-label="Global header"
-          className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-4 sm:h-20 sm:px-10 lg:px-12"
+          className="mx-auto flex h-[76px] max-w-[1600px] items-center justify-between px-4 md:h-[84px] sm:px-10 lg:h-20 lg:px-12"
         >
           {/* Left: Official Drushika Logo + Brand Wordmark */}
           <Link

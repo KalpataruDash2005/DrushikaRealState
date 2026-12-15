@@ -23,7 +23,7 @@ export function HomePageClient() {
     if (reducedMotion) return;
 
     const useLenis = window.matchMedia(
-      "(min-width: 1024px) and (pointer: fine)"
+      "(min-width: 1200px) and (min-height: 640px) and (min-aspect-ratio: 11/10) and (pointer: fine)"
     ).matches;
 
     let lenis: Lenis | null = null;

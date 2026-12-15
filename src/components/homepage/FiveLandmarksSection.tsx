@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ALL_PROJECTS } from "@/data/projects";
 import { PROJECT_VIDEO_MAP } from "@/data/project-videos";
 import { NativeVideoStage } from "./NativeVideoStage";
+import { ConceptCFiveProjects } from "./ConceptCFiveProjects";
 import { ProjectSlug } from "@/types";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -79,57 +80,66 @@ export function FiveLandmarksSection() {
     if (reducedMotion) return;
 
     const ctx = gsap.context(() => {
-      const validCards = cardRefs.current.filter(Boolean);
-      if (validCards.length > 0) {
-        gsap.fromTo(
-          validCards,
-          { y: 24, opacity: 1 },
-          {
-            y: 0,
-            opacity: 1,
-            stagger: 0.08,
-            ease: "none",
-            scrollTrigger: {
-              trigger: section,
-              start: "top 88%",
-              end: "top 24%",
-              scrub: true,
-              invalidateOnRefresh: true,
-            },
-          }
-        );
-      }
+      const mm = gsap.matchMedia();
 
-      const contactEl = document.getElementById("contact");
-      if (contactEl) {
-        gsap.fromTo(
-          inner,
-          { scale: 1, opacity: 1 },
-          {
-            scale: 0.98,
-            opacity: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: contactEl,
-              start: "top bottom",
-              end: "top top",
-              scrub: true,
-            },
+      mm.add(
+        "(min-width: 1200px) and (min-height: 640px) and (min-aspect-ratio: 11/10)",
+        () => {
+          const validCards = cardRefs.current.filter(Boolean);
+          if (validCards.length > 0) {
+            gsap.fromTo(
+              validCards,
+              { y: 24, opacity: 1 },
+              {
+                y: 0,
+                opacity: 1,
+                stagger: 0.08,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: section,
+                  start: "top 88%",
+                  end: "top 24%",
+                  scrub: true,
+                  invalidateOnRefresh: true,
+                },
+              }
+            );
           }
-        );
-      }
+
+          const contactEl = document.getElementById("contact");
+          if (contactEl) {
+            gsap.fromTo(
+              inner,
+              { scale: 1, opacity: 1 },
+              {
+                scale: 0.98,
+                opacity: 1,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: contactEl,
+                  start: "top bottom",
+                  end: "top top",
+                  scrub: true,
+                },
+              }
+            );
+          }
+        }
+      );
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section
-      id="five-landmarks"
-      ref={sectionRef}
-      aria-label="Five Landmarks. One Vision."
-      className="fold-safe-container relative z-[16] flex min-h-[100svh] w-full flex-col overflow-x-clip border-t border-[#D1B89F]/55 bg-[#F6EDE2] px-5 pt-12 pb-16 text-[#2F2F2F] sm:px-10 sm:pt-14 sm:pb-16 lg:px-12 lg:pt-14 lg:pb-14 lg:[@media(min-height:650px)]:sticky lg:[@media(min-height:650px)]:top-0"
-    >
+    <>
+      <ConceptCFiveProjects />
+      <section
+        id="five-landmarks"
+        ref={sectionRef}
+        aria-label="Five Landmarks. One Vision."
+        className="fold-safe-container relative z-[16] hidden min-h-[100svh] w-full flex-col overflow-x-clip border-t border-[#D1B89F]/55 bg-[#F6EDE2] px-5 pt-12 pb-16 text-[#2F2F2F] sm:px-10 sm:pt-14 sm:pb-16 lg:px-12 lg:pt-14 lg:pb-14 [@media(min-width:1200px)_and_(min-height:640px)_and_(min-aspect-ratio:11/10)]:sticky [@media(min-width:1200px)_and_(min-height:640px)_and_(min-aspect-ratio:11/10)]:top-0 [@media(min-width:1200px)_and_(min-height:640px)_and_(min-aspect-ratio:11/10)]:flex"
+      >
       <div
         ref={innerRef}
         className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 origin-top flex-col will-change-transform"
@@ -197,5 +207,6 @@ export function FiveLandmarksSection() {
         </div>
       </div>
     </section>
+    </>
   );
 }
