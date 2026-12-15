@@ -24,7 +24,7 @@ const LANDMARK_SPECS: LandmarkVisualSpec[] = [
   {
     slug: "ayodhyapuram",
     displayLabel: "AYODHYAPURAM",
-    heightClass: "h-[300px] sm:h-[340px] lg:h-[370px]",
+    heightClass: "h-[240px] sm:h-[330px] lg:h-[370px]",
     startOffsetSec: 4,
     objectPosition: "50% 35%",
     scrimClass: "from-[#5A4836]/95 via-[#5A4836]/60 to-transparent",
@@ -32,7 +32,7 @@ const LANDMARK_SPECS: LandmarkVisualSpec[] = [
   {
     slug: "vrindavan",
     displayLabel: "VRINDAVAN",
-    heightClass: "h-[315px] sm:h-[355px] lg:h-[390px]",
+    heightClass: "h-[255px] sm:h-[345px] lg:h-[390px]",
     startOffsetSec: 14,
     objectPosition: "50% 45%",
     scrimClass: "from-[#444A30]/95 via-[#444A30]/60 to-transparent",
@@ -40,7 +40,7 @@ const LANDMARK_SPECS: LandmarkVisualSpec[] = [
   {
     slug: "dahira-residency",
     displayLabel: "DAHIRA\nRESIDENCY",
-    heightClass: "h-[350px] sm:h-[400px] lg:h-[455px]",
+    heightClass: "h-[275px] sm:h-[385px] lg:h-[455px]",
     startOffsetSec: 16,
     objectPosition: "50% 45%",
     scrimClass: "from-[#55442D]/95 via-[#55442D]/60 to-transparent",
@@ -48,7 +48,7 @@ const LANDMARK_SPECS: LandmarkVisualSpec[] = [
   {
     slug: "drushika-premium",
     displayLabel: "DRUSHIKA\nPREMIUM",
-    heightClass: "h-[335px] sm:h-[380px] lg:h-[425px]",
+    heightClass: "h-[265px] sm:h-[365px] lg:h-[425px]",
     startOffsetSec: 20,
     objectPosition: "50% 40%",
     scrimClass: "from-[#353324]/95 via-[#353324]/60 to-transparent",
@@ -56,7 +56,7 @@ const LANDMARK_SPECS: LandmarkVisualSpec[] = [
   {
     slug: "drushika-imperial",
     displayLabel: "DRUSHIKA\nIMPERIAL",
-    heightClass: "h-[305px] sm:h-[345px] lg:h-[375px]",
+    heightClass: "h-[245px] sm:h-[335px] lg:h-[375px]",
     startOffsetSec: 10,
     objectPosition: "50% 45%",
     scrimClass: "from-[#584730]/95 via-[#584730]/60 to-transparent",
@@ -127,7 +127,7 @@ export function FiveLandmarksSection() {
       id="five-landmarks"
       ref={sectionRef}
       aria-label="Five Landmarks. One Vision."
-      className="sticky top-0 z-[16] flex min-h-[100svh] w-full flex-col overflow-x-clip border-t border-[#D1B89F]/55 bg-[#F6EDE2] px-5 pt-12 pb-12 text-[#2F2F2F] sm:px-10 sm:pt-14 sm:pb-14 lg:px-12 lg:pt-14 lg:pb-14"
+      className="relative z-[16] flex min-h-[100svh] w-full flex-col overflow-x-clip border-t border-[#D1B89F]/55 bg-[#F6EDE2] px-5 pt-12 pb-12 text-[#2F2F2F] sm:px-10 sm:pt-14 sm:pb-14 lg:px-12 lg:pt-14 lg:pb-14 lg:[@media(min-height:650px)]:sticky lg:[@media(min-height:650px)]:top-0"
     >
       <div
         ref={innerRef}

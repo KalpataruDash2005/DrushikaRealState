@@ -260,7 +260,7 @@ export function ProjectChapters({
               sectionRefs.current[idx] = el;
             }}
             aria-label={`Chapter ${String(idx + 1).padStart(2, "0")}: ${proj.officialTitle}`}
-            className="sticky top-0 flex min-h-[100svh] w-full flex-col justify-between overflow-x-clip border-t border-[#D1B89F]/70 px-5 pt-12 pb-6 shadow-[0_-18px_45px_rgba(47,47,47,0.12)] sm:px-10 sm:pt-14 sm:pb-8 lg:px-12 lg:pt-[52px] lg:pb-6"
+            className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-x-clip border-t border-[#D1B89F]/70 px-5 pt-12 pb-8 shadow-[0_-18px_45px_rgba(47,47,47,0.12)] sm:px-10 sm:pt-14 sm:pb-10 lg:px-12 lg:pt-[52px] lg:pb-6 lg:[@media(min-height:650px)]:sticky lg:[@media(min-height:650px)]:top-0"
             style={{
               backgroundColor: theme.bg,
               backgroundImage:
@@ -437,7 +437,7 @@ export function ProjectChapters({
               ref={(el) => {
                 innerCardRefs.current[idx] = el;
               }}
-              className="flex flex-1 flex-col justify-between origin-top will-change-transform"
+              className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-between origin-top will-change-transform"
             >
             {/* Consistent Safe-Area Project Number & Location Header */}
             <div className="relative z-30">
@@ -478,7 +478,7 @@ export function ProjectChapters({
                     }}
                     className="will-change-transform"
                   >
-                    <h2 className="font-serif text-[clamp(2.2rem,4.4vw,4rem)] font-medium uppercase leading-[0.94] tracking-[-0.018em] text-[#2F2F2F]">
+                    <h2 className="font-serif text-[clamp(1.7rem,4.4vw,4rem)] font-medium uppercase leading-[0.94] tracking-[-0.018em] text-[#2F2F2F]">
                       AYODHYAPURAM
                     </h2>
                   </div>
@@ -515,7 +515,7 @@ export function ProjectChapters({
                         href={YOUTUBE_CHANNEL_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-[#6B4F3E]/55 px-4 py-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2F2F2F] transition-colors hover:bg-[#6B4F3E] hover:text-[#F6EDE2]"
+                        className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#6B4F3E]/55 px-5 py-2 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2F2F2F] transition-colors hover:bg-[#6B4F3E] hover:text-[#F6EDE2]"
                       >
                         <span>Explore</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -622,7 +622,7 @@ export function ProjectChapters({
                     }}
                     className="will-change-transform"
                   >
-                    <h2 className="font-serif text-[clamp(2.5rem,5vw,4.5rem)] font-normal uppercase leading-[0.96] tracking-[0.04em] text-[#FFFFFF]">
+                    <h2 className="font-serif text-[clamp(1.9rem,5vw,4.5rem)] font-normal uppercase leading-[0.96] tracking-[0.04em] text-[#FFFFFF]">
                       VRINDAVAN
                     </h2>
                   </div>
@@ -642,7 +642,7 @@ export function ProjectChapters({
                         href={YOUTUBE_CHANNEL_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2.5 border-b border-[#E8D5B5]/60 pb-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-[#F6EDE2] transition-colors hover:border-[#FFFFFF] hover:text-[#FFFFFF]"
+                        className="inline-flex min-h-[44px] items-center gap-2.5 border-b border-[#E8D5B5]/60 pb-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-[#F6EDE2] transition-colors hover:border-[#FFFFFF] hover:text-[#FFFFFF]"
                       >
                         <span>Explore</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -691,7 +691,7 @@ export function ProjectChapters({
                     }}
                     className="will-change-transform"
                   >
-                    <h2 className="font-serif text-[clamp(2.4rem,4.7vw,4.35rem)] font-normal uppercase leading-[0.96] tracking-[0.02em] text-[#F6EDE2]">
+                    <h2 className="font-serif text-[clamp(1.85rem,4.7vw,4.35rem)] font-normal uppercase leading-[0.96] tracking-[0.02em] text-[#F6EDE2]">
                       DAHIRA
                       <br />
                       RESIDENCY
@@ -716,7 +716,7 @@ export function ProjectChapters({
                         href={YOUTUBE_CHANNEL_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2.5 border-b border-[#D1B89F]/55 pb-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-[#F6EDE2] transition-colors hover:border-[#F6EDE2] hover:text-[#FFFFFF]"
+                        className="inline-flex min-h-[44px] items-center gap-2.5 border-b border-[#D1B89F]/55 pb-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-[#F6EDE2] transition-colors hover:border-[#F6EDE2] hover:text-[#FFFFFF]"
                       >
                         <span>Explore</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -739,7 +739,7 @@ export function ProjectChapters({
                     }}
                     className="will-change-transform"
                   >
-                    <h2 className="font-serif text-[clamp(2.3rem,4.6vw,4.15rem)] font-medium uppercase leading-[0.92] tracking-[0.015em] text-[#2F2F2F]">
+                    <h2 className="font-serif text-[clamp(1.9rem,4.6vw,4.15rem)] font-medium uppercase leading-[0.92] tracking-[0.015em] text-[#2F2F2F]">
                       PREMIUM
                     </h2>
                   </div>
@@ -810,7 +810,7 @@ export function ProjectChapters({
                       href={YOUTUBE_CHANNEL_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-[#6B7058]/60 px-4 py-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2F2F2F] transition-colors hover:bg-[#6B7058] hover:text-[#F6EDE2]"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#6B7058]/60 px-5 py-2 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2F2F2F] transition-colors hover:bg-[#6B7058] hover:text-[#F6EDE2]"
                     >
                       <span>Explore</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -832,7 +832,7 @@ export function ProjectChapters({
                     }}
                     className="relative z-20 will-change-transform"
                   >
-                    <h2 className="font-serif text-[clamp(2.6rem,5.8vw,5.1rem)] font-medium uppercase leading-[0.88] tracking-[-0.02em] text-[#2F2F2F]">
+                    <h2 className="font-serif text-[clamp(1.9rem,5.8vw,5.1rem)] font-medium uppercase leading-[0.88] tracking-[-0.02em] text-[#2F2F2F]">
                       IMPERIAL
                     </h2>
                   </div>
@@ -857,7 +857,7 @@ export function ProjectChapters({
                         href={YOUTUBE_CHANNEL_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-[#6B4F3E]/60 px-5 py-2 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2F2F2F] transition-colors hover:bg-[#6B4F3E] hover:text-[#F6EDE2]"
+                        className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#6B4F3E]/60 px-5 py-2 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2F2F2F] transition-colors hover:bg-[#6B4F3E] hover:text-[#F6EDE2]"
                       >
                         <span>Explore</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />

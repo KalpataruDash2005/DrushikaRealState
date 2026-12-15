@@ -172,7 +172,7 @@ export function Footer() {
     <footer
       ref={footerRef}
       aria-label="Drushika Real Estate footer"
-      className="relative z-30 flex min-h-[108vh] flex-col justify-between overflow-hidden bg-[#6B7058] text-[#F6EDE2] shadow-[0_-18px_45px_rgba(47,47,47,0.16)]"
+      className="relative z-30 flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#6B7058] text-[#F6EDE2] shadow-[0_-18px_45px_rgba(47,47,47,0.16)] lg:min-h-[108vh]"
     >
       {/* Subtle top sand architectural divider */}
       <div
@@ -180,7 +180,7 @@ export function Footer() {
         className="h-[1px] w-full bg-[#D1B89F]/50"
       />
 
-      <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-between px-5 pt-24 pb-12 sm:px-10 sm:pt-28 sm:pb-14 lg:px-12">
+      <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-between px-5 pt-20 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:px-10 sm:pt-28 sm:pb-14 lg:px-12">
         {/* Supporting Verified Information Columns (Visually Secondary to DRUSHIKA) */}
         <div className="grid gap-12 border-b border-[#D1B89F]/40 pb-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:pb-20">
           {/* Column 1: Company Identity */}
@@ -315,7 +315,7 @@ export function Footer() {
           <div className="overflow-hidden">
             <span
               ref={brandMainRef}
-              className="block origin-bottom-left font-serif text-[clamp(2.85rem,13.6vw,13.2rem)] font-normal uppercase leading-[0.88] tracking-[-0.02em] text-[#FFFFFF] will-change-transform"
+              className="block origin-bottom-left font-serif text-[clamp(2.25rem,12.5vw,13.2rem)] font-normal uppercase leading-[0.88] tracking-[-0.02em] text-[#FFFFFF] will-change-transform"
             >
               DRUSHIKA
             </span>

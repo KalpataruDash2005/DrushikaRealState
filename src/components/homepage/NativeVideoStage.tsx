@@ -126,9 +126,11 @@ export function NativeVideoStage({
 
     io.observe(container);
     window.addEventListener("drushika:stack-change", syncPlayback);
+    document.addEventListener("visibilitychange", syncPlayback);
 
     return () => {
       window.removeEventListener("drushika:stack-change", syncPlayback);
+      document.removeEventListener("visibilitychange", syncPlayback);
       vid.removeEventListener("loadedmetadata", handleLoadedMetadata);
       vid.removeEventListener("canplay", handleCanPlay);
       vid.removeEventListener("stalled", handleStalled);

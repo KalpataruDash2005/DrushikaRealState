@@ -119,7 +119,7 @@ export function BrandIntroLoader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, y: reducedMotion ? 0 : "-3%" }}
           transition={{ duration: reducedMotion ? 0.2 : 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-50 flex flex-col justify-between overflow-hidden bg-[#25251F] px-6 py-8 text-[#F4F0E5] sm:px-12 sm:py-10"
+          className="fixed inset-0 z-50 flex h-[100dvh] flex-col justify-between overflow-hidden bg-[#25251F] px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-[#F4F0E5] sm:px-12 sm:py-10"
           role="status"
           aria-live="polite"
           data-loader-state={loaderState}
@@ -201,7 +201,7 @@ export function BrandIntroLoader() {
                 <button
                   type="button"
                   onClick={dismiss}
-                  className="underline decoration-[#B68B68]/70 underline-offset-4 transition-colors hover:text-[#FFFFFF]"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center underline decoration-[#B68B68]/70 underline-offset-4 transition-colors hover:text-[#FFFFFF]"
                 >
                   Skip
                 </button>

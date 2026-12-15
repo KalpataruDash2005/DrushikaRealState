@@ -35,12 +35,26 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [menuOpen]);
+
   return (
     <>
       {/* Full-Width Editorial Header Bar (Crisp dark translucent olive) */}
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-40 border-b border-[#E8D5B5]/25 bg-[#1F2214]/72 antialiased backdrop-blur-sm transition-all duration-300 ease-out",
+          "fixed inset-x-0 top-0 z-40 border-b border-[#E8D5B5]/25 bg-[#1F2214]/72 pt-[env(safe-area-inset-top)] antialiased backdrop-blur-sm transition-all duration-300 ease-out",
           hidden && !menuOpen
             ? "-translate-y-full opacity-0 pointer-events-none"
             : "translate-y-0 opacity-100"
@@ -48,7 +62,7 @@ export function Navbar() {
       >
         <nav
           aria-label="Global header"
-          className="mx-auto flex h-20 max-w-[1600px] items-center justify-between px-5 sm:px-10 lg:px-12"
+          className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-4 sm:h-20 sm:px-10 lg:px-12"
         >
           {/* Left: Official Drushika Logo + Brand Wordmark */}
           <Link
@@ -96,11 +110,11 @@ export function Navbar() {
           </ul>
 
           {/* Far Right: Enquire Now CTA + Mobile Menu Trigger */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
             <Link
               href="/contact"
               onClick={() => setMenuOpen(false)}
-              className="hidden items-center gap-2 rounded-full border border-[#D1B89F]/60 px-5 py-2 font-sans text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#F6EDE2] transition-colors hover:bg-[#D1B89F] hover:text-[#2F2F2F] sm:inline-flex"
+              className="hidden min-h-[40px] items-center gap-2 rounded-full border border-[#D1B89F]/60 px-4 py-2 font-sans text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#F6EDE2] transition-colors hover:bg-[#D1B89F] hover:text-[#2F2F2F] min-[420px]:inline-flex sm:px-5"
             >
               Enquire Now
             </Link>
@@ -110,7 +124,7 @@ export function Navbar() {
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
-              className="group inline-flex items-center gap-2 py-1 font-sans text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#F6EDE2] transition-colors hover:text-[#D1B89F] focus:outline-none lg:hidden"
+              className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 px-2 py-2 font-sans text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#F6EDE2] transition-colors hover:text-[#D1B89F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D1B89F] lg:hidden"
             >
               <span>{menuOpen ? "Close" : "Menu"}</span>
               <span className="flex flex-col gap-[3.5px]">
@@ -150,7 +164,7 @@ export function Navbar() {
               exit={{ x: "100%" }}
               transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="flex h-full w-full max-w-md flex-col justify-between overflow-y-auto border-l border-[#D1B89F] bg-[#F6EDE2] px-7 py-8 text-[#2F2F2F] shadow-2xl sm:px-10"
+              className="flex h-full w-full max-w-md flex-col justify-between overflow-y-auto border-l border-[#D1B89F] bg-[#F6EDE2] px-6 pt-[max(1.75rem,env(safe-area-inset-top))] pb-[max(1.75rem,env(safe-area-inset-bottom))] text-[#2F2F2F] shadow-2xl sm:px-10"
             >
               <div>
                 <div className="flex items-center justify-between border-b border-[#D1B89F] pb-5">
@@ -170,23 +184,23 @@ export function Navbar() {
                     type="button"
                     onClick={() => setMenuOpen(false)}
                     aria-label="Close navigation menu"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D1B89F] text-[#2F2F2F] transition-colors hover:bg-[#D1B89F]/30"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#D1B89F] text-[#2F2F2F] transition-colors hover:bg-[#D1B89F]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6B4F3E]"
                   >
-                    <X className="h-4 w-4" />
+                    <X className="h-5 w-5" />
                   </button>
                 </div>
 
-                <div className="mt-7 space-y-6">
+                <div className="mt-6 space-y-6">
                   <div>
                     <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.24em] text-[#6B7058]">
                       Experience
                     </p>
-                    <ul className="mt-3 space-y-1.5">
+                    <ul className="mt-2 space-y-0.5">
                       <li>
                         <Link
                           href="/"
                           onClick={() => setMenuOpen(false)}
-                          className="block py-1 font-serif text-2xl transition-colors hover:text-[#6B4F3E]"
+                          className="flex min-h-[44px] items-center font-serif text-2xl transition-colors hover:text-[#6B4F3E]"
                         >
                           Home
                         </Link>
@@ -195,7 +209,7 @@ export function Navbar() {
                         <Link
                           href="/projects"
                           onClick={() => setMenuOpen(false)}
-                          className="block py-1 font-serif text-2xl transition-colors hover:text-[#6B4F3E]"
+                          className="flex min-h-[44px] items-center font-serif text-2xl transition-colors hover:text-[#6B4F3E]"
                         >
                           Projects
                         </Link>
@@ -204,7 +218,7 @@ export function Navbar() {
                         <Link
                           href="/about"
                           onClick={() => setMenuOpen(false)}
-                          className="block py-1 font-serif text-2xl transition-colors hover:text-[#6B4F3E]"
+                          className="flex min-h-[44px] items-center font-serif text-2xl transition-colors hover:text-[#6B4F3E]"
                         >
                           About Drushika
                         </Link>
@@ -213,7 +227,7 @@ export function Navbar() {
                         <Link
                           href="/gallery"
                           onClick={() => setMenuOpen(false)}
-                          className="block py-1 font-serif text-2xl transition-colors hover:text-[#6B4F3E]"
+                          className="flex min-h-[44px] items-center font-serif text-2xl transition-colors hover:text-[#6B4F3E]"
                         >
                           Gallery
                         </Link>
@@ -222,25 +236,34 @@ export function Navbar() {
                         <Link
                           href="/contact"
                           onClick={() => setMenuOpen(false)}
-                          className="block py-1 font-serif text-2xl transition-colors hover:text-[#6B4F3E]"
+                          className="flex min-h-[44px] items-center font-serif text-2xl transition-colors hover:text-[#6B4F3E]"
                         >
                           Contact
                         </Link>
                       </li>
                     </ul>
+                    <div className="mt-4">
+                      <Link
+                        href="/contact"
+                        onClick={() => setMenuOpen(false)}
+                        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#6B4F3E] px-6 py-3 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#F6EDE2] transition-colors hover:bg-[#2F2F2F]"
+                      >
+                        Enquire Now
+                      </Link>
+                    </div>
                   </div>
 
                   <div className="border-t border-[#D1B89F] pt-6">
                     <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.24em] text-[#6B7058]">
                       Five Project Chapters
                     </p>
-                    <ul className="mt-3 space-y-2">
+                    <ul className="mt-3 space-y-1">
                       {ALL_PROJECTS.map((proj, idx) => (
                         <li key={proj.slug}>
                           <Link
                             href={`/projects/${proj.slug}`}
                             onClick={() => setMenuOpen(false)}
-                            className="group flex items-center justify-between px-2.5 py-2 transition-colors hover:bg-[#D1B89F]/25"
+                            className="group flex min-h-[44px] items-center justify-between px-2.5 py-2 transition-colors hover:bg-[#D1B89F]/25"
                           >
                             <div>
                               <span className="block font-serif text-xl text-[#2F2F2F] group-hover:text-[#6B4F3E]">

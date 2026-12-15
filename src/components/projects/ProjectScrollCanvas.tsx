@@ -17,17 +17,20 @@ interface ProjectScrollCanvasProps {
   project: ProjectConfig;
 }
 
-function getOverlayPosition(safeArea: SceneSafeArea): string {
+function getOverlayPosition(safeArea: SceneSafeArea, isFirst: boolean): string {
+  if (isFirst) {
+    return "bottom-20 left-4 right-4 sm:right-auto sm:bottom-14 sm:left-10 items-start text-left";
+  }
   switch (safeArea) {
     case "top-left":
-      return "top-24 left-4 sm:top-28 sm:left-10 items-start text-left";
+      return "top-24 left-4 right-4 sm:right-auto sm:top-28 sm:left-10 items-start text-left";
     case "top-right":
-      return "top-24 right-4 sm:top-28 sm:right-10 items-end text-right";
+      return "top-24 left-4 right-4 sm:left-auto sm:top-28 sm:right-10 items-end text-right";
     case "right":
-      return "bottom-20 right-4 sm:bottom-14 sm:right-10 items-end text-right";
+      return "bottom-20 left-4 right-4 sm:left-auto sm:bottom-14 sm:right-10 items-end text-right";
     case "left":
     default:
-      return "bottom-20 left-4 sm:bottom-14 sm:left-10 items-start text-left";
+      return "bottom-20 left-4 right-4 sm:right-auto sm:bottom-14 sm:left-10 items-start text-left";
   }
 }
 
@@ -96,7 +99,7 @@ export function ProjectScrollCanvas({ project }: ProjectScrollCanvasProps) {
   }, [project.scenes.length]);
 
   const activeScene = project.scenes[activeSceneIdx] ?? project.scenes[0];
-  const posClass = getOverlayPosition(activeScene?.safeArea ?? "left");
+  const posClass = getOverlayPosition(activeScene?.safeArea ?? "left", activeSceneIdx === 0);
   const panelClass = getPanelStyle(
     activeScene?.layoutVariant ?? "split-left",
     activeSceneIdx === 0
@@ -110,7 +113,7 @@ export function ProjectScrollCanvas({ project }: ProjectScrollCanvasProps) {
       className="relative bg-[#F4F0E5]"
       style={{ height: `${project.scrollHeightVh}vh` }}
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#25251F]">
+      <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#25251F]">
         <NativeVideoStage
           video={videoSource}
           ariaLabel={`${project.name} architectural walkthrough video`}
@@ -118,16 +121,16 @@ export function ProjectScrollCanvas({ project }: ProjectScrollCanvasProps) {
         />
 
         {activeSceneIdx === 0 && (
-          <div className="pointer-events-auto absolute left-4 top-24 z-20 flex flex-col items-start gap-2 sm:left-10 sm:top-28">
+          <div className="pointer-events-auto absolute left-4 top-[max(4.75rem,calc(env(safe-area-inset-top)+4.25rem))] z-20 flex max-w-[calc(100vw-2rem)] flex-col items-start gap-2 sm:left-10 sm:top-28">
             <Link
               href="/projects"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#B68B68]/60 bg-[#F4F0E5]/95 px-3.5 py-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#4D593D] transition-colors hover:bg-[#FFFFFF]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#B68B68]/60 bg-[#F4F0E5]/95 px-4 py-2 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#4D593D] transition-colors hover:bg-[#FFFFFF]"
             >
-              <ArrowLeft className="h-3 w-3" />
+              <ArrowLeft className="h-3.5 w-3.5" />
               <span>All Projects</span>
             </Link>
             <div className="inline-flex items-center gap-1.5 border border-[#B68B68]/55 bg-[#F4F0E5]/95 px-3.5 py-1.5">
-              <MapPin className="h-3 w-3 text-[#4D593D]" />
+              <MapPin className="h-3 w-3 shrink-0 text-[#4D593D]" />
               <span className="font-sans text-[11px] font-medium text-[#25251F]">
                 {project.officialTitle} · {project.location}
               </span>
@@ -152,11 +155,11 @@ export function ProjectScrollCanvas({ project }: ProjectScrollCanvasProps) {
                   {activeScene.eyebrow}
                 </p>
                 {activeSceneIdx === 0 ? (
-                  <h1 className="mt-2 font-serif text-4xl font-semibold uppercase leading-[1.02] tracking-tight text-[#25251F] sm:text-5xl">
+                  <h1 className="mt-2 font-serif text-[clamp(1.75rem,5vw,3rem)] font-semibold uppercase leading-[1.02] tracking-tight text-[#25251F]">
                     {activeScene.title}
                   </h1>
                 ) : (
-                  <h2 className="mt-1.5 font-serif text-2xl font-medium leading-tight text-[#25251F] sm:text-3xl">
+                  <h2 className="mt-1.5 font-serif text-[clamp(1.35rem,3.5vw,1.875rem)] font-medium leading-tight text-[#25251F]">
                     {activeScene.title}
                   </h2>
                 )}
@@ -168,7 +171,7 @@ export function ProjectScrollCanvas({ project }: ProjectScrollCanvasProps) {
           </div>
         )}
 
-        <div className="pointer-events-none absolute bottom-5 right-4 z-20 flex items-center gap-3 sm:bottom-8 sm:right-10">
+        <div className="pointer-events-none absolute bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-20 flex items-center gap-3 sm:bottom-8 sm:right-10">
           {!hasScrolled && (
             <div className="hidden items-center gap-2 rounded-full border border-[#B68B68]/60 bg-[#F4F0E5]/95 px-4 py-2 text-xs font-medium tracking-wide text-[#4D593D] sm:flex">
               <span>Scroll to explore</span>

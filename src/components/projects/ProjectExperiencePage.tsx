@@ -41,7 +41,20 @@ export function ProjectExperiencePage({ project }: ProjectExperiencePageProps) {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    let resizeTimer = 0;
+    const handleResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        ScrollTrigger.refresh();
+      }, 160);
+    };
+    window.addEventListener("resize", handleResize);
+    window.addEventListener("orientationchange", handleResize);
+
     return () => {
+      window.clearTimeout(resizeTimer);
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("orientationchange", handleResize);
       gsap.ticker.remove(tick);
       lenis.destroy();
     };

@@ -25,10 +25,19 @@ body {
   background-color: #F6EDE2;
   color: #2F2F2F;
   font-feature-settings: "kern" 1, "liga" 1;
+  -webkit-tap-highlight-color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Foldable viewport-segment safe spacing with graceful fallback */
+@media (horizontal-viewport-segments: 2) {
+  .fold-safe-container {
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
   }
 }

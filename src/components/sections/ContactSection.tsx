@@ -196,7 +196,7 @@ export function ContactSection({
                         setForm((prev) => ({ ...prev, name: e.target.value }))
                       }
                       placeholder="Enter your name"
-                      className="mt-2 w-full border border-[#D1B89F] bg-[#F6EDE2]/65 px-4 py-3 font-sans text-sm text-[#2F2F2F] placeholder:text-[#2F2F2F]/45 focus:border-[#6B4F3E] focus:bg-[#FFFFFF] focus:outline-none"
+                      className="mt-2 min-h-[44px] w-full border border-[#D1B89F] bg-[#F6EDE2]/65 px-4 py-3 font-sans text-base text-[#2F2F2F] placeholder:text-[#2F2F2F]/45 focus:border-[#6B4F3E] focus:bg-[#FFFFFF] focus:outline-none sm:text-sm"
                     />
                     {errors.name && (
                       <p className="mt-1.5 font-sans text-xs text-[#6B4F3E]">
@@ -220,7 +220,7 @@ export function ContactSection({
                         setForm((prev) => ({ ...prev, phone: e.target.value }))
                       }
                       placeholder="+91 91119 28668"
-                      className="mt-2 w-full border border-[#D1B89F] bg-[#F6EDE2]/65 px-4 py-3 font-sans text-sm text-[#2F2F2F] placeholder:text-[#2F2F2F]/45 focus:border-[#6B4F3E] focus:bg-[#FFFFFF] focus:outline-none"
+                      className="mt-2 min-h-[44px] w-full border border-[#D1B89F] bg-[#F6EDE2]/65 px-4 py-3 font-sans text-base text-[#2F2F2F] placeholder:text-[#2F2F2F]/45 focus:border-[#6B4F3E] focus:bg-[#FFFFFF] focus:outline-none sm:text-sm"
                     />
                     {errors.phone && (
                       <p className="mt-1.5 font-sans text-xs text-[#6B4F3E]">
@@ -243,7 +243,7 @@ export function ContactSection({
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, project: e.target.value }))
                     }
-                    className="mt-2 w-full border border-[#D1B89F] bg-[#F6EDE2]/65 px-4 py-3 font-sans text-sm text-[#2F2F2F] focus:border-[#6B4F3E] focus:bg-[#FFFFFF] focus:outline-none"
+                    className="mt-2 min-h-[44px] w-full border border-[#D1B89F] bg-[#F6EDE2]/65 px-4 py-3 font-sans text-base text-[#2F2F2F] focus:border-[#6B4F3E] focus:bg-[#FFFFFF] focus:outline-none sm:text-sm"
                   >
                     <option value="">General Plotted Enquiry</option>
                     {ALL_PROJECTS.map((p) => (

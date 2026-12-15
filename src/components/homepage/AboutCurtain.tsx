@@ -167,7 +167,7 @@ export function AboutCurtain() {
             </p>
             <h2
               ref={headingRef}
-              className="mt-4 font-serif text-[clamp(2.2rem,4.6vw,4.35rem)] font-normal leading-[1.06] tracking-[-0.015em] text-[#2F2F2F] will-change-transform"
+              className="mt-4 font-serif text-[clamp(1.85rem,4.6vw,4.35rem)] font-normal leading-[1.06] tracking-[-0.015em] text-[#2F2F2F] will-change-transform"
             >
               Thoughtfully planned plotted townships, experienced as one
               continuous journey.
