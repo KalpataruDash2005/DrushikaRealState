@@ -23,9 +23,9 @@ function getOverlayPosition(safeArea: SceneSafeArea, isFirst: boolean): string {
   }
   switch (safeArea) {
     case "top-left":
-      return "top-24 left-4 right-4 sm:right-auto sm:top-28 sm:left-10 items-start text-left";
+      return "bottom-20 left-4 right-4 sm:right-auto sm:bottom-auto sm:top-28 sm:left-10 items-start text-left";
     case "top-right":
-      return "top-24 left-4 right-4 sm:left-auto sm:top-28 sm:right-10 items-end text-right";
+      return "bottom-20 left-4 right-4 sm:left-auto sm:bottom-auto sm:top-28 sm:right-10 items-end text-right";
     case "right":
       return "bottom-20 left-4 right-4 sm:left-auto sm:bottom-14 sm:right-10 items-end text-right";
     case "left":
@@ -68,6 +68,7 @@ export function ProjectScrollCanvas({ project }: ProjectScrollCanvasProps) {
       trigger: containerRef.current,
       start: "top top",
       end: "bottom bottom",
+      invalidateOnRefresh: true,
       onUpdate: (self) => {
         const progress = self.progress;
         progressRef.current = progress;
@@ -149,7 +150,7 @@ export function ProjectScrollCanvas({ project }: ProjectScrollCanvasProps) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.32, ease: "easeOut" }}
-                className={`pointer-events-auto ${panelClass}`}
+                className={`pointer-events-auto max-h-[46svh] overflow-y-auto sm:max-h-none sm:overflow-visible ${panelClass}`}
               >
                 <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-[#4D593D]">
                   {activeScene.eyebrow}

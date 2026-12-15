@@ -48,6 +48,7 @@ export function Footer() {
               start: "top 90%",
               end: "top 35%",
               scrub: true,
+              invalidateOnRefresh: true,
             },
           });
 

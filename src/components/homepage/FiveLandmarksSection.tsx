@@ -94,6 +94,7 @@ export function FiveLandmarksSection() {
               start: "top 88%",
               end: "top 24%",
               scrub: true,
+              invalidateOnRefresh: true,
             },
           }
         );
@@ -127,7 +128,7 @@ export function FiveLandmarksSection() {
       id="five-landmarks"
       ref={sectionRef}
       aria-label="Five Landmarks. One Vision."
-      className="relative z-[16] flex min-h-[100svh] w-full flex-col overflow-x-clip border-t border-[#D1B89F]/55 bg-[#F6EDE2] px-5 pt-12 pb-12 text-[#2F2F2F] sm:px-10 sm:pt-14 sm:pb-14 lg:px-12 lg:pt-14 lg:pb-14 lg:[@media(min-height:650px)]:sticky lg:[@media(min-height:650px)]:top-0"
+      className="fold-safe-container relative z-[16] flex min-h-[100svh] w-full flex-col overflow-x-clip border-t border-[#D1B89F]/55 bg-[#F6EDE2] px-5 pt-12 pb-16 text-[#2F2F2F] sm:px-10 sm:pt-14 sm:pb-16 lg:px-12 lg:pt-14 lg:pb-14 lg:[@media(min-height:650px)]:sticky lg:[@media(min-height:650px)]:top-0"
     >
       <div
         ref={innerRef}
@@ -154,7 +155,7 @@ export function FiveLandmarksSection() {
 
         {/* Five Slim, Tall Staggered Vertical Oval Capsules — Vertically Centered */}
         <div className="my-auto flex w-full items-center justify-center py-4 lg:py-6">
-          <div className="mx-auto grid w-full max-w-[1140px] grid-cols-2 items-end gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5 lg:gap-6">
+          <div className="mx-auto grid w-full max-w-[1140px] grid-cols-1 items-end gap-5 min-[375px]:grid-cols-2 min-[375px]:gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5 lg:gap-6">
           {LANDMARK_SPECS.map((spec, idx) => {
             const project = ALL_PROJECTS.find((p) => p.slug === spec.slug);
             const videoSrc = PROJECT_VIDEO_MAP[spec.slug];
@@ -168,8 +169,8 @@ export function FiveLandmarksSection() {
                   cardRefs.current[idx] = el;
                 }}
                 aria-label={`Explore ${project.officialTitle}`}
-                className={`group relative mx-auto block w-full max-w-[205px] overflow-hidden rounded-[999px] bg-[#2F2F2F] will-change-transform ${spec.heightClass} ${
-                  idx === 4 ? "col-span-2 sm:col-span-1" : ""
+                className={`group relative mx-auto block w-full max-w-[230px] overflow-hidden rounded-[999px] bg-[#2F2F2F] will-change-transform min-[375px]:max-w-[205px] ${spec.heightClass} ${
+                  idx === 4 ? "min-[375px]:col-span-2 min-[375px]:justify-self-center sm:col-span-1" : ""
                 }`}
               >
                 <NativeVideoStage

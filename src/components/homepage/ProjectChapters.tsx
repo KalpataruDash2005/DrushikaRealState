@@ -171,6 +171,7 @@ export function ProjectChapters({
               endTrigger: incomingEl ?? sectionEl,
               end: incomingEl ? "top 15%" : "bottom 15%",
               scrub: true,
+              invalidateOnRefresh: true,
               onEnter: () => reportHud(idx, 0),
               onEnterBack: () => reportHud(idx, 1),
               onLeave: () => {
@@ -260,7 +261,7 @@ export function ProjectChapters({
               sectionRefs.current[idx] = el;
             }}
             aria-label={`Chapter ${String(idx + 1).padStart(2, "0")}: ${proj.officialTitle}`}
-            className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-x-clip border-t border-[#D1B89F]/70 px-5 pt-12 pb-8 shadow-[0_-18px_45px_rgba(47,47,47,0.12)] sm:px-10 sm:pt-14 sm:pb-10 lg:px-12 lg:pt-[52px] lg:pb-6 lg:[@media(min-height:650px)]:sticky lg:[@media(min-height:650px)]:top-0"
+            className="fold-safe-container relative flex min-h-[100svh] w-full flex-col justify-between overflow-x-clip border-t border-[#D1B89F]/70 px-5 pt-12 pb-8 shadow-[0_-18px_45px_rgba(47,47,47,0.12)] sm:px-10 sm:pt-14 sm:pb-10 lg:px-12 lg:pt-[52px] lg:pb-6 lg:[@media(min-height:650px)]:sticky lg:[@media(min-height:650px)]:top-0"
             style={{
               backgroundColor: theme.bg,
               backgroundImage:

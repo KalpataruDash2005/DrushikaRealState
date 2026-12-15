@@ -48,6 +48,7 @@ export function AboutCurtain() {
               start: "top 95%",
               end: "top 30%",
               scrub: true,
+              invalidateOnRefresh: true,
             },
           });
 
@@ -95,6 +96,7 @@ export function AboutCurtain() {
               start: "top 65%",
               end: "top 20%",
               scrub: true,
+              invalidateOnRefresh: true,
             },
           });
 

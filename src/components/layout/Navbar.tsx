@@ -164,7 +164,7 @@ export function Navbar() {
               exit={{ x: "100%" }}
               transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="flex h-full w-full max-w-md flex-col justify-between overflow-y-auto border-l border-[#D1B89F] bg-[#F6EDE2] px-6 pt-[max(1.75rem,env(safe-area-inset-top))] pb-[max(1.75rem,env(safe-area-inset-bottom))] text-[#2F2F2F] shadow-2xl sm:px-10"
+              className="flex h-[100dvh] w-full max-w-md flex-col justify-between overflow-y-auto border-l border-[#D1B89F] bg-[#F6EDE2] px-6 pt-[max(1.75rem,env(safe-area-inset-top))] pb-[max(1.75rem,env(safe-area-inset-bottom))] text-[#2F2F2F] shadow-2xl sm:px-10"
             >
               <div>
                 <div className="flex items-center justify-between border-b border-[#D1B89F] pb-5">

@@ -39,113 +39,129 @@ export function EntranceHero() {
     if (reducedMotion) return;
 
     const ctx = gsap.context(() => {
-      // Initial entrance animation for Hero Copy
-      const introTl = gsap.timeline({ delay: 0.2 });
-      introTl
-        .fromTo(
-          eyebrowRef.current,
-          { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }
-        )
-        .fromTo(
-          headingRef.current,
-          { opacity: 0, y: 18 },
-          { opacity: 1, y: 0, duration: 0.75, ease: "power4.out" },
-          "-=0.35"
-        )
-        .fromTo(
-          descRef.current,
-          { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" },
-          "-=0.45"
-        )
-        .fromTo(
-          actionsRef.current,
-          { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
-          "-=0.4"
-        );
+      const mm = gsap.matchMedia();
 
-      // Coordinated First-Scroll Cinematic Brand Reveal (Hero -> Outline -> Image-Filled -> Clouds)
-      let isHeroCovered = false;
-      ScrollTrigger.create({
-        trigger: wrapper,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: true,
-        onUpdate: (self) => {
-          const p = self.progress;
-          const covered = p >= 0.96;
-          if (covered !== isHeroCovered) {
-            isHeroCovered = covered;
-            wrapper.dataset.stackCovered = covered ? "true" : "false";
-            window.dispatchEvent(new Event("drushika:stack-change"));
-          }
+      mm.add(
+        "(min-width: 1024px) and (min-height: 600px) and (min-aspect-ratio: 11/10)",
+        () => {
+          // Initial entrance animation for Desktop Hero Copy
+          const introTl = gsap.timeline({ delay: 0.2 });
+          introTl
+            .fromTo(
+              eyebrowRef.current,
+              { opacity: 0, y: 12 },
+              { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }
+            )
+            .fromTo(
+              headingRef.current,
+              { opacity: 0, y: 18 },
+              { opacity: 1, y: 0, duration: 0.75, ease: "power4.out" },
+              "-=0.35"
+            )
+            .fromTo(
+              descRef.current,
+              { opacity: 0, y: 12 },
+              { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" },
+              "-=0.45"
+            )
+            .fromTo(
+              actionsRef.current,
+              { opacity: 0, y: 10 },
+              { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+              "-=0.4"
+            );
 
-          // 1. Hero copy exits cleanly (0.05 -> 0.23)
-          const heroOut = clamp((p - 0.05) / 0.18, 0, 1);
-          if (heroCopyRef.current) {
-            heroCopyRef.current.style.opacity = (1 - heroOut).toFixed(3);
-            heroCopyRef.current.style.transform = `translate3d(0, ${(-heroOut * 28).toFixed(1)}px, 0)`;
-            heroCopyRef.current.style.pointerEvents = heroOut > 0.5 ? "none" : "auto";
-          }
-          if (scrollHintRef.current) {
-            scrollHintRef.current.style.opacity = (1 - heroOut * 1.4).toFixed(3);
-          }
+          // Coordinated First-Scroll Cinematic Brand Reveal (Desktop only: Hero -> Outline -> Image-Filled -> Clouds)
+          let isHeroCovered = false;
+          ScrollTrigger.create({
+            trigger: wrapper,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: true,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              const p = self.progress;
+              const covered = p >= 0.96;
+              if (covered !== isHeroCovered) {
+                isHeroCovered = covered;
+                wrapper.dataset.stackCovered = covered ? "true" : "false";
+                window.dispatchEvent(new Event("drushika:stack-change"));
+              }
 
-          // 2. Stage A: Outlined DRUSHIKA / REAL ESTATE over architectural visual (0.18 -> 0.60)
-          const outlineIn = clamp((p - 0.18) / 0.18, 0, 1);
-          const outlineOut = clamp((p - 0.46) / 0.14, 0, 1);
-          const outlineOp = outlineIn * (1 - outlineOut);
-          if (outlineSvgRef.current) {
-            outlineSvgRef.current.style.opacity = outlineOp.toFixed(3);
-            const scale = 0.94 + outlineIn * 0.06;
-            outlineSvgRef.current.style.transform = `scale(${scale.toFixed(4)})`;
-          }
-          if (bgScrimRef.current) {
-            bgScrimRef.current.style.opacity = clamp(outlineIn * 1.15, 0, 1).toFixed(3);
-          }
+              // 1. Hero copy exits cleanly (0.05 -> 0.23)
+              const heroOut = clamp((p - 0.05) / 0.18, 0, 1);
+              if (heroCopyRef.current) {
+                heroCopyRef.current.style.opacity = (1 - heroOut).toFixed(3);
+                heroCopyRef.current.style.transform = `translate3d(0, ${(-heroOut * 28).toFixed(1)}px, 0)`;
+                heroCopyRef.current.style.pointerEvents =
+                  heroOut > 0.5 ? "none" : "auto";
+              }
+              if (scrollHintRef.current) {
+                scrollHintRef.current.style.opacity = (1 - heroOut * 1.4).toFixed(3);
+              }
 
-          // 3. Stage B: Deep Charcoal-Olive backdrop + Image-Filled SVG Mask DRUSHIKA (0.42 -> 1.00)
-          const maskIn = clamp((p - 0.42) / 0.2, 0, 1);
-          const maskOut = clamp((p - 0.85) / 0.15, 0, 1);
-          if (skyBackdropRef.current) {
-            skyBackdropRef.current.style.opacity = maskIn.toFixed(3);
-          }
-          if (maskedSvgRef.current) {
-            const mOp = maskIn * (1 - maskOut * 0.25);
-            maskedSvgRef.current.style.opacity = mOp.toFixed(3);
-            const mScale = 0.97 + maskIn * 0.03 + maskOut * 0.02;
-            maskedSvgRef.current.style.transform = `scale(${mScale.toFixed(4)})`;
-          }
+              // 2. Stage A: Outlined DRUSHIKA / REAL ESTATE over architectural visual (0.18 -> 0.60)
+              const outlineIn = clamp((p - 0.18) / 0.18, 0, 1);
+              const outlineOut = clamp((p - 0.46) / 0.14, 0, 1);
+              const outlineOp = outlineIn * (1 - outlineOut);
+              if (outlineSvgRef.current) {
+                outlineSvgRef.current.style.opacity = outlineOp.toFixed(3);
+                const scale = 0.94 + outlineIn * 0.06;
+                outlineSvgRef.current.style.transform = `scale(${scale.toFixed(4)})`;
+              }
+              if (bgScrimRef.current) {
+                bgScrimRef.current.style.opacity = clamp(
+                  outlineIn * 1.15,
+                  0,
+                  1
+                ).toFixed(3);
+              }
 
-          // 4. Stage C: Subtle bottom Warm Ivory mist framing the transition into AboutCurtain
-          const cloudIn = clamp((p - 0.72) / 0.28, 0, 1);
-          if (cloudLeftRef.current) {
-            cloudLeftRef.current.style.opacity = (cloudIn * 0.38).toFixed(3);
-            cloudLeftRef.current.style.transform = `translate3d(${((1 - cloudIn) * -14).toFixed(2)}%, ${((1 - cloudIn) * 6).toFixed(2)}%, 0) scale(${(0.96 + cloudIn * 0.08).toFixed(3)})`;
-          }
-          if (cloudRightRef.current) {
-            cloudRightRef.current.style.opacity = (cloudIn * 0.38).toFixed(3);
-            cloudRightRef.current.style.transform = `translate3d(${((1 - cloudIn) * 14).toFixed(2)}%, ${((1 - cloudIn) * 8).toFixed(2)}%, 0) scale(${(0.96 + cloudIn * 0.08).toFixed(3)})`;
-          }
-          if (cloudVeilRef.current) {
-            const veil = clamp((p - 0.8) / 0.2, 0, 1) * 0.24;
-            cloudVeilRef.current.style.opacity = veil.toFixed(3);
-          }
-        },
-      });
+              // 3. Stage B: Deep Charcoal-Olive backdrop + Image-Filled SVG Mask DRUSHIKA (0.42 -> 1.00)
+              const maskIn = clamp((p - 0.42) / 0.2, 0, 1);
+              const maskOut = clamp((p - 0.85) / 0.15, 0, 1);
+              if (skyBackdropRef.current) {
+                skyBackdropRef.current.style.opacity = maskIn.toFixed(3);
+              }
+              if (maskedSvgRef.current) {
+                const mOp = maskIn * (1 - maskOut * 0.25);
+                maskedSvgRef.current.style.opacity = mOp.toFixed(3);
+                const mScale = 0.97 + maskIn * 0.03 + maskOut * 0.02;
+                maskedSvgRef.current.style.transform = `scale(${mScale.toFixed(4)})`;
+              }
+
+              // 4. Stage C: Subtle bottom Warm Ivory mist framing the transition into AboutCurtain
+              const cloudIn = clamp((p - 0.72) / 0.28, 0, 1);
+              if (cloudLeftRef.current) {
+                cloudLeftRef.current.style.opacity = (cloudIn * 0.38).toFixed(3);
+                cloudLeftRef.current.style.transform = `translate3d(${((1 - cloudIn) * -14).toFixed(2)}%, ${((1 - cloudIn) * 6).toFixed(2)}%, 0) scale(${(0.96 + cloudIn * 0.08).toFixed(3)})`;
+              }
+              if (cloudRightRef.current) {
+                cloudRightRef.current.style.opacity = (cloudIn * 0.38).toFixed(3);
+                cloudRightRef.current.style.transform = `translate3d(${((1 - cloudIn) * 14).toFixed(2)}%, ${((1 - cloudIn) * 8).toFixed(2)}%, 0) scale(${(0.96 + cloudIn * 0.08).toFixed(3)})`;
+              }
+              if (cloudVeilRef.current) {
+                const veil = clamp((p - 0.8) / 0.2, 0, 1) * 0.24;
+                cloudVeilRef.current.style.opacity = veil.toFixed(3);
+              }
+            },
+          });
+        }
+      );
     }, wrapperRef);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <div ref={wrapperRef} className="relative z-10 h-[210vh] w-full sm:h-[235vh]">
+    <div
+      ref={wrapperRef}
+      className="relative z-10 h-auto w-full [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:h-[235vh] motion-reduce:h-auto"
+    >
       <section
         id="hero"
         aria-label="Drushika Real Estate grand entrance"
-        className="sticky top-0 min-h-[100svh] w-full overflow-hidden bg-[#242718] [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:h-[100svh]"
+        className="relative min-h-[100svh] w-full overflow-hidden bg-[#242718] [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:sticky [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:top-0 [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:h-[100svh]"
       >
         {/* DESKTOP (1024px+ wide landscape): Exact 16:9 Template Composition with Video Behind Foreground Pillar */}
         <div className="pointer-events-none absolute inset-0 hidden [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:block">
@@ -174,7 +190,7 @@ export function EntranceHero() {
         </div>
 
         {/* RESPONSIVE (< 1024px, portrait tablets, foldables, and short landscape): Preserves Arch, Olive & Sandstone Theme */}
-        <div className="relative z-20 mx-auto flex min-h-[100svh] w-full max-w-[1200px] flex-col justify-between px-4 pt-[max(4.5rem,calc(env(safe-area-inset-top)+4.25rem))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-8 sm:pt-24 sm:pb-6 [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:hidden">
+        <div className="fold-safe-container relative z-20 mx-auto flex min-h-[100svh] w-full max-w-[1200px] flex-col justify-between px-4 pt-[max(4.5rem,calc(env(safe-area-inset-top)+4.25rem))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-8 sm:pt-24 sm:pb-6 [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:hidden">
           {/* Subtle architectural entrance backdrop texture for mobile/tablet */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -331,11 +347,11 @@ export function EntranceHero() {
           </div>
         </div>
 
-        {/* Base Architectural Entrance Image for Stage A / Stage B Scroll Reveal */}
+        {/* Base Architectural Entrance Image for Desktop Stage A / Stage B Scroll Reveal */}
         <div
           ref={bgScrimRef}
           style={{ opacity: 0 }}
-          className="pointer-events-none absolute inset-0 z-[5]"
+          className="pointer-events-none absolute inset-0 z-[5] hidden [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:block"
         >
           <Image
             src="/images/drushika-hero-entrance.webp"
@@ -349,11 +365,11 @@ export function EntranceHero() {
           <div className="absolute inset-0 bg-[#2F2F2F]/45" />
         </div>
 
-        {/* Stage B Warm Cacao Architectural Backdrop with Layered Organic Cut-Outs & Depth */}
+        {/* Stage B Warm Cacao Architectural Backdrop with Layered Organic Cut-Outs & Depth (Desktop only) */}
         <div
           ref={skyBackdropRef}
           style={{ opacity: 0 }}
-          className="pointer-events-none absolute inset-0 z-10 overflow-hidden bg-gradient-to-b from-[#6B4F3E] via-[#594133] to-[#4A3529]"
+          className="pointer-events-none absolute inset-0 z-10 hidden overflow-hidden bg-gradient-to-b from-[#6B4F3E] via-[#594133] to-[#4A3529] [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:block"
         >
           {/* Subtle architectural entrance image bleeding through softly */}
           <Image
@@ -375,8 +391,8 @@ export function EntranceHero() {
           <div className="absolute -right-20 -bottom-24 h-[72vh] w-[44vw] rounded-tl-[320px] border-t border-l border-[#D1B89F]/25 bg-[#F6EDE2]/[0.05]" />
         </div>
 
-        {/* STAGE A: Thin Outlined DRUSHIKA / REAL ESTATE */}
-        <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-4 sm:px-8">
+        {/* STAGE A: Thin Outlined DRUSHIKA / REAL ESTATE (Desktop only) */}
+        <div className="pointer-events-none absolute inset-0 z-20 hidden items-center justify-center px-4 sm:px-8 [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:flex">
           <div
             ref={outlineSvgRef}
             aria-hidden="true"
@@ -392,8 +408,8 @@ export function EntranceHero() {
           </div>
         </div>
 
-        {/* STAGE B: High-Contrast Image-Filled DRUSHIKA + Crisp REAL ESTATE */}
-        <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-4 sm:px-8">
+        {/* STAGE B: High-Contrast Image-Filled DRUSHIKA + Crisp REAL ESTATE (Desktop only) */}
+        <div className="pointer-events-none absolute inset-0 z-20 hidden items-center justify-center px-4 sm:px-8 [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:flex">
           <div
             ref={maskedSvgRef}
             aria-hidden="true"
@@ -414,21 +430,21 @@ export function EntranceHero() {
           </div>
         </div>
 
-        {/* STAGE C: Subtle Cream Mist & Veil */}
+        {/* STAGE C: Subtle Cream Mist & Veil (Desktop only) */}
         <div
           ref={cloudLeftRef}
           style={{ opacity: 0 }}
-          className="pointer-events-none absolute -bottom-24 -left-24 z-30 h-[55vh] w-[70vw] rounded-full bg-[radial-gradient(closest-side,rgba(246,237,226,0.78),rgba(246,237,226,0.28),transparent)] blur-2xl will-change-transform"
+          className="pointer-events-none absolute -bottom-24 -left-24 z-30 hidden h-[55vh] w-[70vw] rounded-full bg-[radial-gradient(closest-side,rgba(246,237,226,0.78),rgba(246,237,226,0.28),transparent)] blur-2xl will-change-transform [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:block"
         />
         <div
           ref={cloudRightRef}
           style={{ opacity: 0 }}
-          className="pointer-events-none absolute -bottom-20 -right-24 z-30 h-[58vh] w-[72vw] rounded-full bg-[radial-gradient(closest-side,rgba(246,237,226,0.78),rgba(246,237,226,0.28),transparent)] blur-2xl will-change-transform"
+          className="pointer-events-none absolute -bottom-20 -right-24 z-30 hidden h-[58vh] w-[72vw] rounded-full bg-[radial-gradient(closest-side,rgba(246,237,226,0.78),rgba(246,237,226,0.28),transparent)] blur-2xl will-change-transform [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:block"
         />
         <div
           ref={cloudVeilRef}
           style={{ opacity: 0 }}
-          className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-b from-transparent via-[#F6EDE2]/25 to-[#F6EDE2]/85"
+          className="pointer-events-none absolute inset-0 z-30 hidden bg-gradient-to-b from-transparent via-[#F6EDE2]/25 to-[#F6EDE2]/85 [@media(min-width:1024px)_and_(min-height:600px)_and_(min-aspect-ratio:11/10)]:block"
         />
       </section>
     </div>
