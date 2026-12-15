@@ -5,9 +5,42 @@ export const ayodhyapuramConfig: ProjectConfig = {
   name: "Drushika Ayodhyapuram",
   officialTitle: "Drushika Ayodhyapuram",
   location: "Sanwer Road / Mundla Husain, Indore",
+  exactAddress: "Sanwer Road, VVCP+WQ7, Mundla Husain, Madhya Pradesh 453771",
+  developmentType: "Ayodhya-Themed Residential Plotting Project",
   tagline: "Heritage-Inspired Plotted Living",
   overview:
     "A gated residential plotted community on Sanwer Road, Indore, defined by sandstone entrance architecture, lamp-lined avenues, and open-air cultural spaces.",
+  officialOverview:
+    "Drushika Ayodhyapuram is an Ayodhya-themed residential plotting project that combines spiritual ambiance, modern infrastructure, and excellent connectivity. Developed with trust and thoughtful planning, it offers the perfect environment for your dream home as well as a secure and high-potential investment.",
+  connectivity: [
+    "Located on Sanwer Road at Mundla Husain (Plus Code: VVCP+WQ7, MP 453771)",
+    "Distinct Sanwer Road corridor outside the Puwarda Junarda cluster",
+  ],
+  infrastructureSpecs: [
+    "9m and 12m wide internal roads",
+    "Elegant gates with security guard cabin & 24x7 security",
+    "24x7 CCTV surveillance & designated plot boundaries",
+    "Designer street lights, signage & direction boards",
+  ],
+  brochureUrl:
+    "https://www.drushikarealestate.com/wp-content/uploads/2025/12/Drushika-Ayodhyapuram-.pdf",
+  officialAmenities: [
+    "Kids Play Area",
+    "Gazebos",
+    "Lush Lawn",
+    "Jogging Track",
+    "Elegant Gates With Security Guard Cabin",
+    "Designer Street Light",
+    "24x7 CCTV Surveillance",
+    "9m and 12m Wide Roads",
+    "Iconic Feature Wall Stylish Ambience",
+    "Security 24x7",
+    "Open Air Gym and Fitness Area",
+    "Open Air Theatre For Functions",
+    "Signages and Direction Boards",
+    "Designated Plot Boundaries",
+    "LED Fountains / Theme Landscaping",
+  ],
   introVideo: "/media/projects/ayodhyapuram/intro/intro.mp4",
   posterImage: "/media/projects/ayodhyapuram/frames/frame_0000.webp",
   galleryImages: [

@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: "Gallery | Drushika Real Estate",
   description:
     "Visual walkthrough gallery of Drushika Real Estate residential plotted townships across Indore.",
+  alternates: {
+    canonical: "/gallery",
+  },
 };
 
 export default function GalleryPage() {

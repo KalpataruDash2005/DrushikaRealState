@@ -5,9 +5,43 @@ export const drushikaPremiumConfig: ProjectConfig = {
   name: "Drushika Premium",
   officialTitle: "Drushika Premium",
   location: "Puwarda Junarda, Super Corridor, Indore",
+  exactAddress: "Super Corridor, RR36+VR, Puwarda Junarda, Madhya Pradesh 453112",
+  developmentType: "Residential Plotting Project",
   tagline: "Contemporary Plotted Living",
   overview:
     "A contemporary gated plotted development in Puwarda Junarda, Super Corridor, featuring 12m palm-lined concrete roads, tensile-canopy lawns, Amber Park, and jogging tracks.",
+  reraNumber: "P-IND-25-6060",
+  officialOverview:
+    "Drushika Premium is a thoughtfully planned residential plotting project that combines prime location, modern infrastructure, and strong investment potential. Designed for those who seek a secure and future-ready lifestyle, it offers well-developed plots, excellent connectivity, and the trust of Drushika Real Estate—making it the perfect destination for your dream home and long-term growth.",
+  connectivity: [
+    "Located at Puwarda Junarda, Super Corridor (Plus Code: RR36+VR, MP 453112)",
+    "Part of Drushika's Super Corridor residential cluster",
+  ],
+  infrastructureSpecs: [
+    "9m and 12m wide internal roads",
+    "Designated plot boundaries & signage / direction boards",
+    "Elegant gates with security guard cabin, 24x7 security & CCTV surveillance",
+    "LED fountains, theme landscaping, jogging track & open-air theatre",
+  ],
+  brochureUrl:
+    "https://www.drushikarealestate.com/wp-content/uploads/2025/12/Drushika-Premium-Brochure-pdf.pdf",
+  officialAmenities: [
+    "Kids Play Area",
+    "Gazebos",
+    "Lush Lawn",
+    "Jogging Track",
+    "Elegant Gates With Security Guard Cabin",
+    "Designer Street Light",
+    "24x7 CCTV Surveillance",
+    "9m and 12m Wide Roads",
+    "Iconic Feature Wall Stylish Ambience",
+    "Security 24x7",
+    "Open Air Gym and Fitness Area",
+    "Open Air Theatre For Functions",
+    "Signages and Direction Boards",
+    "Designated Plot Boundaries",
+    "LED Fountains / Theme Landscaping",
+  ],
   introVideo: "/media/projects/drushika-premium/intro/intro.mp4",
   posterImage: "/media/projects/drushika-premium/frames/frame_0000.webp",
   galleryImages: [

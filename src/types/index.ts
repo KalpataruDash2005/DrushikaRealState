@@ -30,8 +30,16 @@ export interface ProjectConfig {
   name: string;
   officialTitle: string;
   location: string;
+  exactAddress?: string;
+  developmentType?: string;
   tagline: string;
   overview: string;
+  reraNumber?: string;
+  brochureUrl?: string;
+  officialOverview?: string;
+  officialAmenities?: string[];
+  connectivity?: string[];
+  infrastructureSpecs?: string[];
   introVideo: string;
   posterImage: string;
   galleryImages: string[];
@@ -41,6 +49,26 @@ export interface ProjectConfig {
   persistentOverlayNote: string;
   amenities: string[];
   scenes: ProjectScene[];
+}
+
+export interface BlogCategory {
+  name: string;
+  slug: string;
+}
+
+export interface BlogPost {
+  id: number;
+  slug: string;
+  title: string;
+  sourceUrl: string;
+  date: string;
+  modified: string;
+  author: string;
+  categories: BlogCategory[];
+  featuredImage: string | null;
+  excerpt: string;
+  wordCount: number;
+  content: string;
 }
 
 export interface EnquiryFormData {

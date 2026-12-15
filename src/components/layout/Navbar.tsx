@@ -95,6 +95,7 @@ export function Navbar() {
               { label: "Projects", href: "/projects" },
               { label: "About", href: "/about" },
               { label: "Gallery", href: "/gallery" },
+              { label: "Blog", href: "/blog" },
               { label: "Contact", href: "/contact" },
             ].map((item) => (
               <li key={item.label}>
@@ -230,6 +231,15 @@ export function Navbar() {
                           className="flex min-h-[44px] items-center font-serif text-2xl transition-colors hover:text-[#6B4F3E]"
                         >
                           Gallery
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/blog"
+                          onClick={() => setMenuOpen(false)}
+                          className="flex min-h-[44px] items-center font-serif text-2xl transition-colors hover:text-[#6B4F3E]"
+                        >
+                          Blog
                         </Link>
                       </li>
                       <li>

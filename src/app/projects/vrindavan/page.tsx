@@ -5,6 +5,9 @@ import { vrindavanConfig } from "@/data/projects/vrindavan";
 export const metadata: Metadata = {
   title: `${vrindavanConfig.officialTitle} | Drushika Real Estate`,
   description: vrindavanConfig.overview,
+  alternates: {
+    canonical: "/projects/vrindavan",
+  },
 };
 
 export default function VrindavanPage() {

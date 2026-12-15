@@ -5,9 +5,34 @@ export const drushikaImperialConfig: ProjectConfig = {
   name: "Drushika Imperial",
   officialTitle: "Drushika Imperial",
   location: "Puwarda Junarda, Super Corridor, Indore",
+  exactAddress: "Super Corridor, Puwarda Junarda, Madhya Pradesh",
+  developmentType: "Flagship Residential Plotted Development",
   tagline: "Flagship Plotted Township on Super Corridor",
   overview:
     "Drushika's flagship plotted township in Puwarda Junarda, Super Corridor, anchored by a Grand Entrance Plaza, Triangular Garden, sports courts, meditation alcove, and Lily Pond.",
+  reraNumber: "P-OTH-24-4784",
+  officialOverview:
+    "Drushika Imperial is a premium residential plotted development located on Indore’s rapidly growing Super Corridor. Designed to offer a perfect blend of nature, infrastructure, and modern living, the project is spread across a thoughtfully planned layout with wide roads, landscaped gardens, and secure gated entry. Strategically positioned near major landmarks like TCS Square, Aurobindo Hospital Indore Airport, and the upcoming metro network, Drushika Imperial ensures unmatched connectivity while promising high future appreciation.",
+  connectivity: [
+    "Located at Puwarda Junarda on Indore's Super Corridor",
+    "Near TCS Square, Aurobindo Hospital, Indore Airport & upcoming metro network",
+  ],
+  infrastructureSpecs: [
+    "Wide internal roads & secure gated entry",
+    "Vastu-compliant layout with landscaped gardens",
+    "Temple, Yoga Meditation Deck, Gazebos, Open Garden Gym & Kid's Play Area",
+    "Multiple plot size options across Drushika Super Corridor townships (800–2000 sq ft)",
+  ],
+  brochureUrl:
+    "https://www.drushikarealestate.com/wp-content/uploads/2025/12/Drushika-Imperial-Paradise.pdf",
+  officialAmenities: [
+    "Kid's Play Area",
+    "Temple",
+    "Yoga Meditation Deck",
+    "Gazebos",
+    "Open Garden Gym",
+    "Vastu Compliant Layout",
+  ],
   introVideo: "/media/projects/drushika-imperial/intro/intro.mp4",
   posterImage: "/media/projects/drushika-imperial/frames/frame_0000.webp",
   galleryImages: [

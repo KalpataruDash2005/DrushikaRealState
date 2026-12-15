@@ -18,9 +18,13 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.drushikarealestate.com"),
   title: "Drushika Real Estate | Thoughtfully Planned Plotted Living",
   description:
     "Discover thoughtfully planned plots and a lifestyle inspired by nature, heritage, and open spaces at Drushika Real Estate.",
+  alternates: {
+    canonical: "/",
+  },
 };
 
 export const viewport: Viewport = {

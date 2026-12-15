@@ -227,6 +227,7 @@ export function Footer() {
                 { label: "Projects", href: "/projects" },
                 { label: "About Drushika", href: "/about" },
                 { label: "Gallery", href: "/gallery" },
+                { label: "Blog", href: "/blog" },
                 { label: "Contact", href: "/contact" },
               ].map((item) => {
                 const idx = linkCounter++;
@@ -305,6 +306,25 @@ export function Footer() {
                   className="underline decoration-[#F6EDE2]/60 underline-offset-4 transition-colors hover:text-[#FFFFFF] hover:decoration-[#FFFFFF]"
                 >
                   {COMPANY_INFO.email}
+                </a>
+              </li>
+              <li className="flex items-center gap-4 pt-1 text-xs font-semibold uppercase tracking-[0.18em]">
+                <a
+                  href={COMPANY_INFO.social.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-[#F6EDE2]/60 underline-offset-4 transition-colors hover:text-[#FFFFFF] hover:decoration-[#FFFFFF]"
+                >
+                  Facebook
+                </a>
+                <span className="text-[#F6EDE2]/50">·</span>
+                <a
+                  href={COMPANY_INFO.social.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-[#F6EDE2]/60 underline-offset-4 transition-colors hover:text-[#FFFFFF] hover:decoration-[#FFFFFF]"
+                >
+                  Instagram
                 </a>
               </li>
             </ul>
