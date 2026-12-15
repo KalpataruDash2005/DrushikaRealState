@@ -18,6 +18,7 @@ export const REQUIRED_VIEWPORTS: QaViewport[] = [
   { label: "412x915", width: 412, height: 915, category: "mobile", hasTouch: true, isMobile: true, orientation: "portrait" },
   { label: "430x932", width: 430, height: 932, category: "mobile", hasTouch: true, isMobile: true, orientation: "portrait" },
   { label: "440x956", width: 440, height: 956, category: "mobile", hasTouch: true, isMobile: true, orientation: "portrait" },
+  { label: "480x854", width: 480, height: 854, category: "mobile", hasTouch: true, isMobile: true, orientation: "portrait" },
   { label: "600x960", width: 600, height: 960, category: "tablet", hasTouch: true, isMobile: false, orientation: "portrait" },
   { label: "673x841", width: 673, height: 841, category: "foldable", hasTouch: true, isMobile: false, orientation: "portrait" },
   { label: "768x1024", width: 768, height: 1024, category: "tablet", hasTouch: true, isMobile: false, orientation: "portrait" },
