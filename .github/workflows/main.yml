@@ -1,0 +1,117 @@
+
+name: Drushika Cloud QA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  browser-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Playwright
+        run: npm install --no-save --package-lock=false @playwright/test
+
+      - name: Install cloud browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+
+      - name: Create Playwright configuration
+        run: |
+          cat > playwright.config.cjs <<'EOF'
+          const { defineConfig } = require('@playwright/test');
+
+          module.exports = defineConfig({
+            testDir: '.',
+            testMatch: 'qa.spec.cjs',
+            workers: 1,
+            retries: 1,
+            reporter: [['html', { open: 'never' }]],
+            use: {
+              baseURL: process.env.PLAYWRIGHT_TEST_BASE_URL,
+              screenshot: 'only-on-failure',
+              trace: 'retain-on-failure'
+            },
+            projects: [
+              { name: 'Chromium', use: { browserName: 'chromium' } },
+              { name: 'Firefox', use: { browserName: 'firefox' } },
+              { name: 'WebKit', use: { browserName: 'webkit' } }
+            ]
+          });
+          EOF
+
+      - name: Create automated tests
+        run: |
+          cat > qa.spec.cjs <<'EOF'
+          const { test, expect } = require('@playwright/test');
+
+          test('Homepage loads successfully', async ({ page }) => {
+            const response = await page.goto('/');
+            expect(response.status()).toBeLessThan(400);
+            await expect(page.locator('body')).toBeVisible();
+          });
+
+          test('Important pages load', async ({ page }) => {
+            for (const route of ['/amenities', '/contact']) {
+              const response = await page.goto(route);
+              expect(response.status(), route).toBeLessThan(400);
+            }
+          });
+
+          for (const width of [320, 360, 390, 440, 768, 1024, 1366, 1920]) {
+            test(`Responsive layout at ${width}px`, async ({ page }) => {
+              await page.setViewportSize({
+                width,
+                height: 900
+              });
+
+              await page.goto('/');
+              await page.waitForLoadState('networkidle');
+
+              const dimensions = await page.evaluate(() => ({
+                screen: document.documentElement.clientWidth,
+                content: document.documentElement.scrollWidth
+              }));
+
+              expect(
+                dimensions.content,
+                `Horizontal overflow at ${width}px`
+              ).toBeLessThanOrEqual(dimensions.screen + 1);
+
+              await page.screenshot({
+                path: `test-results/screenshot-${width}.png`,
+                fullPage: true
+              });
+            });
+          }
+          EOF
+
+      - name: Run browser tests
+        run: npx playwright test
+        env:
+          PLAYWRIGHT_TEST_BASE_URL: https://drushika-real-estate.vercel.app/
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: drushika-qa-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
