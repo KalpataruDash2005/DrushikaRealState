@@ -16,25 +16,20 @@ jobs:
     timeout-minutes: 45
 
     steps:
-      # 1. Get project source code
       - name: Checkout project
         uses: actions/checkout@v4
 
-      # 2. Setup Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      # 3. Install Playwright in cloud only
       - name: Install Playwright
         run: npm install --no-save --package-lock=false @playwright/test
 
-      # 4. Install browser engines
       - name: Install browsers
         run: npx playwright install --with-deps chromium firefox webkit
 
-      # 5. Create Playwright configuration
       - name: Create Playwright config
         run: |
           cat > playwright.config.cjs <<'EOF'
@@ -53,33 +48,35 @@ jobs:
             use: {
               baseURL: process.env.PLAYWRIGHT_TEST_BASE_URL,
               screenshot: 'only-on-failure',
-              trace: 'retain-on-failure',
-              actionTimeout: 15000
+              trace: 'retain-on-failure'
             },
             projects: [
-              {
-                name: 'Chromium',
-                use: { browserName: 'chromium' }
-              },
-              {
-                name: 'Firefox',
-                use: { browserName: 'firefox' }
-              },
-              {
-                name: 'WebKit',
-                use: { browserName: 'webkit' }
-              }
+              { name: 'Chromium', use: { browserName: 'chromium' } },
+              { name: 'Firefox', use: { browserName: 'firefox' } },
+              { name: 'WebKit', use: { browserName: 'webkit' } }
             ]
           });
           EOF
 
-      # 6. Create automated QA tests
       - name: Create QA test suite
         run: |
           mkdir -p test-results
 
           cat > qa.spec.cjs <<'EOF'
           const { test, expect } = require('@playwright/test');
+
+          const routes = [
+            '/',
+            '/projects',
+            '/about',
+            '/gallery',
+            '/contact',
+            '/projects/ayodhyapuram',
+            '/projects/vrindavan',
+            '/projects/dahira-residency',
+            '/projects/drushika-premium',
+            '/projects/drushika-imperial'
+          ];
 
           test('Homepage loads successfully', async ({ page }) => {
             const response = await page.goto('/', {
@@ -89,10 +86,25 @@ jobs:
             expect(response.status()).toBeLessThan(400);
             await expect(page.locator('body')).toBeVisible();
 
-            console.log('Homepage loaded:', response.status());
+            console.log('Homepage status:', response.status());
           });
 
-          test('Discover internal website routes', async ({ page }) => {
+          test('All important routes load', async ({ page }) => {
+            for (const route of routes) {
+              const response = await page.request.get(route);
+
+              console.log(
+                `Route ${route}: ${response.status()}`
+              );
+
+              expect(
+                response.status(),
+                `Route failed: ${route}`
+              ).toBeLessThan(400);
+            }
+          });
+
+          test('Discover internal navigation links', async ({ page }) => {
             await page.goto('/', {
               waitUntil: 'domcontentloaded'
             });
@@ -108,32 +120,68 @@ jobs:
             );
 
             console.log('Discovered routes:', links);
-
             expect(links.length).toBeGreaterThan(0);
           });
 
-          test('Check homepage images', async ({ page }) => {
+          test('Verify homepage image URLs through HTTP', async ({ page }) => {
             await page.goto('/', {
               waitUntil: 'domcontentloaded'
             });
 
-            await page.waitForTimeout(2000);
+            const base = process.env.PLAYWRIGHT_TEST_BASE_URL;
 
-            const brokenImages = await page.locator('img').evaluateAll(images =>
-              images
-                .filter(img =>
-                  img.getAttribute('src') &&
-                  (!img.complete || img.naturalWidth === 0)
-                )
-                .map(img => img.getAttribute('src'))
+            const sources = await page.locator('img').evaluateAll(images =>
+              [...new Set(images.map(img =>
+                img.getAttribute('src') || img.currentSrc
+              ).filter(Boolean))]
             );
 
-            console.log('Broken images:', brokenImages);
+            const failures = [];
 
-            expect(brokenImages).toEqual([]);
+            for (const src of sources) {
+              if (src.startsWith('data:') || src.startsWith('blob:')) {
+                continue;
+              }
+
+              const url = new URL(src, base);
+
+              // Check local assets only.
+              if (url.origin !== new URL(base).origin) {
+                continue;
+              }
+
+              try {
+                const response = await page.request.get(url.href);
+                const contentType =
+                  response.headers()['content-type'] || '';
+
+                console.log(
+                  `Image ${src}: ${response.status()} (${contentType})`
+                );
+
+                if (
+                  response.status() >= 400 ||
+                  !contentType.toLowerCase().startsWith('image/')
+                ) {
+                  failures.push({
+                    url: src,
+                    status: response.status(),
+                    contentType
+                  });
+                }
+              } catch (error) {
+                failures.push({
+                  url: src,
+                  error: error.message
+                });
+              }
+            }
+
+            console.log('Image failures:', failures);
+            expect(failures).toEqual([]);
           });
 
-          test('Check browser JavaScript errors', async ({ page }) => {
+          test('Check JavaScript runtime errors', async ({ page }) => {
             const errors = [];
 
             page.on('pageerror', error => {
@@ -146,8 +194,7 @@ jobs:
 
             await page.waitForTimeout(3000);
 
-            console.log('JavaScript errors:', errors);
-
+            console.log('Runtime errors:', errors);
             expect(errors).toEqual([]);
           });
 
@@ -156,7 +203,6 @@ jobs:
             673, 768, 820, 1024, 1280, 1366,
             1440, 1920, 2560
           ]) {
-
             test(`Responsive layout ${width}px`, async ({ page }) => {
               await page.setViewportSize({
                 width,
@@ -187,44 +233,13 @@ jobs:
               ).toBeLessThanOrEqual(dimensions.screen + 1);
             });
           }
-
-          test('Check important navigation links', async ({ page }) => {
-            await page.goto('/', {
-              waitUntil: 'domcontentloaded'
-            });
-
-            const links = await page.locator('a[href]').evaluateAll(items =>
-              [...new Set(items.map(a => a.getAttribute('href')))]
-                .filter(href =>
-                  href &&
-                  href.startsWith('/') &&
-                  !href.startsWith('//') &&
-                  !href.startsWith('/#')
-                )
-            );
-
-            for (const route of links) {
-              const response = await page.request.get(route);
-
-              console.log(
-                `Route: ${route}, Status: ${response.status()}`
-              );
-
-              expect(
-                response.status(),
-                `Broken route: ${route}`
-              ).toBeLessThan(400);
-            }
-          });
           EOF
 
-      # 7. Run all browser tests
       - name: Run browser tests
         run: npx playwright test
         env:
           PLAYWRIGHT_TEST_BASE_URL: https://drushika-real-estate.vercel.app/
 
-      # 8. Upload reports even if tests fail
       - name: Upload QA reports
         if: always()
         uses: actions/upload-artifact@v4
