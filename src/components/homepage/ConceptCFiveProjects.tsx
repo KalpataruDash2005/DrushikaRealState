@@ -1,5 +1,4 @@
-"use client";
-
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ALL_PROJECTS } from "@/data/projects";
@@ -77,13 +76,12 @@ export function ConceptCFiveProjects() {
                 className="group flex items-center gap-4 rounded-[16px] border border-[#E8D0B2] bg-[#FFFFFF]/65 p-3 transition-colors hover:border-[#77775E] hover:bg-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#303821] min-[600px]:flex-col min-[600px]:items-stretch min-[600px]:p-3.5"
               >
                 <div className="relative aspect-[16/10] w-32 shrink-0 overflow-hidden rounded-[12px] bg-[#222719] min-[600px]:w-full">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={media.poster}
                     alt={project.officialTitle}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    fill
+                    sizes="(min-width: 1024px) 360px, (min-width: 600px) 50vw, 128px"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                 </div>
 

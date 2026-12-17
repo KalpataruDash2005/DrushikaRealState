@@ -3,13 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
-import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, FileDown, MapPin, ShieldCheck } from "lucide-react";
 import { ProjectConfig } from "@/types";
 import { ALL_PROJECTS } from "@/data/projects";
+import { useLenisScroll } from "@/lib/use-lenis-scroll";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -21,54 +19,10 @@ interface ProjectExperiencePageProps {
 }
 
 export function ProjectExperiencePage({ project }: ProjectExperiencePageProps) {
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (reducedMotion) return;
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    const useLenis = window.matchMedia(
-      "(min-width: 1024px) and (pointer: fine)"
-    ).matches;
-
-    let lenis: Lenis | null = null;
-    let tick: ((time: number) => void) | null = null;
-
-    if (useLenis) {
-      lenis = new Lenis({
-        duration: 1.0,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-        touchMultiplier: 1.4,
-      });
-
-      lenis.on("scroll", ScrollTrigger.update);
-      tick = (time: number) => lenis?.raf(time * 1000);
-      gsap.ticker.add(tick);
-      gsap.ticker.lagSmoothing(0);
-    }
-
-    let resizeTimer = 0;
-    const handleResize = () => {
-      window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(() => {
-        ScrollTrigger.refresh();
-      }, 180);
-    };
-    window.addEventListener("resize", handleResize);
-    window.addEventListener("orientationchange", handleResize);
-
-    return () => {
-      window.clearTimeout(resizeTimer);
-      window.removeEventListener("resize", handleResize);
-      window.removeEventListener("orientationchange", handleResize);
-      if (tick) gsap.ticker.remove(tick);
-      lenis?.destroy();
-    };
-  }, []);
+  useLenisScroll({
+    mediaQuery: "(min-width: 1024px) and (pointer: fine)",
+    duration: 1.0,
+  });
 
   useEffect(() => {
     window.scrollTo(0, 0);

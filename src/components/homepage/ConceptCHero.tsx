@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowRight, Flower2, Landmark, Route, Trees } from "lucide-react";
 import { PROJECT_VIDEO_MAP } from "@/data/project-videos";
