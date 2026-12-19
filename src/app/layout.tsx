@@ -1,48 +1,50 @@
-import type { Metadata, Viewport } from "next";
-import { Fraunces, Manrope } from "next/font/google";
-import "./globals.css";
+import type { Metadata } from 'next';
+import { Cormorant_Garamond, Inter } from 'next/font/google';
+import './globals.css';
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
+  display: 'swap',
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-sans',
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.drushikarealestate.com"),
-  title: "Drushika Real Estate | Thoughtfully Planned Plotted Living",
+  metadataBase: new URL('https://www.drushikarealestate.com'),
+  title: 'Drushika Real Estate | Residential Plotted Developments in Indore',
   description:
-    "Discover thoughtfully planned plots and a lifestyle inspired by nature, heritage, and open spaces at Drushika Real Estate.",
+    'Official website of Drushika Real Estate. Gated residential plotted townships and planned communities in and around Indore’s Super Corridor.',
   alternates: {
-    canonical: "/",
+    canonical: 'https://www.drushikarealestate.com/',
+  },
+  openGraph: {
+    type: 'website',
+    url: 'https://www.drushikarealestate.com/',
+    title: 'Drushika Real Estate | Residential Plotted Developments in Indore',
+    description:
+      'Official website of Drushika Real Estate. Gated residential plotted townships and planned communities in and around Indore’s Super Corridor.',
+  },
+  icons: {
+    icon: '/assets/images/drushika-logo.webp',
   },
 };
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  viewportFit: "cover",
-  themeColor: "#1F2214",
-};
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html
-      lang="en"
-      className={`${fraunces.variable} ${manrope.variable} antialiased`}
-    >
-      <body className="min-h-screen overflow-x-clip bg-[#F6EDE2] font-sans text-[#2F2F2F] selection:bg-[#D1B89F]/55 selection:text-[#2F2F2F]">
-        {children}
-      </body>
+    <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
